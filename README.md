@@ -1,7 +1,7 @@
 # FCS UI · Documentación
 
-Sitio público con documentación y ejemplos sintéticos Angular y React. La implementación editable de la biblioteca permanece en el repositorio privado Novelteak/fcs-ui. No se publican pilotos, servicios, snapshots ni fuentes de Tenant.
+Documentación y ejemplos sintéticos Angular/React. La biblioteca editable permanece privada en Novelteak/fcs-ui. Sin fuentes, pilotos, snapshots ni servicios de Tenant.
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.8.0-alpha.1: calendario, fechas/rangos, command, sheet y notificaciones oficiales. Ver VALIDATION.md y validation.json para pruebas y límites.
+Versión 0.9.0-alpha.1: Alert Dialog, Slider, Progress, Skeleton, Avatar y Separator oficiales. Ver VALIDATION.md, validation.json y provenance.json para pruebas, límites y procedencia.

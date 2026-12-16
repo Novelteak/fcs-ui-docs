@@ -1,7 +1,7 @@
 {
-  "version": "0.8.0-alpha.1",
-  "sourceCommit": "b0389f4d458942866cb6e8ca37adf87dbe3ab0a4",
-  "scope": "Synthetic library examples. No Tenant sources or pilots.",
+  "version": "0.9.0-alpha.1",
+  "sourceCommit": "985a72f9187f7ca2aea34eb51c3016e7d870586e",
+  "scope": "Synthetic reusable library examples; no Tenant sources or pilots.",
   "tailwind": "4.3.3",
   "stylesheets": [
     "assets/ui.css"
@@ -16,48 +16,103 @@
   },
   "browser": {
     "passed": true,
-    "executions": 176,
-    "casesPerFramework": 44,
+    "casesPerFramework": 56,
+    "executions": 224,
     "runs": [
       {
-        "framework": "Angular",
-        "width": 999,
-        "tests": 44,
-        "failures": 0
+        "framework": "angular",
+        "width": 1280,
+        "tests": 56,
+        "failures": 0,
+        "report": "angular-desktop.json"
       },
       {
-        "framework": "Angular",
+        "framework": "angular",
         "width": 390,
-        "tests": 44,
-        "failures": 0
+        "tests": 56,
+        "failures": 0,
+        "report": "angular-mobile.json"
       },
       {
-        "framework": "React",
-        "width": 999,
-        "tests": 44,
-        "failures": 0
+        "framework": "react",
+        "width": 1280,
+        "tests": 56,
+        "failures": 0,
+        "report": "react-desktop.json"
       },
       {
-        "framework": "React",
+        "framework": "react",
         "width": 390,
-        "tests": 44,
-        "failures": 0
+        "tests": 56,
+        "failures": 0,
+        "report": "react-mobile.json"
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "audits": 4,
-      "violations": 0,
-      "incomplete": [
-        "color-contrast",
-        "Angular: aria-valid-attr-value (2 nodes)"
+      "audits": [
+        {
+          "framework": "angular",
+          "width": 1280,
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 22
+            }
+          ]
+        },
+        {
+          "framework": "angular",
+          "width": 390,
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 24
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 1280,
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 23
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 25
+            }
+          ]
+        }
       ],
-      "note": "Composici\u00f3n en estado estable; no certificaci\u00f3n WCAG."
-    },
-    "angularHydration": {
-      "passed": true,
-      "retained": true,
-      "interactive": true
+      "note": "Composici\u00f3n documentada en estado cerrado. Comprobaciones incompletas requieren revisi\u00f3n manual; no certificaci\u00f3n WCAG."
     },
     "runtimeStyles": {
       "stylesheets": [
@@ -65,76 +120,68 @@
       ],
       "activeInjectedRules": 0
     },
-    "audit": {
+    "angularHydration": {
+      "passed": true,
+      "retained": true,
+      "interactive": true
+    },
+    "npmAudit": {
       "info": 0,
       "low": 0,
       "moderate": 0,
       "high": 0,
       "critical": 0,
       "total": 0
-    },
-    "rangePopoverGeometry": {
-      "desktop": {
-        "viewport": 1280,
-        "popover": 424,
-        "calendar": 424
-      },
-      "mobile": {
-        "viewport": 390,
-        "popover": 212,
-        "calendar": 212,
-        "documentWidth": 390
-      }
     }
   },
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.7.0-alpha.1",
+      "previous": "0.8.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.7.0-alpha.1",
+      "previous": "0.8.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.7.0-alpha.1",
+      "previous": "0.8.0-alpha.1",
       "removed": [],
-      "exports": 212
+      "exports": 246
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.7.0-alpha.1",
+      "previous": "0.8.0-alpha.1",
       "removed": [],
-      "exports": 142
+      "exports": 168
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 278202,
-      "gzipBytes": 40186,
-      "phase7BaselineGzip": 31305,
-      "maxGzip": 43000,
+      "bytes": 301509,
+      "gzipBytes": 43001,
+      "phase8BaselineGzip": 40186,
+      "maxGzip": 46000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 994933,
-      "gzipBytes": 256436,
-      "phase7BaselineGzip": 222983,
+      "bytes": 1034894,
+      "gzipBytes": 265613,
+      "phase8BaselineGzip": 256436,
       "maxGzip": 310000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 902783,
-      "gzipBytes": 279316,
-      "phase7BaselineGzip": 225753,
+      "bytes": 936347,
+      "gzipBytes": 290459,
+      "phase8BaselineGzip": 279316,
       "maxGzip": 305000,
       "passed": true
     }
@@ -142,15 +189,7 @@
   "limits": [
     "No production Tenant acceptance",
     "No npm publication",
-    "Automated accessibility with incomplete checks; no WCAG certification",
-    "New families not covered by exhaustive SSR/hydration matrix"
-  ],
-  "reproducibleCss": {
-    "passed": true,
-    "sha256": {
-      "packages/styles/central.css": "51a77ab6e98407c9f4d6b783128f48d82dda8eaaefe17e32717e5efda13a0af0",
-      ".publish/site/assets/ui.css": "25ea689c2a2dfcba02bfdbec633cb59da441f3da88fdb4af6db8a4197cbf5c18"
-    },
-    "sameRulesAsPreviousBuild": true
-  }
+    "Automated accessibility has incomplete checks; no WCAG certification",
+    "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families"
+  ]
 }

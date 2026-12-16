@@ -1,7 +1,7 @@
 {
-  "version": "0.8.0-alpha.1",
-  "sourceCommit": "b0389f4d458942866cb6e8ca37adf87dbe3ab0a4",
-  "scope": "Public documentation, synthetic examples and runtime bundles only. No Tenant sources, pilots, snapshots, package tarballs or business services.",
+  "version": "0.9.0-alpha.1",
+  "sourceCommit": "985a72f9187f7ca2aea34eb51c3016e7d870586e",
+  "scope": "Public documentation, synthetic examples and runtime bundles only; no Tenant sources, pilots, snapshots or tarballs.",
   "files": [
     {
       "path": ".github/workflows/pages.yml",
@@ -13,23 +13,23 @@
     },
     {
       "path": "README.md",
-      "sha256": "f2513943ca4812d75ed9f5b327edbbf5f5a60c5513be7392eacdb901335dc9d6"
+      "sha256": "ce6732f2bae595aaefa81cfc5f65446d1fb406ac0067b18f5f85265d42d559e0"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "fa90e7c87531fa21752fc440fe4a6351ddf2c662bb9e30e09175769f4b7265e3"
+      "sha256": "98401807650a0ff8d02bf643b79d5d9864183e4d90c4fa379b4a1c807234ae64"
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "0860a2be18295b2780d7ec09c66f4413cb82ad3cd1722bcdde7e074be4633e8d"
+      "sha256": "9d7fb0cd8c81ac6105db9ce86d66a079eb2ec3bb4cc6cf054bf5143fb874fa36"
     },
     {
       "path": "assets/angular.js",
-      "sha256": "4f3bbc64b09c21c0d5aaad9525f07d57ac483a353f96355d848fbb2f37c25d26"
+      "sha256": "12150314a5b5a0a183da192cdd3f05ad74f434ee595ac21be2a2391bccf67155"
     },
     {
       "path": "assets/docs.js",
-      "sha256": "34bba061984a8e27b1b34b81f3f9c42c932e65955754a9194d163bbdbbc41ce6"
+      "sha256": "79cd84e4dd8b3597d9a1c0b307ce1ae2532044a0b3f31b12267d598af4c211e1"
     },
     {
       "path": "assets/fonts/geist-cyrillic-wght-normal.woff2",
@@ -45,7 +45,7 @@
     },
     {
       "path": "assets/ui.css",
-      "sha256": "25ea689c2a2dfcba02bfdbec633cb59da441f3da88fdb4af6db8a4197cbf5c18"
+      "sha256": "2d843aed4d673afc6739339b77e320d2f5c1c3579f64f0612572a0e43438725a"
     },
     {
       "path": "examples/phase2.angular.txt",
@@ -88,16 +88,24 @@
       "sha256": "0aa8db89bd8c4f5634d297c574a5837e68d9042c2d2afa531cfbe6b269e84453"
     },
     {
+      "path": "examples/phase9.angular.txt",
+      "sha256": "1b33556296620010c4c5b6b6024fe43e499f36a41b8bc53d0bcd94677ca5f51a"
+    },
+    {
+      "path": "examples/phase9.react.txt",
+      "sha256": "fa1bf310ddc6cac6bdf0367f9711088af0050e5a6525fa07302408cb342b44fb"
+    },
+    {
       "path": "index.html",
-      "sha256": "7502a2209007b61e349c9e9d090c43b37aa37c3d07969d40815d6fd2415e8cf3"
+      "sha256": "6b430da08433d7985c97c14377d2e8172c21ac6344530626cd3334fd0228d85b"
     },
     {
       "path": "provenance.json",
-      "sha256": "eb7b7f75620d04227c96aabbe5fbe5d9db468f3d5ff57de294cfbdccf92788ab"
+      "sha256": "9f40d96e8512150980c6a4855bfb9a611f5315556c73ddf28a690c735332454d"
     },
     {
       "path": "validation.json",
-      "sha256": "2086782f9811da491ac38931af5572ed26b37209dd44bd138d9f93fd575c685d"
+      "sha256": "796ed9aa062b401dfc93542ebaca670d35ae10e281b60ce2b3c5304869695dff"
     }
   ]
 }

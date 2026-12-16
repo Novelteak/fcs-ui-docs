@@ -1,27 +1,27 @@
-# Validación de 0.8.0-alpha.1
+# Validación de 0.9.0-alpha.1
 
 ## Compilación y contratos
 
-`npm run verify` termina correctamente: cuatro paquetes, Angular AOT/APF, declaraciones React, instalación de tarballs en consumidores independientes, aislamiento entre frameworks y 38 pruebas Node. Sin exports eliminados frente al snapshot real de 0.7.0-alpha.1. Se conservan las pruebas de tipos negativos de ambos adaptadores.
+`npm run verify` termina correctamente: cuatro paquetes, Angular AOT/APF, declaraciones React, instalación de tarballs en consumidores independientes, aislamiento de frameworks y 38 pruebas Node. Sin exports eliminados frente al snapshot real de 0.8.0-alpha.1. Se conservan las pruebas de tipos negativos de ambos adaptadores.
 
 ## Navegador
 
-44 casos Angular y 44 React, ejecutados en escritorio (999 px) y móvil (390 px): 176 ejecuciones, cero fallos. Incluyen selección y límites de calendario, fecha/rango y contención de ambos meses del popover, reset y disabled, búsqueda Command, opción bloqueada, modal/Escape/retorno de foco, borrador del Sheet y cancelar/guardar, avisos con acción y cierre. También se conserva la regresión de los componentes anteriores.
+56 casos Angular y 56 React, ejecutados en escritorio (1280 px) y móvil (390 px): 224 ejecuciones, cero fallos. Las doce pruebas nuevas por framework comprueban confirmación/cancelación/Escape sin confirmar, foco, slider con flechas/Home/End, rango, reset/disabled, progreso determinado/indeterminado, skeleton con busy, imagen/fallback/restauración y orientación de separadores. Se conserva la regresión anterior. Angular comprueba además que el indicador quede en la pista y que la animación indeterminada sea la oficial.
 
-Cuatro auditorías axe-core 4.11.1 de la composición completa, ambos frameworks en escritorio/móvil: cero infracciones automáticas con los componentes estabilizados. Se registran resultados incompletos de contraste y dos referencias ARIA de Angular para revisión manual; no es certificación WCAG. Una primera captura durante la transición de entrada produjo contraste transitorio; la comprobación se repitió al estabilizarse el componente.
+Cuatro auditorías axe-core 4.11.1 de la composición, ambos frameworks en escritorio/móvil: cero infracciones automáticas. Permanecen comprobaciones incompletas de contraste y, en Angular, aria-prohibited-attr y aria-valid-attr-value. No es certificación WCAG, ni una auditoría exhaustiva de todos los estados abiertos.
 
-Fixture de SSR/hidratación Angular: mismo ID, DOM retenido e interacción correcta. React conserva el smoke SSR y la regresión de hidratación de la fixture anterior. No se presenta como prueba SSR exhaustiva de las cinco familias nuevas.
+La fixture previa de SSR/hidratación Angular conserva ID, DOM y funcionamiento; React conserva su smoke SSR y prueba de hidratación. No se presenta como una matriz SSR exhaustiva de las seis familias nuevas.
 
 ## CSS y dependencias
 
-Tailwind y compilador exactamente 4.3.3. Una hoja ui.css; reglas estáticas de Angular centralizadas; cero reglas de estilo activas inyectadas en la documentación revisada. Los motores conservan variables dinámicas de geometría. Sin Bootstrap en el lockfile.
+Tailwind y CLI exactamente 4.3.3. Un único central.css genera ui.css. Sin estilos por página y sin reglas activas de estilo inyectadas en las composiciones revisadas. Los motores oficiales conservan variables dinámicas de geometría.
 
-npm audit: cero avisos tras parches compatibles Angular 21.2.27, Babel 7.29.20 y esbuild 0.28.2. Los calendarios usan Date local; las diferencias de contrato del rango se documentan por framework.
+Sin nuevas dependencias y sin Bootstrap en el lockfile. npm audit: cero avisos al verificar esta entrega. Las recetas Slider se ubican en @layer components para que la utilidad absolute del Helm original gobierne el indicador. La animación indeterminada se copia del preset oficial. Las URLs de los tres assets llevan hash de contenido para evitar usar JS/CSS de publicaciones anteriores en Pages.
 
-Presupuestos gzip: CSS 43000 B, Angular 310000 B, React 305000 B. Medidos: CSS 40186 B, consumidor Angular 256436 B y React 279316 B. Estos consumidores incluyen el catálogo completo; no son medidas de carga ni de un componente aislado.
+Gzip medido en consumidores de catálogo completo: CSS 43001 B; Angular 265613 B; React 290459 B. Presupuestos: 46000, 310000 y 305000 B respectivamente. No son tiempos de carga ni medidas de un componente aislado.
 
-## Alcance
+## Adaptaciones y alcance
 
-Ejemplos sintéticos, sin persistencia ni API. Tenant no se modifica. No se valida integración productiva, navegadores distintos al motor probado, lectores de pantalla ni componentes Pro. Los tarballs se prueban localmente, sin publicación npm.
+Spartan Brain/Helm y shadcn/Base UI oficiales. Aliases de Progress, Skeleton y Separator conservan sus APIs nativas anteriores. Slider React añade thumbLabels y lo reenvía a getAriaLabel oficial; no se reescriben el motor ni sus eventos. El contrato disabled de Slider Angular usa data-disabled y tabindex=-1.
 
-El CSS estructural se ordena de forma estable. Dos builds consecutivos producen los mismos hashes de central.css y ui.css; el conjunto de reglas coincide con el de la validación visual.
+Ejemplos sintéticos y acciones locales. Sin aceptación productiva de Tenant, APIs reales, otros motores de navegador, lectores de pantalla ni componentes Pro. Los paquetes siguen privados, con tarballs locales; no se publicaron en npm.

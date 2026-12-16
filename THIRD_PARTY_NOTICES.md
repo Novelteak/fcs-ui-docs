@@ -30,3 +30,9 @@ Las recetas Nova y la utilidad no-scrollbar del preset Spartan se incorporan a l
 Spartan Helm calendar, date-picker, command, sheet y sonner; select y dialog como dependencias oficiales. MIT, revisión bbdfe3c28a5cf187c135bd41b27354355f739848. Se conservan los motores Brain. Los cuatro defaults visuales del Toaster se trasladan al CSS central; su API de overrides sigue disponible.
 
 shadcn/ui Base Nova calendar, command, sheet y toast: snapshots públicos MIT archivados en vendor/shadcn. React DayPicker 10.0.3, date-fns 4.4.0 y cmdk 1.1.1: MIT. Notificaciones React usa Toast de Base UI 1.9.0, composición que publica actualmente shadcn en lugar de Sonner. Se incluyen también las recetas Button Nova originales para los controles internos del calendario; los estilos de botones de documentación no se aplican a esos controles.
+
+## Ampliación 0.9.0-alpha.1
+
+Alert Dialog, Slider, Progress, Skeleton, Avatar y Separator: originales Spartan Helm (MIT), revisión bbdfe3c28a5cf187c135bd41b27354355f739848, y shadcn Base Nova público (MIT), archivados en vendor/spartan y vendor/shadcn. Se conservan los motores Brain/Base UI y no se añaden dependencias nuevas.
+
+Adaptaciones explícitas: namespace Helm para Progress/Skeleton/Separator y aliases React ProgressBar/SkeletonBlock/LayoutSeparator para conservar APIs nativas anteriores; thumbLabels React reenvía getAriaLabel a los thumbs oficiales; recetas Slider en la capa CSS components para conservar la utilidad absolute original de Helm. No se reescriben los motores, eventos ni clases visuales. Los demás cambios son imports y namespaces documentados en la procedencia.
