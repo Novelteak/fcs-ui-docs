@@ -1,6 +1,6 @@
 {
   "version": "0.8.0-alpha.1",
-  "sourceCommit": "1a8a3a1b8d8a61148c6456b593666d9cfebf5911",
+  "sourceCommit": "aece812bff5008eca04fd564d4071e73c22cdfb6",
   "scope": "Synthetic library examples. No Tenant sources or pilots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -72,6 +72,19 @@
       "high": 0,
       "critical": 0,
       "total": 0
+    },
+    "rangePopoverGeometry": {
+      "desktop": {
+        "viewport": 1280,
+        "popover": 424,
+        "calendar": 424
+      },
+      "mobile": {
+        "viewport": 390,
+        "popover": 212,
+        "calendar": 212,
+        "documentWidth": 390
+      }
     }
   },
   "api": [
@@ -104,7 +117,7 @@
     {
       "file": "public/assets/ui.css",
       "bytes": 278202,
-      "gzipBytes": 40183,
+      "gzipBytes": 40179,
       "phase7BaselineGzip": 31305,
       "maxGzip": 43000,
       "passed": true
@@ -119,8 +132,8 @@
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 902737,
-      "gzipBytes": 279310,
+      "bytes": 902783,
+      "gzipBytes": 279316,
       "phase7BaselineGzip": 225753,
       "maxGzip": 305000,
       "passed": true

@@ -1,6 +1,6 @@
 {
   "version": "0.8.0-alpha.1",
-  "sourceCommit": "1a8a3a1b8d8a61148c6456b593666d9cfebf5911",
+  "sourceCommit": "aece812bff5008eca04fd564d4071e73c22cdfb6",
   "scope": "Public documentation, synthetic examples and runtime bundles only. No Tenant sources, pilots, snapshots, package tarballs or business services.",
   "files": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "66c779a75f00193d9ff8314ab5e1ae56e2a815777185983116082a0fa8921ac3"
+      "sha256": "5584df4e8c2f29ddb529a319977db6bdb973947f40075f00a4dc6de7a41d4894"
     },
     {
       "path": "assets/angular.js",
@@ -29,7 +29,7 @@
     },
     {
       "path": "assets/docs.js",
-      "sha256": "9c8c9bf3e9702bc3ab6df576e41c61413de60041413e645c1dbe447fc7aeb013"
+      "sha256": "34bba061984a8e27b1b34b81f3f9c42c932e65955754a9194d163bbdbbc41ce6"
     },
     {
       "path": "assets/fonts/geist-cyrillic-wght-normal.woff2",
@@ -45,7 +45,7 @@
     },
     {
       "path": "assets/ui.css",
-      "sha256": "3c5e5b34db2181edfdfec8b0e38b684a26d4e6a26f155a67661529016b0aa584"
+      "sha256": "222a531de8d499b0924f725f73ea44a816769051eb3ab420c5c7f1e8f7eb52c4"
     },
     {
       "path": "examples/phase2.angular.txt",
@@ -85,7 +85,7 @@
     },
     {
       "path": "examples/phase8.react.txt",
-      "sha256": "958af938f8b8d86cf939ac67733e6b47db11d521dc1ca022e5dd4c0e611f410c"
+      "sha256": "0aa8db89bd8c4f5634d297c574a5837e68d9042c2d2afa531cfbe6b269e84453"
     },
     {
       "path": "index.html",
@@ -93,11 +93,11 @@
     },
     {
       "path": "provenance.json",
-      "sha256": "f723383f2147377f8a2699d7869374d5a9f47c2a736a6cae7a847c28f299d4bd"
+      "sha256": "dd9968c7aa820c802a73e3cbb9af6a10c912f2e07afa5ee858dcdd60a8a214d0"
     },
     {
       "path": "validation.json",
-      "sha256": "797ac5704d2ff2c1a5ebe0710a3b84b3ef5a251f4754464b20bf8b614699dd4b"
+      "sha256": "64b172b168ce7a6143410add9de9159a1c834f2678f634580a18cb29de850172"
     }
   ]
 }
