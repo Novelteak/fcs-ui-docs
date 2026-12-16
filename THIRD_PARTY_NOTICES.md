@@ -9,10 +9,6 @@ Este laboratorio reutiliza código público bajo sus licencias originales. Las l
 
 Las adaptaciones de rutas y utilidades están registradas en evidence/adaptations.json. La presentación común es propia del laboratorio. No se declara afiliación ni certificación por estos proyectos.
 
-## Pilotos de fase 4
-
-ng-select (`@ng-select/ng-select` 23.0.0), proyecto ng-select/ng-select, licencia MIT. Se conserva el paquete oficial, con CSS constante trasladado a central.css durante el enlace. Las fuentes de aplicación de Planilla/Taller provienen del Tenant local del usuario; no se publican como componentes públicos ni se les atribuye licencia de ReUI.
-
 ## Ampliación 0.6.0-alpha.1
 
 Spartan Helm tabs, accordion, tooltip y popover y recetas style-nova: MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848, originales en vendor/spartan. Se preservan avisos de los originales. El componente paginated tabs está archivado como fuente, pero no forma parte de esta entrega.
@@ -28,3 +24,9 @@ Menús de acciones, combobox y selección múltiple: fuentes oficiales Spartan H
 React utiliza los registros públicos shadcn Base Nova dropdown-menu, combobox e input-group (MIT), sobre Base UI 1.9.0. Se expone el Clear del registro y ChipRemove oficial de Base UI para componer botones con nombres accesibles. No se sustituyen los motores de selección, foco o menú.
 
 Las recetas Nova y la utilidad no-scrollbar del preset Spartan se incorporan a la única fuente central.css. No se incorporan bloques Pro ni Bootstrap.
+
+## Ampliación 0.8.0-alpha.1
+
+Spartan Helm calendar, date-picker, command, sheet y sonner; select y dialog como dependencias oficiales. MIT, revisión bbdfe3c28a5cf187c135bd41b27354355f739848. Se conservan los motores Brain. Los cuatro defaults visuales del Toaster se trasladan al CSS central; su API de overrides sigue disponible.
+
+shadcn/ui Base Nova calendar, command, sheet y toast: snapshots públicos MIT archivados en vendor/shadcn. React DayPicker 10.0.3, date-fns 4.4.0 y cmdk 1.1.1: MIT. Notificaciones React usa Toast de Base UI 1.9.0, composición que publica actualmente shadcn en lugar de Sonner. Se incluyen también las recetas Button Nova originales para los controles internos del calendario; los estilos de botones de documentación no se aplican a esos controles.

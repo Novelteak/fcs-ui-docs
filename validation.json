@@ -1,51 +1,135 @@
 {
-  "passed": true,
-  "version": "0.7.0-alpha.1",
-  "date": "2026-12-16T21:26:59.842Z",
-  "nodeTests": 38,
-  "domCases": 64,
-  "domExecutions": 128,
-  "mobileWidth": 390,
-  "axeAudits": 4,
-  "axeViolations": 0,
-  "cssFiles": [
+  "version": "0.8.0-alpha.1",
+  "sourceCommit": "1a8a3a1b8d8a61148c6456b593666d9cfebf5911",
+  "scope": "Synthetic library examples. No Tenant sources or pilots.",
+  "tailwind": "4.3.3",
+  "stylesheets": [
     "assets/ui.css"
   ],
-  "sourceCss": [
-    "packages/styles/central.css"
-  ],
   "bootstrapDependencies": 0,
-  "tenantUnchanged": true,
-  "apiRemovedExports": 0,
+  "tenantModified": false,
+  "buildAndConsumers": true,
+  "unitTests": {
+    "tests": 38,
+    "passed": 38,
+    "failed": 0
+  },
+  "browser": {
+    "passed": true,
+    "executions": 176,
+    "casesPerFramework": 44,
+    "runs": [
+      {
+        "framework": "Angular",
+        "width": 999,
+        "tests": 44,
+        "failures": 0
+      },
+      {
+        "framework": "Angular",
+        "width": 390,
+        "tests": 44,
+        "failures": 0
+      },
+      {
+        "framework": "React",
+        "width": 999,
+        "tests": 44,
+        "failures": 0
+      },
+      {
+        "framework": "React",
+        "width": 390,
+        "tests": 44,
+        "failures": 0
+      }
+    ],
+    "accessibility": {
+      "engine": "axe-core 4.11.1",
+      "audits": 4,
+      "violations": 0,
+      "incomplete": [
+        "color-contrast",
+        "Angular: aria-valid-attr-value (2 nodes)"
+      ],
+      "note": "Composici\u00f3n en estado estable; no certificaci\u00f3n WCAG."
+    },
+    "angularHydration": {
+      "passed": true,
+      "retained": true,
+      "interactive": true
+    },
+    "runtimeStyles": {
+      "stylesheets": [
+        "ui.css"
+      ],
+      "activeInjectedRules": 0
+    },
+    "audit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "api": [
+    {
+      "package": "@fcs-ui/contracts",
+      "previous": "0.7.0-alpha.1",
+      "removed": [],
+      "exports": 32
+    },
+    {
+      "package": "@fcs-ui/styles",
+      "previous": "0.7.0-alpha.1",
+      "removed": [],
+      "exports": 2
+    },
+    {
+      "package": "@fcs-ui/angular",
+      "previous": "0.7.0-alpha.1",
+      "removed": [],
+      "exports": 212
+    },
+    {
+      "package": "@fcs-ui/react",
+      "previous": "0.7.0-alpha.1",
+      "removed": [],
+      "exports": 142
+    }
+  ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 208197,
-      "gzipBytes": 31305,
-      "phase6BaselineGzip": 27680,
-      "maxGzip": 35000,
+      "bytes": 278202,
+      "gzipBytes": 40183,
+      "phase7BaselineGzip": 31305,
+      "maxGzip": 43000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 813435,
-      "gzipBytes": 222983,
-      "phase6BaselineGzip": 290190,
+      "bytes": 994933,
+      "gzipBytes": 256436,
+      "phase7BaselineGzip": 222983,
       "maxGzip": 310000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 725406,
-      "gzipBytes": 225753,
-      "phase6BaselineGzip": 190011,
-      "maxGzip": 250000,
+      "bytes": 902737,
+      "gzipBytes": 279310,
+      "phase7BaselineGzip": 225753,
+      "maxGzip": 305000,
       "passed": true
     }
   ],
   "limits": [
-    "Validación local y en el navegador utilizado; no certifica WCAG ni Safari/Firefox.",
-    "SSR e hidratación de los fixtures existentes correctos; las nuevas familias no tienen cobertura exhaustiva de SSR.",
-    "No se han modificado ni migrado fuentes, controles o servicios de Tenant."
+    "No production Tenant acceptance",
+    "No npm publication",
+    "Automated accessibility with incomplete checks; no WCAG certification",
+    "New families not covered by exhaustive SSR/hydration matrix"
   ]
 }
