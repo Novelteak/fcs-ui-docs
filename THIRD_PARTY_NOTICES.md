@@ -20,3 +20,11 @@ Spartan Helm tabs, accordion, tooltip y popover y recetas style-nova: MIT, commi
 shadcn/ui Base Nova tabs, accordion, tooltip y popover: MIT, originales y registros congelados en vendor/shadcn; hashes en evidence/phase6/shadcn-sources.json y components-provenance.json.
 
 @ng-icons/core y @ng-icons/lucide 32.2.0: MIT; iconos Lucide bajo licencia ISC. Licencias originales en node_modules/@ng-icons y lucide. No se incorporaron bloques ReUI Pro.
+
+## Ampliación 0.7.0-alpha.1
+
+Menús de acciones, combobox y selección múltiple: fuentes oficiales Spartan Helm y su Input Group/textarea, commit bbdfe3c28a5cf187c135bd41b27354355f739848 (MIT), sobre Brain 1.11.3 y CDK Menu 21.2.14. Originales archivados en vendor/spartan. Los namespaces y rutas se adaptan; el chip Angular añade removeAriaLabel para nombrar el botón interno oficial, sin reescribir la retirada de valores.
+
+React utiliza los registros públicos shadcn Base Nova dropdown-menu, combobox e input-group (MIT), sobre Base UI 1.9.0. Se expone el Clear del registro y ChipRemove oficial de Base UI para componer botones con nombres accesibles. No se sustituyen los motores de selección, foco o menú.
+
+Las recetas Nova y la utilidad no-scrollbar del preset Spartan se incorporan a la única fuente central.css. No se incorporan bloques Pro ni Bootstrap.

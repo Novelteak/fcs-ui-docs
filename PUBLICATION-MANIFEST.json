@@ -1,29 +1,58 @@
 {
-  "scope": "Public documentation, synthetic examples and runtime bundles only. Excludes Tenant sources, pilots, snapshots, evidence and package tarballs.",
+  "version": "0.7.0-alpha.1",
+  "scope": "Public documentation, synthetic examples and runtime bundles only; zero Tenant dependencies. No Tenant sources, pilots, snapshots, historical evidence or package tarballs.",
   "files": [
     {
-      "path": "index.html",
-      "sha256": "7502a2209007b61e349c9e9d090c43b37aa37c3d07969d40815d6fd2415e8cf3"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "71b9cadeab87a2947bb9e2c1eaa959f4cb0de8d39a580ecc12755cef0a3b183c"
-    },
-    {
-      "path": "README.md",
-      "sha256": "30e7ad626e62be74334c4366dabd74b528bf669a329c47f58247e6e20376860a"
+      "path": ".github/workflows/pages.yml",
+      "sha256": "e04c079f57afa591d0ce47e0314ba32ad0ac9ef65e832b651aa84f69547fb1a7"
     },
     {
       "path": ".nojekyll",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "examples/phase6.react.txt",
-      "sha256": "2eacd519cc5beb5dbf2961494643cd1091f4eb0978bd86e2b57f14794b2a4dc0"
+      "path": "README.md",
+      "sha256": "30e7ad626e62be74334c4366dabd74b528bf669a329c47f58247e6e20376860a"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "037d91a1f06b2ba8aa701c9e36681fd79a95411b370db86e2bf63d5a95ab67de"
+    },
+    {
+      "path": "assets/angular.js",
+      "sha256": "db9444f387476ff772e93ce0d13038d4fe9c726294c6e5afd9f2f197d6d1f48c"
+    },
+    {
+      "path": "assets/docs.js",
+      "sha256": "811a166820513a78304989fe7a0dcc4c4da5f1fb093e363f8cdce7db86f9683a"
+    },
+    {
+      "path": "assets/fonts/geist-cyrillic-wght-normal.woff2",
+      "sha256": "33d7ab460dff4e1fc586738d5d50e3e04bcb48e9bef7b94154cc7e07aeed6b66"
+    },
+    {
+      "path": "assets/fonts/geist-latin-ext-wght-normal.woff2",
+      "sha256": "3640f9351b2a4631515dffea38092c24e70db9df2ef1e97c10cbdeb4163e6186"
+    },
+    {
+      "path": "assets/fonts/geist-latin-wght-normal.woff2",
+      "sha256": "0cbbe6286a00f356e98980783cc950a9b693751e04aedfb97d9526ff6dc2b316"
+    },
+    {
+      "path": "assets/ui.css",
+      "sha256": "4507b5a11b8f629867552b45eb415b5cf88d773af96d71eb8e554823271c8db8"
     },
     {
       "path": "examples/phase2.angular.txt",
       "sha256": "06ad047b8a1e9ba560435389efd341d41255fe1da9127afb31f04ceee4525e96"
+    },
+    {
+      "path": "examples/phase2.react.txt",
+      "sha256": "93fc300e3b824e1a1e895012d88808a97b477bed2c949bdd175430301c526df1"
+    },
+    {
+      "path": "examples/phase3.angular.txt",
+      "sha256": "924b4aa595499a4f499e5c7fffe9a9c7fa353ab108f93d8e27677166ead01235"
     },
     {
       "path": "examples/phase3.react.txt",
@@ -34,40 +63,28 @@
       "sha256": "681b22c0c9ebdcdbed20c922eec8346c53e97cf3ce4167383e52352e2c06d9e2"
     },
     {
-      "path": "examples/phase3.angular.txt",
-      "sha256": "924b4aa595499a4f499e5c7fffe9a9c7fa353ab108f93d8e27677166ead01235"
+      "path": "examples/phase6.react.txt",
+      "sha256": "2eacd519cc5beb5dbf2961494643cd1091f4eb0978bd86e2b57f14794b2a4dc0"
     },
     {
-      "path": "examples/phase2.react.txt",
-      "sha256": "93fc300e3b824e1a1e895012d88808a97b477bed2c949bdd175430301c526df1"
+      "path": "examples/phase7.angular.txt",
+      "sha256": "5a2221443b7ae9055e223b416e31726d07fc29db6989ea9356aabc5ea43fd31b"
     },
     {
-      "path": ".github/workflows/pages.yml",
-      "sha256": "e04c079f57afa591d0ce47e0314ba32ad0ac9ef65e832b651aa84f69547fb1a7"
+      "path": "examples/phase7.react.txt",
+      "sha256": "e1a5fbe6486f2ddff09b1142e99224da0885d2165eca757425fed2dea7873fe1"
     },
     {
-      "path": "assets/docs.js",
-      "sha256": "f03725c61678cd1b3c4534cd86cdcbb2b9373cc65b5b6f7740a1455d8c5bbc82"
+      "path": "index.html",
+      "sha256": "7502a2209007b61e349c9e9d090c43b37aa37c3d07969d40815d6fd2415e8cf3"
     },
     {
-      "path": "assets/angular.js",
-      "sha256": "500bde341fa534eeae1bb0a7bb90fd5b3a82b582e22ac0ec001e826a0fd042cf"
+      "path": "provenance.json",
+      "sha256": "43a647d59033606918533bc6800f6740519b6b473bfb606e3d2a5581d1ec6bfe"
     },
     {
-      "path": "assets/ui.css",
-      "sha256": "e5cb224b0dbc476cd70b27f6ef9aacdabd7c77604a123c74d9311631c1419ff1"
-    },
-    {
-      "path": "assets/fonts/geist-latin-ext-wght-normal.woff2",
-      "sha256": "3640f9351b2a4631515dffea38092c24e70db9df2ef1e97c10cbdeb4163e6186"
-    },
-    {
-      "path": "assets/fonts/geist-cyrillic-wght-normal.woff2",
-      "sha256": "33d7ab460dff4e1fc586738d5d50e3e04bcb48e9bef7b94154cc7e07aeed6b66"
-    },
-    {
-      "path": "assets/fonts/geist-latin-wght-normal.woff2",
-      "sha256": "0cbbe6286a00f356e98980783cc950a9b693751e04aedfb97d9526ff6dc2b316"
+      "path": "validation.json",
+      "sha256": "52a83a8902526ff4a491603630e1cca0e3fc591033daaaba657c31e766069d97"
     }
   ]
 }

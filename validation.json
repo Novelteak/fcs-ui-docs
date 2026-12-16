@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "version": "0.7.0-alpha.1",
+  "date": "2026-12-16T21:26:59.842Z",
+  "nodeTests": 38,
+  "domCases": 64,
+  "domExecutions": 128,
+  "mobileWidth": 390,
+  "axeAudits": 4,
+  "axeViolations": 0,
+  "cssFiles": [
+    "assets/ui.css"
+  ],
+  "sourceCss": [
+    "packages/styles/central.css"
+  ],
+  "bootstrapDependencies": 0,
+  "tenantUnchanged": true,
+  "apiRemovedExports": 0,
+  "metrics": [
+    {
+      "file": "public/assets/ui.css",
+      "bytes": 208197,
+      "gzipBytes": 31305,
+      "phase6BaselineGzip": 27680,
+      "maxGzip": 35000,
+      "passed": true
+    },
+    {
+      "file": "public/consumers/angular/app.js",
+      "bytes": 813435,
+      "gzipBytes": 222983,
+      "phase6BaselineGzip": 290190,
+      "maxGzip": 310000,
+      "passed": true
+    },
+    {
+      "file": "public/consumers/react/app.js",
+      "bytes": 725406,
+      "gzipBytes": 225753,
+      "phase6BaselineGzip": 190011,
+      "maxGzip": 250000,
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Validación local y en el navegador utilizado; no certifica WCAG ni Safari/Firefox.",
+    "SSR e hidratación de los fixtures existentes correctos; las nuevas familias no tienen cobertura exhaustiva de SSR.",
+    "No se han modificado ni migrado fuentes, controles o servicios de Tenant."
+  ]
+}
