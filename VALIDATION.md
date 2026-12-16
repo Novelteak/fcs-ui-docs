@@ -18,8 +18,10 @@ Tailwind y compilador exactamente 4.3.3. Una hoja ui.css; reglas estáticas de A
 
 npm audit: cero avisos tras parches compatibles Angular 21.2.27, Babel 7.29.20 y esbuild 0.28.2. Los calendarios usan Date local; las diferencias de contrato del rango se documentan por framework.
 
-Presupuestos gzip: CSS 43000 B, Angular 310000 B, React 305000 B. Medidos: CSS 40179 B, consumidor Angular 256436 B y React 279316 B. Estos consumidores incluyen el catálogo completo; no son medidas de carga ni de un componente aislado.
+Presupuestos gzip: CSS 43000 B, Angular 310000 B, React 305000 B. Medidos: CSS 40186 B, consumidor Angular 256436 B y React 279316 B. Estos consumidores incluyen el catálogo completo; no son medidas de carga ni de un componente aislado.
 
 ## Alcance
 
 Ejemplos sintéticos, sin persistencia ni API. Tenant no se modifica. No se valida integración productiva, navegadores distintos al motor probado, lectores de pantalla ni componentes Pro. Los tarballs se prueban localmente, sin publicación npm.
+
+El CSS estructural se ordena de forma estable. Dos builds consecutivos producen los mismos hashes de central.css y ui.css; el conjunto de reglas coincide con el de la validación visual.

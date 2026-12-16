@@ -1,6 +1,6 @@
 {
   "version": "0.8.0-alpha.1",
-  "sourceCommit": "aece812bff5008eca04fd564d4071e73c22cdfb6",
+  "sourceCommit": "b0389f4d458942866cb6e8ca37adf87dbe3ab0a4",
   "scope": "Public documentation, synthetic examples and runtime bundles only. No Tenant sources, pilots, snapshots, package tarballs or business services.",
   "files": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "5584df4e8c2f29ddb529a319977db6bdb973947f40075f00a4dc6de7a41d4894"
+      "sha256": "0860a2be18295b2780d7ec09c66f4413cb82ad3cd1722bcdde7e074be4633e8d"
     },
     {
       "path": "assets/angular.js",
@@ -45,7 +45,7 @@
     },
     {
       "path": "assets/ui.css",
-      "sha256": "222a531de8d499b0924f725f73ea44a816769051eb3ab420c5c7f1e8f7eb52c4"
+      "sha256": "25ea689c2a2dfcba02bfdbec633cb59da441f3da88fdb4af6db8a4197cbf5c18"
     },
     {
       "path": "examples/phase2.angular.txt",
@@ -93,11 +93,11 @@
     },
     {
       "path": "provenance.json",
-      "sha256": "dd9968c7aa820c802a73e3cbb9af6a10c912f2e07afa5ee858dcdd60a8a214d0"
+      "sha256": "eb7b7f75620d04227c96aabbe5fbe5d9db468f3d5ff57de294cfbdccf92788ab"
     },
     {
       "path": "validation.json",
-      "sha256": "64b172b168ce7a6143410add9de9159a1c834f2678f634580a18cb29de850172"
+      "sha256": "2086782f9811da491ac38931af5572ed26b37209dd44bd138d9f93fd575c685d"
     }
   ]
 }

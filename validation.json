@@ -1,6 +1,6 @@
 {
   "version": "0.8.0-alpha.1",
-  "sourceCommit": "aece812bff5008eca04fd564d4071e73c22cdfb6",
+  "sourceCommit": "b0389f4d458942866cb6e8ca37adf87dbe3ab0a4",
   "scope": "Synthetic library examples. No Tenant sources or pilots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -117,7 +117,7 @@
     {
       "file": "public/assets/ui.css",
       "bytes": 278202,
-      "gzipBytes": 40179,
+      "gzipBytes": 40186,
       "phase7BaselineGzip": 31305,
       "maxGzip": 43000,
       "passed": true
@@ -144,5 +144,13 @@
     "No npm publication",
     "Automated accessibility with incomplete checks; no WCAG certification",
     "New families not covered by exhaustive SSR/hydration matrix"
-  ]
+  ],
+  "reproducibleCss": {
+    "passed": true,
+    "sha256": {
+      "packages/styles/central.css": "51a77ab6e98407c9f4d6b783128f48d82dda8eaaefe17e32717e5efda13a0af0",
+      ".publish/site/assets/ui.css": "25ea689c2a2dfcba02bfdbec633cb59da441f3da88fdb4af6db8a4197cbf5c18"
+    },
+    "sameRulesAsPreviousBuild": true
+  }
 }
