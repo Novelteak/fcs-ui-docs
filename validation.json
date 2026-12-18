@@ -1,6 +1,6 @@
 {
-  "version": "0.10.0-alpha.1",
-  "sourceCommit": "f6551ed08144547abbc7dbbc3e28bf80d81cfb73",
+  "version": "0.11.0-alpha.1",
+  "sourceCommit": "9327aebff77e8b2df1f65a6299859c60604403cd",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -12,7 +12,7 @@
     "tenantDependenciesInPublishedBuild": 0,
     "workspaceChangedDuringRun": true,
     "headChanged": false,
-    "note": "Cambios concurrentes detectados fuera de este lote. Se conservan y no se incluyen en los repositorios de biblioteca/documentaci\u00f3n."
+    "note": "Cambios concurrentes conservados fuera de esta entrega."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,36 +22,32 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 68,
-    "executions": 272,
+    "casesPerFramework": 80,
+    "executions": 320,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 68,
-        "failures": 0,
-        "report": "angular-desktop.json"
+        "tests": 80,
+        "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 68,
-        "failures": 0,
-        "report": "angular-mobile.json"
+        "tests": 80,
+        "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 68,
-        "failures": 0,
-        "report": "react-desktop.json"
+        "tests": 80,
+        "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 68,
-        "failures": 0,
-        "report": "react-mobile.json"
+        "tests": 80,
+        "failures": 0
       }
     ],
     "accessibility": {
@@ -64,7 +60,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 28
+              "nodes": 38
             }
           ]
         },
@@ -74,8 +70,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 30
+              "nodes": 41
             }
           ]
         },
@@ -85,8 +85,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-toggle-field-name",
+              "nodes": 8
+            },
+            {
               "id": "color-contrast",
-              "nodes": 28
+              "nodes": 39
             }
           ]
         },
@@ -96,97 +100,105 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-toggle-field-name",
+              "nodes": 8
+            },
+            {
               "id": "color-contrast",
-              "nodes": 30
+              "nodes": 42
             }
           ]
         }
       ],
-      "note": "Composici\u00f3n cerrada y estable; contraste incompleto requiere revisi\u00f3n manual. No certificaci\u00f3n WCAG."
-    },
-    "runtimeStyles": {
-      "stylesheets": [
-        "ui.css"
-      ],
-      "activeInjectedRules": 0
-    },
-    "angularHydration": {
-      "clientId": "fcs-ng-grid-ng-1-caption",
-      "framework": "Angular",
-      "interactive": true,
-      "passed": true,
-      "retained": true,
-      "serverId": "fcs-ng-grid-ng-1-caption"
-    },
-    "manualInteractions": {
-      "reactHoverCardKeyboardTab": true,
-      "angularContextMenuButtonKeyboardEnterEscape": true
-    },
-    "npmAudit": {
-      "info": 0,
-      "low": 0,
-      "moderate": 0,
-      "high": 0,
-      "critical": 0,
-      "total": 0
+      "note": "Sin infracciones automáticas; comprobaciones incompletas indicadas. No certifica WCAG."
     }
   },
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.9.0-alpha.1",
+      "previous": "0.10.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.9.0-alpha.1",
+      "previous": "0.10.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.9.0-alpha.1",
+      "previous": "0.10.0-alpha.1",
       "removed": [],
-      "exports": 284
+      "exports": 326
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.9.0-alpha.1",
+      "previous": "0.10.0-alpha.1",
       "removed": [],
-      "exports": 200
+      "exports": 229
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 313274,
-      "gzipBytes": 44108,
-      "phase9BaselineGzip": 43001,
-      "maxGzip": 48000,
+      "bytes": 360333,
+      "gzipBytes": 49041,
+      "phase10BaselineGzip": 44108,
+      "maxGzip": 54000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1158638,
-      "gzipBytes": 296199,
-      "phase9BaselineGzip": 265613,
-      "maxGzip": 320000,
+      "bytes": 1247262,
+      "gzipBytes": 314426,
+      "phase10BaselineGzip": 296199,
+      "maxGzip": 355000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 969161,
-      "gzipBytes": 298475,
-      "phase9BaselineGzip": 290459,
-      "maxGzip": 325000,
+      "bytes": 1009365,
+      "gzipBytes": 309579,
+      "phase10BaselineGzip": 298475,
+      "maxGzip": 345000,
       "passed": true
     }
   ],
+  "npmAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "cssRuntime": {
+    "activeStylesheets": 1,
+    "injectedActiveRules": 0,
+    "angularBuildRequirement": "Apply structural CSS extraction before Angular linker; standard ngx-scrollbar builds can inject styles."
+  },
+  "manualInteractions": {
+    "angular": {
+      "spaceCheckbox": true,
+      "arrowRadio": true,
+      "spaceSwitch": true,
+      "menubarEnterEscapeFocus": true,
+      "scrollPageDownTop": 194
+    },
+    "react": {
+      "spaceCheckbox": true,
+      "arrowRadio": true,
+      "spaceSwitch": true,
+      "menubarEnterEscapeFocus": true,
+      "scrollPageDownTop": 194
+    },
+    "note": "Interacciones nativas observadas en el navegador; no certifica todos los navegadores ni servicios reales."
+  },
   "limits": [
     "No production Tenant acceptance",
     "No npm publication",
-    "Automated accessibility has incomplete contrast checks; no WCAG certification",
+    "Automated accessibility has incomplete checks; no WCAG certification",
     "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families"
   ]
 }

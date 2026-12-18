@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.10.0-alpha.1: Context Menu, Hover Card, Collapsible, Toggle, Toggle Group y Breadcrumb oficiales. Ver VALIDATION.md, validation.json y provenance.json para pruebas, alcance y procedencia.
+Versión 0.11.0-alpha.1: Checkbox, Radio Group, Switch, Menubar, Pagination y Scroll Area oficiales. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.

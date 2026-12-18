@@ -1,33 +1,33 @@
-# Validación de 0.10.0-alpha.1
+# Validación de 0.11.0-alpha.1
 
 ## Compilación y contratos
 
-`npm run verify` termina correctamente: cuatro paquetes, Angular AOT/APF, declaraciones React, consumidores independientes instalados desde tarballs, aislamiento de frameworks y 38 pruebas Node. Sin exports eliminados frente al snapshot real de 0.9.0-alpha.1. Se conservan los tipos negativos de ambos adaptadores.
+`npm run verify`: cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento de frameworks, smoke SSR y 38 pruebas Node correctas. Sin exports eliminados frente al snapshot real de 0.10.0-alpha.1; se mantienen los tipos negativos de ambos adaptadores.
 
 ## Navegador
 
-68 casos por framework, Angular y React en escritorio (1280 px) y móvil (390 px): 272 ejecuciones, cero fallos. Las doce pruebas nuevas por framework comprueban menú contextual por clic derecho, disabled, submenú, checkbox, Escape y alternativa por botón; Hover Card con información complementaria; Collapsible con borrador y control externo; Toggle, grupos único/múltiple, reset/disabled y Breadcrumb con enlaces reales y página actual.
+80 casos por framework en escritorio de 1280 px y móvil de 390 px: 320 ejecuciones, cero fallos. Las doce pruebas nuevas por framework comprueban selección/reset, estado mixto y disabled de Checkbox; exclusividad y disabled de Radio Group; alternancia/reset y disabled de Switch; acción y checkbox de Menubar; página activa, registros y límites de Pagination; altura/desplazamiento y conservación de los 24 registros en Scroll Area.
 
-Hover Card de React se comprueba por hover en la suite y por Tab real en el navegador. La prueba inicial de foco programático tras usar el ratón se sustituyó por la comprobación del hover; no se alteró el motor. El botón de acciones se comprobó con Enter/Escape reales. Los atajos de menú contextual no se prometen como equivalentes entre sistemas; el botón ofrece el acceso por teclado y táctil.
+Comprobación nativa adicional en ambos frameworks: Espacio en Checkbox y Switch, flecha abajo en Radio Group, Enter/Escape en Menubar con retorno a Archivo y PageDown sobre el viewport real de Scroll Area (scrollTop 194).
 
-Cuatro auditorías axe-core 4.11.1 de las composiciones cerradas y estables: cero infracciones automáticas. Permanecen comprobaciones incompletas de contraste. No es certificación WCAG ni una matriz exhaustiva de todos los estados abiertos, temas o lectores de pantalla.
+Cuatro auditorías axe-core 4.11.1 de composiciones cerradas y estables: cero infracciones automáticas. Quedan comprobaciones incompletas de contraste y, en React, nombres de controles conmutables; los nombres y estados visibles se revisaron manualmente. No es certificación WCAG ni cobertura exhaustiva de todos los estados, temas, navegadores o lectores de pantalla.
 
-La fixture anterior de SSR/hidratación Angular conserva ID, DOM e interacción. React conserva su smoke SSR y regresión de hidratación anterior. No se presenta como cobertura SSR exhaustiva de las seis familias nuevas.
+La fixture anterior de SSR/hidratación Angular y la regresión de hidratación React siguen disponibles. No se declara cobertura SSR exhaustiva de las seis familias nuevas.
 
 ## CSS, dependencias y tamaño
 
-Tailwind y CLI exactamente 4.3.3. Un central.css genera ui.css. Sin CSS/SCSS por página ni reglas activas inyectadas en las composiciones revisadas. Los motores conservan variables dinámicas de geometría. Los assets mantienen hash de contenido en su URL.
+Tailwind y CLI exactamente 4.3.3. Un central.css genera ui.css; sin CSS/SCSS por página. La composición revisada tiene una sola hoja activa y cero reglas de style inyectadas. Los motores conservan sus variables dinámicas de geometría.
 
-Angular Router 21.2.27 se añade por RouterLink del Breadcrumb oficial; se configura Router y base URL en los consumidores. No se añaden dependencias a Tenant. npm audit: cero avisos al verificar esta entrega. Cero Bootstrap en el lockfile.
+ngx-scrollbar 19.1.5 es dependencia oficial requerida por Scroll Area de Spartan, fijada en el workspace y declarada peer de Angular. Se extrae su CSS estructural antes del linker para evitar hoisting de estilos duplicados; los cinco defaults visuales de Helm se trasladan al CSS central. La adaptación no reescribe métodos ni eventos. Otros consumidores Angular deben aplicar esta extracción durante su build para conservar CSS único; el build estándar de ngx-scrollbar puede inyectar sus estilos originales. No se añaden dependencias a Tenant.
 
-Gzip medido en consumidores de catálogo completo: CSS 44108 B, Angular 296199 B, React 298475 B. Presupuestos 48000, 320000 y 325000 B respectivamente. No son tiempos de carga ni medidas de un componente aislado.
+Gzip de consumidores de catálogo completo: CSS 49041 B, Angular 314426 B, React 309579 B. Presupuestos 54000, 355000 y 345000 B. No son tiempos de carga ni tamaños aislados de un componente. Assets con hash de contenido. Cero Bootstrap en lockfile; auditoría npm registrada con esta entrega.
 
 ## Procedencia y alcance
 
-Spartan Brain/Helm/CDK y shadcn/Base UI oficiales. Las seis familias nuevas conservan métodos, eventos, props y clases originales; adaptación de imports y namespaces. BreadcrumbEntry React es alias del BreadcrumbItem oficial para conservar el tipo público anterior. Angular expone el alias link de RouterLink. Las APIs previas de navegación permanecen disponibles.
+Spartan Brain/Helm/CDK y shadcn Base Nova/Base UI oficiales, con fuentes, licencias y hashes archivados. Aliases FcsHelmCheckbox/FcsHelmRadio/FcsHelmSwitch y CheckboxControl/SwitchControl evitan reemplazar las APIs nativas existentes. Pagination es una composición oficial de presentación: el consumidor controla datos y límites; no se inventa un motor de consulta.
 
-Ejemplos sintéticos, sin persistencia ni servicios de Tenant. Sin aceptación productiva, componentes Pro, publicación npm o validación en otros motores de navegador. Código privado; el sitio público contiene únicamente documentación, ejemplos sintéticos, bundles y procedencia.
+Ejemplos sintéticos, sin persistencia ni servicios de Tenant. Código privado; sitio público solo con documentación, ejemplos de biblioteca, bundles y procedencia. Sin componentes Pro ni publicación npm.
 
 ## Límite de Tenant
 
-Este lote no escribe en Tenant y la compilación publicada no depende de sus fuentes. Durante la ejecución se detectaron cambios concurrentes en ese directorio: el HEAD permaneció igual, pero variaron el estado de trabajo y el hash global. Se conservaron sin revertir ni incluirlos en los repositorios de biblioteca/documentación. No se afirma que el directorio completo permaneciera idéntico.
+Cero escrituras de este lote en Tenant y cero dependencias de sus fuentes en el build publicado. Se detectaron cambios concurrentes del estado de trabajo durante esta ejecución, con HEAD y número de archivos iguales. Se conservaron sin revertir ni incluirlos en los repositorios de biblioteca/documentación. No se afirma que todo el directorio permaneciera idéntico.

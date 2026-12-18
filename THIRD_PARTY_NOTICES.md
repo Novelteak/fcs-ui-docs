@@ -43,6 +43,12 @@ Context Menu, Hover Card, Collapsible, Toggle, Toggle Group y Breadcrumb: origin
 
 Angular Router 21.2.27 (MIT) se añade como peer/dependencia del consumidor por RouterLink del Breadcrumb original. BreadcrumbEntry React es alias del BreadcrumbItem oficial para conservar el tipo BreadcrumbItem ya exportado. MoreHorizontal se añade al puente de iconos Lucide existente. El menú por botón usa Dropdown Menu oficial y ofrece las mismas acciones en teclado y pantallas táctiles.
 
+## Ampliación 0.11.0-alpha.1
+
+Spartan Helm checkbox, radio-group, switch, menubar, pagination y scroll-area y shadcn Base Nova: fuentes oficiales MIT, snapshots y hashes registrados. Se conservan motores Brain/CDK y Base UI. Aliases para evitar colisiones con APIs nativas existentes. Los cinco defaults visuales de Scroll Area y el CSS estructural de ngx-scrollbar pasan al CSS central mediante adaptación de compilación; no se reescriben métodos ni eventos del motor.
+
+ngx-scrollbar 19.1.5, MIT, Murhaf Sousli; dependencia requerida por Scroll Area de Spartan. Licencia archivada en vendor/ngx-scrollbar/LICENSE y reproducida abajo. Geometría dinámica original conservada. Zard UI sigue siendo referencia, no dependencia instalada.
+
 ## Textos de licencia incluidos en la distribución
 
 Textos originales de las fuentes incorporadas y dependencias directas disponibles en esta entrega.
@@ -1108,4 +1114,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+```
+
+### ngx-scrollbar 19.1.5
+
+```text
+MIT License
+
+Copyright (c) 2018-2026 Murhaf Sousli
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ```
