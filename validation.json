@@ -1,6 +1,6 @@
 {
-  "version": "0.13.0-alpha.1",
-  "sourceCommit": "d7fed0b762c6c3580ce5335d245b4c8f1cbf1d24",
+  "version": "0.14.0-alpha.1",
+  "sourceCommit": "36f606e3fabd87f888ad6d8acdc9823a4ae8432b",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 108,
-    "executions": 432,
+    "casesPerFramework": 125,
+    "executions": 500,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 108,
+        "tests": 125,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 108,
+        "tests": 125,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 108,
+        "tests": 125,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 108,
+        "tests": 125,
         "failures": 0
       }
     ],
@@ -59,8 +59,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 22
+              "nodes": 42
             }
           ]
         },
@@ -70,8 +74,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 24
+              "nodes": 39
             }
           ]
         },
@@ -82,7 +90,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 22
+              "nodes": 53
             }
           ]
         },
@@ -93,7 +101,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 24
+              "nodes": 48
             }
           ]
         }
@@ -104,52 +112,52 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.12.0-alpha.1",
+      "previous": "0.13.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.12.0-alpha.1",
+      "previous": "0.13.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.12.0-alpha.1",
+      "previous": "0.13.0-alpha.1",
       "removed": [],
-      "exports": 413
+      "exports": 467
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.12.0-alpha.1",
+      "previous": "0.13.0-alpha.1",
       "removed": [],
-      "exports": 282
+      "exports": 324
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 396511,
-      "gzipBytes": 53736,
-      "phase12BaselineGzip": 51576,
-      "maxGzip": 59000,
+      "bytes": 457592,
+      "gzipBytes": 60655,
+      "phase13BaselineGzip": 53736,
+      "maxGzip": 62000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1331647,
-      "gzipBytes": 336748,
-      "phase12BaselineGzip": 318549,
-      "maxGzip": 385000,
+      "bytes": 1392891,
+      "gzipBytes": 349927,
+      "phase13BaselineGzip": 336748,
+      "maxGzip": 395000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1124865,
-      "gzipBytes": 345031,
-      "phase12BaselineGzip": 312424,
-      "maxGzip": 390000,
+      "bytes": 1215847,
+      "gzipBytes": 372488,
+      "phase13BaselineGzip": 345031,
+      "maxGzip": 395000,
       "passed": true
     }
   ],
@@ -168,25 +176,26 @@
   },
   "manualInteractions": {
     "angular": {
-      "nativePointerDrag": {
-        "before": 50,
-        "after": 58
-      },
-      "kbdEnterAndSpaceCount": 2
+      "drawerKeyboardOpen": true,
+      "textareaEditAndSave": true,
+      "navigationKeyboardOpenAndEscape": true
     },
     "react": {
-      "nativePointerDrag": {
-        "before": 50,
-        "after": 58.078
-      },
-      "nativeOtpInput": true,
-      "kbdEnterAndSpaceCount": 2
+      "drawerKeyboardOpen": true,
+      "inputEditAndSave": true,
+      "escapeTested": true,
+      "navigationActiveLinkAndStatus": true,
+      "disabledTriggerContract": "aria-disabled=true; native disabled=false, official Base UI roving focus contract"
     },
-    "singleStylesheet": true,
-    "injectedActiveRules": 0,
-    "mobileWidth": 390,
-    "mobileScrollWidth": 390,
-    "note": "Datos sintéticos; no autenticación ni servicios de Tenant."
+    "mobile": {
+      "width": 390,
+      "documentWidth": 390,
+      "tableColumns": 6,
+      "tableWidth": 640,
+      "tableViewport": 326,
+      "drawerWidth": 390
+    },
+    "scope": "Local synthetic composition; native browser interactions. Complete focus and navigation assertions in regression reports."
   },
   "limits": [
     "No production Tenant acceptance",

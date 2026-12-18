@@ -1264,3 +1264,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+## Lote 0.14.0-alpha.1
+
+Navigation Menu, Drawer, Field, Label, Native Select y Table provienen de Spartan Helm/Brain (MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848) y shadcn base-nova (MIT). Drawer React usa Base UI instalado. Originales en vendor; hashes e imports adaptados en components-provenance.json. Sin dependencias nuevas ni código Pro.
