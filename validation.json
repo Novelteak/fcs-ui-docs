@@ -1,6 +1,6 @@
 {
-  "version": "0.21.0-alpha.1",
-  "sourceCommit": "71c381b7b471fd337a2709a013c71106856ad18c",
+  "version": "0.22.0-alpha.1",
+  "sourceCommit": "17dc6df9124eb0521ce65fcf22c471915edd6a9f",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,9 +10,10 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": true,
-    "headChanged": true,
-    "note": "Cambios concurrentes conservados fuera de esta entrega."
+    "workspaceChangedDuringRun": false,
+    "headChanged": false,
+    "hashVerified": false,
+    "note": "HEAD, estado Git y cantidad de archivos sin cambios; hash integral no disponible por EPERM del sistema al leer una imagen existente."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,36 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 256,
-    "executions": 1024,
+    "casesPerFramework": 276,
+    "executions": 1104,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 256,
+        "tests": 276,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 256,
+        "tests": 276,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 256,
+        "tests": 276,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 256,
+        "tests": 276,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
+      "scope": "Closed component compositions; opened dialogs additionally reviewed manually and in rendered regression tests.",
       "audits": [
         {
           "framework": "angular",
@@ -59,8 +61,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 20
+              "nodes": 37
             }
           ]
         },
@@ -70,8 +76,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 32
+              "nodes": 29
             }
           ]
         },
@@ -82,7 +92,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 23
+              "nodes": 37
             }
           ]
         },
@@ -93,7 +103,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 34
+              "nodes": 29
             }
           ]
         }
@@ -104,25 +114,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.20.0-alpha.1",
+      "previous": "0.21.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.20.0-alpha.1",
+      "previous": "0.21.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.20.0-alpha.1",
+      "previous": "0.21.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.20.0-alpha.1",
+      "previous": "0.21.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -130,25 +140,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598553,
-      "gzipBytes": 77611,
-      "phase20BaselineGzip": 77610,
+      "bytes": 598598,
+      "gzipBytes": 77616,
+      "phase21BaselineGzip": 77611,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1742027,
-      "gzipBytes": 442052,
-      "phase20BaselineGzip": 439411,
+      "bytes": 1753024,
+      "gzipBytes": 444387,
+      "phase21BaselineGzip": 442052,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1758299,
-      "gzipBytes": 524856,
-      "phase20BaselineGzip": 523798,
+      "bytes": 1765031,
+      "gzipBytes": 526907,
+      "phase21BaselineGzip": 524856,
       "maxGzip": 600000,
       "passed": true
     }
@@ -167,44 +177,34 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic official component library; not Tenant acceptance",
-    "angularKeyboard": {
-      "ArrowRight": "Real focus moved from 16 to 17; selected dates remained 16 and 18",
-      "Enter": "Added 2026-12-17; retained the other two dates"
+    "scope": "Synthetic library examples; no Tenant acceptance",
+    "angularNested": {
+      "childRole": "alertdialog",
+      "initialFocus": "Volver a la ficha",
+      "Escape": "Child closes after official animation; parent remains; focus returns to Revisar guardado"
     },
-    "reactKeyboard": {
-      "ArrowRight": "Real focus and data-focused both 17; selection remained 16 and 18",
-      "Space": "Added 2026-12-17; retained the other two dates",
-      "adapter": "Existing CalendarDayButton ref forwarded to Button; original effect and handlers retained"
+    "reactMobileNested": {
+      "TabFromLastButton": "Wraps to Volver a la ficha inside child",
+      "Cancel": "Focus returns to Revisar guardado; Borrador móvil remains in input; parent remains open"
     },
-    "angularNavigation": {
-      "year": "2027 accepted with two complete allowed years",
-      "month": "February 2027 accepted; selected date stayed 2026-12-16",
-      "blockedTarget": "January 2027 rejected when focused day 16 is Saturday; source behavior retained",
-      "language": "English labels and December text updated without changing selected value"
-    },
-    "mobile": {
+    "mobileSheetBackdrop": {
       "width": 390,
-      "documentScrollWidth": 390,
-      "tables": 4,
-      "weekdayColumnsPerTable": 7,
-      "angularTableWidths": [
-        224,
-        224,
-        224,
-        263.9375
-      ]
+      "left": 97.5,
+      "right": 390,
+      "outsidePoint": [
+        48.75,
+        40
+      ],
+      "angular": "Backdrop closes; saved remains Ninguno; reopened draft Borrador sin guardar",
+      "react": "Backdrop closes; reopened draft Borrador React conservado"
     },
-    "audits": "Four axe-core 4.11.1 runs, final JSON reports retained with incomplete checks.",
-    "reactOfficialLocale": {
-      "source": "react-day-picker/locale",
-      "previousButton": "Ir al mes anterior",
-      "uniqueNavLabels": 3
+    "mobileDrawerSwipe": {
+      "direction": "bottom",
+      "angular": "Dragging official .spartan-drawer-handle closes drawer; removal awaited after animation",
+      "react": "Dragging official drawer-swipe-handle closes drawer; removal awaited after animation",
+      "limit": "Only bottom-direction swipe manually validated; not every gesture or device."
     },
-    "renderedContracts": {
-      "multipleMax": "Brain 1.11.3 and DayPicker 10.0.3 reset to the fourth date when max=3",
-      "navigation": "Brain native disabled; DayPicker aria-disabled with official click guard. Clicks verified at both boundaries."
-    }
+    "accessibilityScope": "Four closed-composition axe audits; modal roles, native controls and focus separately checked in rendered tests and manual interactions."
   },
   "limits": [
     "No production Tenant acceptance",

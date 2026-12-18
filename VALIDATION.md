@@ -1,41 +1,41 @@
-# Validación de 0.21.0-alpha.1
+# Validación de 0.22.0-alpha.1
 
 ## Compilación y contratos
 
-`npm run verify` construye cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento Angular/React, smoke SSR y 38 pruebas Node. Ninguna API eliminada frente al baseline real 0.20.0-alpha.1. Se añaden cuatro reexports Angular: provideFcsCalendarI18n, injectFcsCalendarI18n, FcsCalendarI18nService y el tipo FcsCalendarI18n. Sin dependencias nuevas; Tailwind y CLI permanecen fijados en 4.3.3.
+`npm run verify` construye cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento entre frameworks, smoke SSR y 38 pruebas Node. Ninguna API eliminada frente al baseline real 0.21.0-alpha.1. Contratos/styles/Angular/React conservan 32/2/642/440 exports: este lote amplía variantes y composiciones oficiales existentes, sin presentar familias nuevas. Sin dependencias nuevas. Tailwind y CLI permanecen fijados en 4.3.3.
 
-## Navegador
+## Regresión renderizada
 
-256 casos por framework en escritorio (1280 px) y móvil (390 px): 1024 ejecuciones. Los 18 nuevos cubren semilla múltiple y fechas completas; flechas con foco real y añadir/quitar; mínimo y máximo por motor; fines de semana y feriado disabled; bloqueo y restauración; limpieza externa; idioma con selección persistente y semana iniciada en lunes; navegación por mes y límites; dos grillas de intervalo y extremos iniciales; intervalo entre meses y extremos invertidos; bloqueo en ambos meses; selectores reales de año con cambio y restauración; selección individual; reset de tres selecciones conservando idioma; cuatro grillas completas, ancho móvil y CSS único.
+276 casos por framework en escritorio (1280 px) y móvil (390 px): 1104 ejecuciones. Los 20 nuevos cubren cuatro bordes de Sheet y cuatro direcciones de Drawer; geometría visible dentro del viewport; tipos reales input text/textarea; cancelar, guardar y persistir borradores; Escape y retorno de foco; disparadores disabled; ficha principal persistente; Alert Dialog hijo con nombre y rol; cancelar hijo conservando padre y foco; confirmar sin cerrar padre; cierre por Escape en orden hijo/padre; composición con dos select nativos y una sola hoja activa.
 
-Las primeras comprobaciones detectaron incompatibilidad entre el prefijo adaptado y los selectores de las directivas Brain de cabecera. Se corrigió conservando el tag oficial hlm-select como alias y reutilizando las directivas originales. Las etiquetas se reenvían al botón real del Select Trigger. Los helpers de regresión usan sus nombres accesibles efectivos: el data-slot del botón es compartido con la directiva Button. La muestra de navegación permite años completos 2026/2027, para que cambiar de año no solicite un mes fuera de sus límites; múltiple e intervalo conservan diciembre 2026 a febrero 2027.
+La simulación enfoca el disparador antes de hacer click: HTMLElement.click() por sí solo no reproduce el enfoque de un click nativo y produciría una expectativa incorrecta al comprobar restoreFocus de CDK. Las interacciones manuales confirman el mismo retorno en el navegador real. Se espera el final de las animaciones oficiales antes de verificar desmontaje y foco.
 
-Cuatro auditorías axe-core 4.11.1 sobre la composición de este lote: Angular y React en escritorio y móvil. Los resultados finales, infracciones y comprobaciones incompletas se registran en validation.json. Una auditoría automática no certifica WCAG ni cubre todos los temas, estados, lectores o navegadores.
+## Revisión manual y accesibilidad
 
-Se verifican además interacciones de teclado y cambios reales de los selectores desde el navegador. Se conservan las fixtures históricas SSR/hidratación; el smoke SSR no constituye una matriz exhaustiva para estos calendarios ni aceptación con servicios Tenant.
+Cuatro auditorías axe-core 4.11.1 de las composiciones cerradas Angular/React en escritorio y móvil. Los resultados finales y comprobaciones incompletas se publican en validation.json. No se presentan como auditorías exhaustivas de todos los diálogos abiertos ni como certificación WCAG.
 
-## Fuentes oficiales y adaptaciones
+Los estados abiertos se verifican con pruebas renderizadas y revisión manual. Angular: el hijo tiene role alertdialog, enfoca Volver a la ficha y Escape cierra solo el hijo; tras la animación el foco vuelve a Revisar guardado y el padre permanece. React móvil: Tab desde el último botón vuelve al primero dentro del hijo; cancelar devuelve el foco al disparador y mantiene el input del padre.
 
-FcsCalendar, FcsCalendarMulti y FcsCalendarRange reutilizan Spartan Helm, commit bbdfe3c28a5cf187c135bd41b27354355f739848, y Brain 1.11.3. React utiliza Calendar oficial shadcn/Base Nova sobre DayPicker 10.0.3, con los locales es/enUS de react-day-picker/locale ya instalado, que extienden date-fns e incluyen traducciones ARIA. No se añade un motor de selección, parsing, intervalos o navegación.
+Backdrop del Sheet móvil: ambos frameworks cierran sin guardar y conservan el borrador al reabrir. Panel derecho observado con viewport 390 px, borde izquierdo 97.5 y derecho 390. Drawer inferior móvil: arrastrar el handle oficial cierra el panel en ambos frameworks; se espera su desmontaje tras la animación. Esto no certifica todas las direcciones de gesto, snapPoints, dispositivos o lectores.
 
-Los cuatro reexports Angular son alias directos del proveedor, función de inyección, servicio y tipo i18n de Brain. El ejemplo proporciona la configuración localmente y llama use(); la misma API admite configuración global por el consumidor. El objeto de textos usa Intl.DateTimeFormat, sin un servicio de traducción nuevo. React configura locale por instancia. Las fechas se representan como año-mes-día civil local; no se serializan mediante toISOString ni se convierten a UTC.
+## Fuentes y diseño central
 
-La adaptación de namespace conserva hlm-select como alias adicional de FcsHelmSelect. Solo las cabeceras Calendar usan ese tag para que BrnCalendarMonthSelect y BrnCalendarYearSelect apliquen sus selectores oficiales. Los métodos y eventos de Brain permanecen intactos. Se añaden monthAriaLabel/yearAriaLabel a los tres calendarios, y ariaLabel opcional (default null) al Select Trigger, reenviado a su botón real. No se modifica el tipo de control ni su gestión de foco.
+Sheet, Drawer, Dialog y Alert Dialog proceden de las fuentes oficiales Spartan Helm/Brain y shadcn/Base UI ya instaladas. Se conservan vendor, generador, licencias y hashes. No hay cambios en métodos o clases de esos componentes en este lote: los estados, valores y snapshots de guardado son del consumidor del ejemplo.
 
-La auditoría inicial encontró contraste insuficiente en días adyacentes activos de Angular con opacity-50. La adaptación usa text-muted-foreground de la receta oficial Calendar de shadcn para esos días; se conservan los tokens centrales y las recetas restantes. No se inventan colores ni se ocultan fechas. El wrapper React CalendarDayButton declara un ref y un efecto para enfocar, pero la fuente congelada no pasaba ese ref al Button. El generador reenvía ref={ref}, conservando handlers, clases y efecto originales. Se prueba document.activeElement, no solo el atributo data-focused. React asigna nombres únicos a sus tres navegaciones mediante labels.labelNav de DayPicker; no altera su estructura ni motor. Los originales de vendor permanecen intactos; provenance.json registra fuentes, hashes y cada adaptación.
+Angular usa FCS_SHEET_IMPORTS, FCS_DRAWER_IMPORTS, FcsHelmDialogImports y FCS_ALERT_DIALOG_IMPORTS; los aliases de Dialog son los de Helm oficiales. side vive en Sheet y direction en Drawer. React usa side en SheetContent y swipeDirection en Drawer; top/bottom se corresponden con up/down. Se utiliza showSwipeHandle, sin escribir listeners de gestos propios.
 
-Una sola fuente de diseño: packages/styles/central.css. Una sola hoja generada: assets/ui.css. Sin CSS/SCSS de página, sin hojas activas inyectadas y cero Bootstrap. La geometría dinámica de motores oficiales sigue permitida.
+El Alert Dialog se compone dentro del diálogo principal. Confirmar guarda localmente y cierra solo el hijo; cancelar no guarda. Cerrar la ficha sincroniza el estado del hijo. Escape, overlays, foco, scroll y restauración pertenecen al motor oficial de cada framework. Se conservan input text, textarea y select HTML reales.
 
-## Diferencias y límites
+Una sola fuente de diseño: packages/styles/central.css. Una sola hoja generada: assets/ui.css. Sin CSS/SCSS por página, estilos inline propios ni Bootstrap. Se conserva la geometría dinámica de los motores. Las clases de composición usan las utilidades centrales existentes, sin recetas visuales nuevas.
 
-Al llegar al máximo de selección múltiple, Brain 1.11.3 y DayPicker 10.0.3 reinician el array con la siguiente fecha. DayPicker usa aria-disabled y un guard para sus botones de navegación, manteniéndolos enfocables; Brain usa disabled nativo. Las pruebas verifican que hacer click en ambos extremos no sale del rango. Las expectativas iniciales sobre un máximo de una versión anterior de DayPicker y sobre disabled nativo se corrigieron contra la implementación instalada. El mínimo controla la deselección interactiva y no impide que el consumidor vacíe el estado externamente. El primer click de intervalo puede dejar endDate vacío en Brain; DayPicker permite un intervalo de longitud cero. Estas diferencias se conservan y se documentan, sin una falsa API equivalente.
+## Límites y entrega
 
-Múltiple e individual bloquean fines de semana y 2026-12-25. El intervalo solo aplica sus límites externos, por lo que puede incluir fines de semana. Bloquear selección de fechas no promete bloquear la navegación: se conserva la separación de comportamiento oficial. Cambiar mes, año o idioma no guarda una fecha nueva por sí mismo. Brain rechaza un destino cuyo día enfocado queda bloqueado; la cabecera se restaura.
+No se fuerza una API común de gestos o snapPoints, ni se certifica una matriz de drawers anidados. Se mantienen las limitaciones anteriores documentadas, incluida la lista paginada Angular ante un trigger nativo disabled. Se conservan las fixtures históricas SSR/hidratación; el smoke SSR no equivale a validación exhaustiva de modales abiertos o hidratación de cada variante.
 
-Se mantiene la limitación de la lista paginada Angular documentada en 0.20: el foco por flechas puede quedar antes de un botón nativo disabled. Este lote no la modifica. No hay publicación npm ni aceptación en Tenant con permisos, servicios o datos reales.
+Presupuestos gzip: CSS 85000 bytes, consumidor Angular 500000 y React 600000. Las métricas, API, auditoría npm, pruebas y alcance se registran en validation.json. No mide tiempos de carga ni declara aceptación de Tenant.
 
-## Entrega y frontera
+La publicación contiene documentación, ejemplos sintéticos y runtime de la biblioteca. Excluye fuentes, pilotos, snapshots y tarballs de Tenant. Se compara Tenant en solo lectura al inicio y al final; cualquier cambio concurrente se conserva. No se publica en npm ni se modifica Tenant o sus dependencias.
 
-Presupuestos gzip: CSS 85000 bytes, consumidor Angular 500000 y React 600000. Métricas reales, API, auditoría npm y resultados filtrados en validation.json. La documentación pública contiene ejemplos sintéticos, licencias y procedencia; excluye fuentes, pilotos, snapshots y tarballs de Tenant. Tenant se compara en solo lectura al inicio y al final; cualquier cambio concurrente se conserva y se informa sin atribuirlo a esta entrega.
+## Frontera de Tenant
 
-Durante esta ejecución cambiaron HEAD, estado y hash de Tenant por trabajo concurrente fuera de esta biblioteca. Se conservaron esos cambios íntegramente; esta entrega realizó cero escrituras en Tenant. Los snapshots privados no se publican.
+Cero escrituras de esta entrega en Tenant. HEAD, estado Git y cantidad de archivos coinciden con el inventario inicial; se conserva el trabajo preexistente. No se pudo repetir el hash integral: el sistema devolvió EPERM al leer una imagen existente, incluso en la comprobación elevada. No se cambiaron permisos ni archivos para resolverlo.
