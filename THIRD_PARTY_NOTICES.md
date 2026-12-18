@@ -1338,3 +1338,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Lote 0.16.0-alpha.1
+
+Attachment, Bubble, Message y Marker: Spartan Helm MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848, y shadcn Base Nova MIT, registros originales archivados. Namespace/imports adaptados; eventos, métodos y clases originales conservados. Shimmer y scroll-fade proceden de @spartan-ng/brain/hlm-tailwind-preset.css 1.11.3, con propiedades, keyframes y reduced-motion originales incorporados al CSS central. Sin dependencias nuevas ni código Pro. Los textos de licencia completos anteriores cubren estas fuentes.

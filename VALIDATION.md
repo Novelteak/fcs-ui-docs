@@ -1,29 +1,21 @@
-# Validación de 0.15.0-alpha.1
+# Validación de 0.16.0-alpha.1
 
 ## Compilación y contratos
 
-npm run verify construye los cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento de frameworks, smoke SSR y 38 pruebas Node. Comparación contra el snapshot real 0.14.0-alpha.1, sin exports eliminados. Tipos negativos conservados.
+npm run verify construye cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento de frameworks, smoke SSR y 38 pruebas Node. Baseline real 0.15.0-alpha.1: sin exports eliminados; contratos negativos conservados.
 
 ## Navegador
 
-143 casos por framework en escritorio (1280 px) y móvil (390 px): 572 ejecuciones. Los 18 casos nuevos por framework cubren Sidebar (estructura y adaptación, colapso/submenú, enlaces reales, filtro, disabled, atajo/Escape y foco), Autocomplete (filtrado, selección, teclado, vacío/texto libre, valor externo/reset, opción bloqueada y disabled), Input Group (tipos, complementos, botón no submit, guardado/reset y disabled) y Textarea (restricciones nativas, label/descripción, saltos de línea, guardar/reset, readonly y disabled).
+159 casos por framework en escritorio (1280 px) y móvil (390 px): 636 ejecuciones. Los 16 casos nuevos por framework cubren Attachment (IDs/slots, abrir frente a quitar, estados/tamaños/orientación y shimmer, bloqueo/restauración, scroll móvil), Bubble (variantes, alineación/reacción, botón expandible y disabled), Message (slots/alineaciones, texto multilínea, bloqueo del borrador y reset), Marker (variantes, enlace y botón con disabled).
 
-Cuatro auditorías axe-core 4.11.1 y sus comprobaciones incompletas se registran en validation.json. No equivalen a certificación WCAG ni a cobertura exhaustiva de temas, lectores o navegadores. Se conservan las fixtures anteriores de SSR/hidratación; no se declara cobertura SSR exhaustiva del lote ni aceptación de Tenant con servicios reales.
+Cuatro auditorías axe-core 4.11.1 con sus comprobaciones incompletas publicadas en validation.json. No certifican WCAG ni cobertura exhaustiva de temas, lectores, movimiento o navegadores. Se mantienen las fixtures anteriores de SSR/hidratación; no se afirma cobertura SSR exhaustiva de estas cuatro familias ni aceptación con servicios reales de Tenant.
 
-## Fuentes, CSS y diferencias
+## Fuentes, CSS y alcance
 
-Dos familias nuevas (Sidebar y Autocomplete); dos existentes con cobertura dedicada (Input Group y Textarea). Spartan Helm/Brain y shadcn Base Nova oficiales; Autocomplete React proviene de ReUI público MIT fijado. Originales, licencia y hashes archivados. Sin dependencias nuevas.
+Attachment, Bubble, Message y Marker provienen de Spartan Helm y shadcn Base Nova públicos MIT. Originales, licencias y hashes archivados. No se reescriben sus motores, métodos ni clases; namespace e imports adaptados. La semántica y el estado de botones, enlaces, formularios, reacciones y role=log se componen en los ejemplos consumidores.
 
-Tailwind y CLI 4.3.3 exactos; un central.css genera ui.css, cero Bootstrap y sin CSS/SCSS por página. Se activan las variantes Nova originales de ReUI y se enlazan los tokens Sidebar a los tokens centrales. Anchos configurables y geometría de portal/panel conservan el runtime original. La extracción estática antes del linker Angular para Scroll Area/Brain OTP sigue siendo requisito de consumidores externos.
+Tailwind y CLI 4.3.3 exactos; un central.css genera ui.css. Cero Bootstrap, sin CSS/SCSS por página ni dependencias nuevas. Se incorporan shimmer/scroll-fade originales del preset Brain, con propiedades, keyframes y reduced-motion. La extracción estática antes del linker para Scroll Area/Brain OTP se conserva como requisito de consumidores Angular externos; geometría dinámica original en runtime.
 
-Angular Sidebar ignora Ctrl/Cmd+B en campos editables, restaura cookie y usa breakpoint <=768px; React oficial procesa también el atajo en campos, usa defaultOpen/estado controlado y breakpoint <768px. La persistencia de cookie escrita por el motor se conserva. El filtro y los destinos son responsabilidad del consumidor. El menú móvil se cierra con selección o Escape en el ejemplo.
+Attachment presenta estados, no transfiere archivos. Bubble/Message presentan contenido, no ofrecen mensajería ni persistencia. Marker separator es una variante visual, no un rol ARIA inventado. El borrado/restauración y el envío de los ejemplos afectan solo arrays sintéticos locales. Sin fuentes, pilotos, snapshots, servicios ni dependencias Tenant; sin publicación npm ni código Pro.
 
-Angular AutocompleteSearch filtra en el consumidor; React ReUI/Base UI filtra en su motor. Ambos aceptan texto libre. React Input Group enfoca el input al pulsar su addon; Angular conserva un complemento presentacional. Las etiquetas están asociadas explícitamente. No se promete igualdad artificial de props o efectos entre motores.
-
-Auditoría npm y medidas gzip reales en validation.json. Presupuestos del catálogo completo: CSS 70000 B, Angular 420000 B y React 420000 B; no representan tiempos de carga ni tamaños aislados.
-
-## Alcance
-
-La biblioteca editable permanece privada. Pages contiene documentación, ejemplos sintéticos y bundles. Sin fuentes, pilotos, snapshots, servicios ni dependencias Tenant; sin publicación npm ni código Pro. Cero escrituras de este lote en Tenant. La comparación del workspace se publica resumida, preservando cambios concurrentes.
-
-Autocomplete Angular expone clearAriaLabel para nombrar su botón oficial de limpiar; no cambia eventos, métodos ni clases. El contenido de la vista previa usa un div dentro de su sección; el único main pertenece a la documentación. SidebarInset oficial sigue exportado para aplicaciones que lo requieran.
+Medidas gzip y auditoría npm reales en validation.json. Presupuestos del catálogo completo: CSS 74000 B, Angular 430000 B y React 430000 B; no representan tiempos de carga ni tamaños aislados. La comparación de Tenant se publica resumida, preservando cambios concurrentes. Cero escrituras de este lote en Tenant.
