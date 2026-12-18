@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T18:19:54.773Z",
+  "date": "2026-12-18T20:54:04.430Z",
   "records": [
     {
       "family": "tabs",
@@ -5201,6 +5201,49 @@
       ]
     },
     {
+      "family": "chart",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/chart/src/lib/hlm-chart-theme.ts",
+      "target": "packages/angular/src/internal/official/chart/hlm-chart-theme.ts",
+      "sha256": "a0f0853c0391e95a21ff5e4a32ce265b2d6fb80781ae9c038e4b44d68d57bf6d",
+      "adaptedSha256": "f4516ee79cfbcb4cb841bcfe4879d8f9c0de21dcb319902e953f6ef7d386dae0",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/chart/src/lib/hlm-chart-theme.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "chart",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/chart/src/lib/hlm-chart-tooltip.ts",
+      "target": "packages/angular/src/internal/official/chart/hlm-chart-tooltip.ts",
+      "sha256": "1adc6454376967a323d6d18a27dc39e7f4bce672e510fd1f32714ad23e13469c",
+      "adaptedSha256": "dc1f8338bc41a676a3e987c9f224c6f6b11c4cd2283a0cfc53f4ab7bc1c96153",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/chart/src/lib/hlm-chart-tooltip.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "chart",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/chart/src/lib/hlm-chart.ts",
+      "target": "packages/angular/src/internal/official/chart/hlm-chart.ts",
+      "sha256": "fc58be687581a9bf67eb1c3e45e1034a47bf6d60f1d3a7dfd2b5652fc8127b2b",
+      "adaptedSha256": "9dd92b1e40b3b6e886cba6a853c9e238a886e0c9caa211241cdc62f504fed93b",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/chart/src/lib/hlm-chart.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Variables visuales estáticas del host trasladadas a central.css; métodos originales conservados",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
       "family": "tabs",
       "framework": "react",
       "source": "vendor/shadcn/tabs.tsx",
@@ -5929,6 +5972,19 @@
       ]
     },
     {
+      "family": "chart",
+      "framework": "react",
+      "source": "vendor/shadcn/chart.tsx",
+      "target": "packages/react/src/internal/chart.tsx",
+      "sha256": "1869f68f2eb0108071681c78f3827280fb38212ce7b145139d7ed5d65823ec40",
+      "adaptedSha256": "3cc5c89f2aa330e74e6c29f46198f6d59f9a29ef06101cadc69bffb6d9d37188",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/chart.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "Lógica, composición, props y clases originales sin reescritura"
+      ]
+    },
+    {
       "family": "sidebar-hook",
       "framework": "react",
       "source": "vendor/shadcn/use-mobile.ts",
@@ -5971,12 +6027,12 @@
     },
     "source": "vendor/spartan/libs/registry/src/styles/style-nova.css",
     "sha256": "21e2717bd8810c4482b57433bb28511f22f3761ba41aacae57f49ac58254fa67",
-    "rules": 367,
+    "rules": 369,
     "target": "packages/styles/central.css",
     "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm."
   },
-  "version": "0.17.0-alpha.1",
-  "sourceCommit": "b0dbcc5307d9e0a632250671c0b6c237c5e1e4f1",
+  "version": "0.18.0-alpha.1",
+  "sourceCommit": "a5b1af6240b4dd198a2ef2a1114413bd56c0f078",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",

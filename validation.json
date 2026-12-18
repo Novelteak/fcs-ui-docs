@@ -1,6 +1,6 @@
 {
-  "version": "0.17.0-alpha.1",
-  "sourceCommit": "b0dbcc5307d9e0a632250671c0b6c237c5e1e4f1",
+  "version": "0.18.0-alpha.1",
+  "sourceCommit": "a5b1af6240b4dd198a2ef2a1114413bd56c0f078",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,9 +10,9 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": false,
+    "workspaceChangedDuringRun": true,
     "headChanged": false,
-    "note": "Sin cambios en la comparación de Tenant."
+    "note": "Cambios concurrentes conservados fuera de esta entrega."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 183,
-    "executions": 732,
+    "casesPerFramework": 203,
+    "executions": 812,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 183,
+        "tests": 203,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 183,
+        "tests": 203,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 183,
+        "tests": 203,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 183,
+        "tests": 203,
         "failures": 0
       }
     ],
@@ -60,11 +60,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 2
+              "nodes": 4
             },
             {
               "id": "color-contrast",
-              "nodes": 36
+              "nodes": 123
             }
           ]
         },
@@ -75,11 +75,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 2
+              "nodes": 4
             },
             {
               "id": "color-contrast",
-              "nodes": 31
+              "nodes": 100
             }
           ]
         },
@@ -90,11 +90,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 2
+              "nodes": 4
             },
             {
               "id": "color-contrast",
-              "nodes": 35
+              "nodes": 150
             }
           ]
         },
@@ -105,11 +105,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 2
+              "nodes": 4
             },
             {
               "id": "color-contrast",
-              "nodes": 31
+              "nodes": 154
             }
           ]
         }
@@ -120,52 +120,52 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.16.0-alpha.1",
+      "previous": "0.17.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.16.0-alpha.1",
+      "previous": "0.17.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.16.0-alpha.1",
+      "previous": "0.17.0-alpha.1",
       "removed": [],
-      "exports": 598
+      "exports": 608
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.16.0-alpha.1",
+      "previous": "0.17.0-alpha.1",
       "removed": [],
-      "exports": 431
+      "exports": 438
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 568224,
-      "gzipBytes": 73785,
-      "phase16BaselineGzip": 68550,
+      "bytes": 572708,
+      "gzipBytes": 74792,
+      "phase17BaselineGzip": 73785,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1566495,
-      "gzipBytes": 385280,
-      "phase16BaselineGzip": 365431,
-      "maxGzip": 465000,
+      "bytes": 1697535,
+      "gzipBytes": 430530,
+      "phase17BaselineGzip": 385280,
+      "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1324930,
-      "gzipBytes": 399053,
-      "phase16BaselineGzip": 381679,
-      "maxGzip": 465000,
+      "bytes": 1737957,
+      "gzipBytes": 520284,
+      "phase17BaselineGzip": 399053,
+      "maxGzip": 600000,
       "passed": true
     }
   ],
@@ -184,26 +184,25 @@
   },
   "manualInteractions": {
     "passed": true,
-    "react": {
-      "realClipboardMatches": true,
-      "numberShortcutSelects": "soporte",
-      "keyboardNavigation": true,
-      "multipleSelection": [
-        "correo",
-        "resumen"
-      ],
-      "validFormData": true,
-      "reset": true,
-      "traceEnter": true
-    },
     "angular": {
-      "numberShortcut": true,
-      "invalidSubmissionNotSaved": true,
-      "validFormData": true,
-      "nativeInputLabel": true,
-      "finalStepAutomaticAudit": []
+      "barArrowTooltip": "FebPlan140",
+      "mobileCompositionWidth": 390,
+      "mobileDocumentWidth": 390,
+      "svgWidth": 326
     },
-    "note": "Interacciones manuales en navegador con datos sintéticos. Sin servicios Tenant."
+    "react": {
+      "barArrowTooltip": "FebPlan140",
+      "seriesAndPeriodNative": true,
+      "compositionRowsAfterThreeMonths": 12,
+      "updateEmptyAndReset": true,
+      "scatterPointerTooltip": true,
+      "scatterKeyboardTooltip": false
+    },
+    "css": {
+      "activeStylesheets": 1,
+      "injectedActiveRules": 0
+    },
+    "note": "Datos sintéticos. Dispersión Recharts 3.8.0 conserva interacción original por puntero; tabla alternativa completa. No hay servicios Tenant."
   },
   "limits": [
     "No production Tenant acceptance",
