@@ -1,27 +1,33 @@
-# Validación de 0.9.0-alpha.1
+# Validación de 0.10.0-alpha.1
 
 ## Compilación y contratos
 
-`npm run verify` termina correctamente: cuatro paquetes, Angular AOT/APF, declaraciones React, instalación de tarballs en consumidores independientes, aislamiento de frameworks y 38 pruebas Node. Sin exports eliminados frente al snapshot real de 0.8.0-alpha.1. Se conservan las pruebas de tipos negativos de ambos adaptadores.
+`npm run verify` termina correctamente: cuatro paquetes, Angular AOT/APF, declaraciones React, consumidores independientes instalados desde tarballs, aislamiento de frameworks y 38 pruebas Node. Sin exports eliminados frente al snapshot real de 0.9.0-alpha.1. Se conservan los tipos negativos de ambos adaptadores.
 
 ## Navegador
 
-56 casos Angular y 56 React, ejecutados en escritorio (1280 px) y móvil (390 px): 224 ejecuciones, cero fallos. Las doce pruebas nuevas por framework comprueban confirmación/cancelación/Escape sin confirmar, foco, slider con flechas/Home/End, rango, reset/disabled, progreso determinado/indeterminado, skeleton con busy, imagen/fallback/restauración y orientación de separadores. Se conserva la regresión anterior. Angular comprueba además que el indicador quede en la pista y que la animación indeterminada sea la oficial.
+68 casos por framework, Angular y React en escritorio (1280 px) y móvil (390 px): 272 ejecuciones, cero fallos. Las doce pruebas nuevas por framework comprueban menú contextual por clic derecho, disabled, submenú, checkbox, Escape y alternativa por botón; Hover Card con información complementaria; Collapsible con borrador y control externo; Toggle, grupos único/múltiple, reset/disabled y Breadcrumb con enlaces reales y página actual.
 
-Cuatro auditorías axe-core 4.11.1 de la composición, ambos frameworks en escritorio/móvil: cero infracciones automáticas. Permanecen comprobaciones incompletas de contraste y, en Angular, aria-prohibited-attr y aria-valid-attr-value. No es certificación WCAG, ni una auditoría exhaustiva de todos los estados abiertos.
+Hover Card de React se comprueba por hover en la suite y por Tab real en el navegador. La prueba inicial de foco programático tras usar el ratón se sustituyó por la comprobación del hover; no se alteró el motor. El botón de acciones se comprobó con Enter/Escape reales. Los atajos de menú contextual no se prometen como equivalentes entre sistemas; el botón ofrece el acceso por teclado y táctil.
 
-La fixture previa de SSR/hidratación Angular conserva ID, DOM y funcionamiento; React conserva su smoke SSR y prueba de hidratación. No se presenta como una matriz SSR exhaustiva de las seis familias nuevas.
+Cuatro auditorías axe-core 4.11.1 de las composiciones cerradas y estables: cero infracciones automáticas. Permanecen comprobaciones incompletas de contraste. No es certificación WCAG ni una matriz exhaustiva de todos los estados abiertos, temas o lectores de pantalla.
 
-## CSS y dependencias
+La fixture anterior de SSR/hidratación Angular conserva ID, DOM e interacción. React conserva su smoke SSR y regresión de hidratación anterior. No se presenta como cobertura SSR exhaustiva de las seis familias nuevas.
 
-Tailwind y CLI exactamente 4.3.3. Un único central.css genera ui.css. Sin estilos por página y sin reglas activas de estilo inyectadas en las composiciones revisadas. Los motores oficiales conservan variables dinámicas de geometría.
+## CSS, dependencias y tamaño
 
-Sin nuevas dependencias y sin Bootstrap en el lockfile. npm audit: cero avisos al verificar esta entrega. Las recetas Slider se ubican en @layer components para que la utilidad absolute del Helm original gobierne el indicador. La animación indeterminada se copia del preset oficial. Las URLs de los tres assets llevan hash de contenido para evitar usar JS/CSS de publicaciones anteriores en Pages.
+Tailwind y CLI exactamente 4.3.3. Un central.css genera ui.css. Sin CSS/SCSS por página ni reglas activas inyectadas en las composiciones revisadas. Los motores conservan variables dinámicas de geometría. Los assets mantienen hash de contenido en su URL.
 
-Gzip medido en consumidores de catálogo completo: CSS 43001 B; Angular 265613 B; React 290459 B. Presupuestos: 46000, 310000 y 305000 B respectivamente. No son tiempos de carga ni medidas de un componente aislado.
+Angular Router 21.2.27 se añade por RouterLink del Breadcrumb oficial; se configura Router y base URL en los consumidores. No se añaden dependencias a Tenant. npm audit: cero avisos al verificar esta entrega. Cero Bootstrap en el lockfile.
 
-## Adaptaciones y alcance
+Gzip medido en consumidores de catálogo completo: CSS 44108 B, Angular 296199 B, React 298475 B. Presupuestos 48000, 320000 y 325000 B respectivamente. No son tiempos de carga ni medidas de un componente aislado.
 
-Spartan Brain/Helm y shadcn/Base UI oficiales. Aliases de Progress, Skeleton y Separator conservan sus APIs nativas anteriores. Slider React añade thumbLabels y lo reenvía a getAriaLabel oficial; no se reescriben el motor ni sus eventos. El contrato disabled de Slider Angular usa data-disabled y tabindex=-1.
+## Procedencia y alcance
 
-Ejemplos sintéticos y acciones locales. Sin aceptación productiva de Tenant, APIs reales, otros motores de navegador, lectores de pantalla ni componentes Pro. Los paquetes siguen privados, con tarballs locales; no se publicaron en npm.
+Spartan Brain/Helm/CDK y shadcn/Base UI oficiales. Las seis familias nuevas conservan métodos, eventos, props y clases originales; adaptación de imports y namespaces. BreadcrumbEntry React es alias del BreadcrumbItem oficial para conservar el tipo público anterior. Angular expone el alias link de RouterLink. Las APIs previas de navegación permanecen disponibles.
+
+Ejemplos sintéticos, sin persistencia ni servicios de Tenant. Sin aceptación productiva, componentes Pro, publicación npm o validación en otros motores de navegador. Código privado; el sitio público contiene únicamente documentación, ejemplos sintéticos, bundles y procedencia.
+
+## Límite de Tenant
+
+Este lote no escribe en Tenant y la compilación publicada no depende de sus fuentes. Durante la ejecución se detectaron cambios concurrentes en ese directorio: el HEAD permaneció igual, pero variaron el estado de trabajo y el hash global. Se conservaron sin revertir ni incluirlos en los repositorios de biblioteca/documentación. No se afirma que el directorio completo permaneciera idéntico.

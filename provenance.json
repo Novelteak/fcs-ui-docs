@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T22:38:39.765Z",
+  "date": "2026-12-18T15:11:30.146Z",
   "records": [
     {
       "family": "tabs",
@@ -2131,6 +2131,286 @@
       ]
     },
     {
+      "family": "context-menu",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/context-menu/src/lib/hlm-context-menu-token.ts",
+      "target": "packages/angular/src/internal/official/context-menu/hlm-context-menu-token.ts",
+      "sha256": "f1cf57f0a6d5865c7d6834c65740d863f832de7f6aabfe02db1e484e521c0fd6",
+      "adaptedSha256": "bdef27d801f02dce59262b914a073f619eaf2cfd19a9ba2636d69bd9d3f8091e",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/context-menu/src/lib/hlm-context-menu-token.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "context-menu",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/context-menu/src/lib/hlm-context-menu-trigger.ts",
+      "target": "packages/angular/src/internal/official/context-menu/hlm-context-menu-trigger.ts",
+      "sha256": "f0297383f50d093e8972b33fe85a16418a12f4e40ba83368ea3646e574fa614f",
+      "adaptedSha256": "23c7a5564190d70e32a3fece2c1090877ee1fbc6bbf29f06deda3b5f707830c4",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/context-menu/src/lib/hlm-context-menu-trigger.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "hover-card",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/hover-card/src/lib/hlm-hover-card-content.ts",
+      "target": "packages/angular/src/internal/official/hover-card/hlm-hover-card-content.ts",
+      "sha256": "4dd95525a84a6d021fe70cc8e523b0c98215a26b2a24aa460b29f1288c662b9d",
+      "adaptedSha256": "5584deaa0bbfa047665bfa5179e5fcbb39d327445d3065ec8158c87935d071db",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/hover-card/src/lib/hlm-hover-card-content.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "hover-card",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/hover-card/src/lib/hlm-hover-card-portal.ts",
+      "target": "packages/angular/src/internal/official/hover-card/hlm-hover-card-portal.ts",
+      "sha256": "6e67bb9ba512a1a8353eff3e983e553a601e87f465c139c0f60f078fc3bf5497",
+      "adaptedSha256": "7b1b72e11c4b0ec41464a6dce64169cd84b416d8887ef97b6f8180aebe8ef800",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/hover-card/src/lib/hlm-hover-card-portal.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "hover-card",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/hover-card/src/lib/hlm-hover-card-trigger.ts",
+      "target": "packages/angular/src/internal/official/hover-card/hlm-hover-card-trigger.ts",
+      "sha256": "de2559231e04336a493e22ca474e02031db9e1c0c904e8363afee7dd80122e33",
+      "adaptedSha256": "3a42dad04f97beffc40dc8bf7ee83024bc891582d1ce9fc2772ac05ee3bab085",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/hover-card/src/lib/hlm-hover-card-trigger.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "hover-card",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/hover-card/src/lib/hlm-hover-card.ts",
+      "target": "packages/angular/src/internal/official/hover-card/hlm-hover-card.ts",
+      "sha256": "ad56925ae87cf4d68559efa76919c893fef9455676f4d8f74b36787412e9b7ba",
+      "adaptedSha256": "dfef51f2e43cdf325941dd164c6450fb904412b1590bd1d6488c9e2aa7b42c1e",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/hover-card/src/lib/hlm-hover-card.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "collapsible",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/collapsible/src/lib/hlm-collapsible-content.ts",
+      "target": "packages/angular/src/internal/official/collapsible/hlm-collapsible-content.ts",
+      "sha256": "df91d0ebf17dceb4e96081eee45785303bac663823b75a676e6196e8c906e7b6",
+      "adaptedSha256": "f0ea6289531c5817364147e51266c4a547f81fd7db9b2718e2f6bf159a539523",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/collapsible/src/lib/hlm-collapsible-content.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "collapsible",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/collapsible/src/lib/hlm-collapsible-trigger.ts",
+      "target": "packages/angular/src/internal/official/collapsible/hlm-collapsible-trigger.ts",
+      "sha256": "3c2415c976cce916568d8aff5f3ec7b97d82665f5be1c4205a6283880c8dcaaf",
+      "adaptedSha256": "6a03c83f178c4bc1d448dd315e019289cbe06d38adb4a5df0155cc36076efd00",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/collapsible/src/lib/hlm-collapsible-trigger.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "collapsible",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/collapsible/src/lib/hlm-collapsible.ts",
+      "target": "packages/angular/src/internal/official/collapsible/hlm-collapsible.ts",
+      "sha256": "bd1b7c65953495c6a6d57c62d53f7ea345ae42eed732f892fa4eafdf5e79afe7",
+      "adaptedSha256": "5eddb5c7f7a6eb1e202c199261c2332dfb0511cb78c31de55a19093b2bdb2a76",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/collapsible/src/lib/hlm-collapsible.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "toggle",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/toggle/src/lib/hlm-toggle.ts",
+      "target": "packages/angular/src/internal/official/toggle/hlm-toggle.ts",
+      "sha256": "d557532bc8274ad9986739438ef4e0daa505128efde087069fdddd29fd1ec6b8",
+      "adaptedSha256": "a027e3a0a5d8a1e6c3c8a468b85a715f6fc8abbdc61a57984501bec6d37b91f1",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/toggle/src/lib/hlm-toggle.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "toggle-group",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/toggle-group/src/lib/hlm-toggle-group-item.ts",
+      "target": "packages/angular/src/internal/official/toggle-group/hlm-toggle-group-item.ts",
+      "sha256": "1410f9067f83b1999dc227edfb504cc8734ebb1677106d6ba5f1595033991142",
+      "adaptedSha256": "5dc5350b9d4b632b69f1972e461cf6a4117acc33901989b149623de9aea732a8",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/toggle-group/src/lib/hlm-toggle-group-item.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "toggle-group",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/toggle-group/src/lib/hlm-toggle-group.token.ts",
+      "target": "packages/angular/src/internal/official/toggle-group/hlm-toggle-group.token.ts",
+      "sha256": "1a00cb2666a45b80737515a3afbca630a8b3396611f009c4926bea301158bade",
+      "adaptedSha256": "b4fd5fe684073fe32cbcdbab9e7b2d598f0c4eb4c25392f1e444053f40e26212",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/toggle-group/src/lib/hlm-toggle-group.token.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "toggle-group",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/toggle-group/src/lib/hlm-toggle-group.ts",
+      "target": "packages/angular/src/internal/official/toggle-group/hlm-toggle-group.ts",
+      "sha256": "4c7e2cd451c4f4523b6db7f05eafbf9b42d8d5428b7d9eebafcca4f121c79a3c",
+      "adaptedSha256": "e6b107175dbfe35100ba5cb8073b1badf8e3dbc7ee90b675949033b0d537a89f",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/toggle-group/src/lib/hlm-toggle-group.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-ellipsis.ts",
+      "sha256": "5635b608826b477493885298351d4c4436e5645e4db87ac4328be5e202de0ec3",
+      "adaptedSha256": "ff8174ea7b8d3f155bafe813e66358312703437fc0207281081dc0ce9dab2c19",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-ellipsis.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-item.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-item.ts",
+      "sha256": "dc1075c77d065fbddf2a4c6afea80e844b4c4516ac129dc80abde5c7eba3995c",
+      "adaptedSha256": "d45c127ff513bd39d515df9e16535df868032dd8755a12065300b3c0bd086bff",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-item.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-link.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-link.ts",
+      "sha256": "0266c026037e4dd1e541a19d5cf95a6e23e1f1d9ba5d0707ef3a2e2d01541ae5",
+      "adaptedSha256": "805e49f284b12d68dc1ff3241a26ef40f3b58248730ba152f091dd5958cb3f16",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-link.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-list.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-list.ts",
+      "sha256": "5c329e5553243067466573029a219d5fb0b6874eeee65bf1239d98a28ab87b4d",
+      "adaptedSha256": "2cbdaadea171721b26d1d25c30ad9d13707aa02faa3f11d73a78e223b496e125",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-list.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-page.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-page.ts",
+      "sha256": "7571d820693bbad7866ec96dba7439a67e20d11e971327a8f1fa1d3a872531f0",
+      "adaptedSha256": "e3353eeede90632b20be541fc7a1983b271823a96f8f72dcf9653790f3736e94",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-page.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-separator.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb-separator.ts",
+      "sha256": "3e4317a0ef4ec117575e6461fcb9f4eb16af0082c7956e2b004d8e6338732d13",
+      "adaptedSha256": "d0fdc451bc60b6199eca36e51615d864342dd2c62b8e291ffaf3d393abba4232",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb-separator.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/breadcrumb/src/lib/hlm-breadcrumb.ts",
+      "target": "packages/angular/src/internal/official/breadcrumb/hlm-breadcrumb.ts",
+      "sha256": "7a0d40198dfdbe9e1787e5f08f1ce469de3a7c81cfc6a77f5e246d89ab6d1a20",
+      "adaptedSha256": "61e4316481a3f7deecf357f05f3949ef2c9afb5926506f7ca645f0d241345520",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/breadcrumb/src/lib/hlm-breadcrumb.ts",
+      "changes": [
+        "Hlm/hlm \u2192 Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de m\u00e9todos ni clases visuales"
+      ]
+    },
+    {
       "family": "tabs",
       "framework": "react",
       "source": "vendor/shadcn/tabs.tsx",
@@ -2350,15 +2630,93 @@
         "Imports locales de cn e iconos lucide existentes",
         "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
       ]
+    },
+    {
+      "family": "context-menu",
+      "framework": "react",
+      "source": "vendor/shadcn/context-menu.tsx",
+      "target": "packages/react/src/internal/context-menu.tsx",
+      "sha256": "5be9c316de7e552c1a80e8d3ac8b1a94f9e6692b884632c47a14e9e8e5db0b22",
+      "adaptedSha256": "42738df7ed1f9fcd584c578a22601cf14b6496736855a4d7fc944f3baf100c9e",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/context-menu.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
+    },
+    {
+      "family": "hover-card",
+      "framework": "react",
+      "source": "vendor/shadcn/hover-card.tsx",
+      "target": "packages/react/src/internal/hover-card.tsx",
+      "sha256": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c",
+      "adaptedSha256": "5c0e58ff90e514ccb1240230265552429e981ee3ff6934edf0a1b0c66e25e833",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/hover-card.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
+    },
+    {
+      "family": "collapsible",
+      "framework": "react",
+      "source": "vendor/shadcn/collapsible.tsx",
+      "target": "packages/react/src/internal/collapsible.tsx",
+      "sha256": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+      "adaptedSha256": "c7bba98a3fbd04d061b8645efe45200621fad57e23dcc79438094d94996ac0f4",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/collapsible.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
+    },
+    {
+      "family": "toggle",
+      "framework": "react",
+      "source": "vendor/shadcn/toggle.tsx",
+      "target": "packages/react/src/internal/toggle.tsx",
+      "sha256": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf",
+      "adaptedSha256": "6e00fae0dfdcbb93c9cd2fa5db0728ae79f308d2d7c7c25dded7d259f15c037e",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/toggle.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
+    },
+    {
+      "family": "toggle-group",
+      "framework": "react",
+      "source": "vendor/shadcn/toggle-group.tsx",
+      "target": "packages/react/src/internal/toggle-group.tsx",
+      "sha256": "143ec051e67e2d31729ba87f2a4bd7ab82efe9b82c6e68c0358bc814fbdea997",
+      "adaptedSha256": "71b10877bda25496ecaff3e703670621d3dc710aceffe895ff22ff337411518f",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/toggle-group.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
+    },
+    {
+      "family": "breadcrumb",
+      "framework": "react",
+      "source": "vendor/shadcn/breadcrumb.tsx",
+      "target": "packages/react/src/internal/breadcrumb.tsx",
+      "sha256": "ff4288a3629605b172ba5222a51215e16b9b3ada29aafc47ca0fa27963f391b0",
+      "adaptedSha256": "480b7801be99c44754f6a276f8949e81f361216198541f3a2284d7b48a686779",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/breadcrumb.json",
+      "changes": [
+        "Imports locales de cn e iconos lucide existentes",
+        "L\u00f3gica, composici\u00f3n, props y clases originales sin reescritura"
+      ]
     }
   ],
   "styles": {
     "source": "vendor/spartan/libs/registry/src/styles/style-nova.css",
     "sha256": "21e2717bd8810c4482b57433bb28511f22f3761ba41aacae57f49ac58254fa67",
-    "rules": 137,
+    "rules": 152,
     "target": "packages/styles/central.css",
     "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentaci\u00f3n. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm."
   },
-  "version": "0.9.0-alpha.1",
-  "sourceCommit": "985a72f9187f7ca2aea34eb51c3016e7d870586e"
+  "version": "0.10.0-alpha.1",
+  "sourceCommit": "f6551ed08144547abbc7dbbc3e28bf80d81cfb73"
 }

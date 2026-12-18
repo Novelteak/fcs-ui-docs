@@ -1,13 +1,19 @@
 {
-  "version": "0.9.0-alpha.1",
-  "sourceCommit": "985a72f9187f7ca2aea34eb51c3016e7d870586e",
-  "scope": "Synthetic reusable library examples; no Tenant sources or pilots.",
+  "version": "0.10.0-alpha.1",
+  "sourceCommit": "f6551ed08144547abbc7dbbc3e28bf80d81cfb73",
+  "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
     "assets/ui.css"
   ],
   "bootstrapDependencies": 0,
-  "tenantModified": false,
+  "tenantBoundary": {
+    "tenantWritesByThisWork": 0,
+    "tenantDependenciesInPublishedBuild": 0,
+    "workspaceChangedDuringRun": true,
+    "headChanged": false,
+    "note": "Cambios concurrentes detectados fuera de este lote. Se conservan y no se incluyen en los repositorios de biblioteca/documentaci\u00f3n."
+  },
   "buildAndConsumers": true,
   "unitTests": {
     "tests": 38,
@@ -16,34 +22,34 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 56,
-    "executions": 224,
+    "casesPerFramework": 68,
+    "executions": 272,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 56,
+        "tests": 68,
         "failures": 0,
         "report": "angular-desktop.json"
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 56,
+        "tests": 68,
         "failures": 0,
         "report": "angular-mobile.json"
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 56,
+        "tests": 68,
         "failures": 0,
         "report": "react-desktop.json"
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 56,
+        "tests": 68,
         "failures": 0,
         "report": "react-mobile.json"
       }
@@ -57,16 +63,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 2
-            },
-            {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 22
+              "nodes": 28
             }
           ]
         },
@@ -76,16 +74,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 2
-            },
-            {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 24
+              "nodes": 30
             }
           ]
         },
@@ -96,7 +86,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 23
+              "nodes": 28
             }
           ]
         },
@@ -107,12 +97,12 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 25
+              "nodes": 30
             }
           ]
         }
       ],
-      "note": "Composici\u00f3n documentada en estado cerrado. Comprobaciones incompletas requieren revisi\u00f3n manual; no certificaci\u00f3n WCAG."
+      "note": "Composici\u00f3n cerrada y estable; contraste incompleto requiere revisi\u00f3n manual. No certificaci\u00f3n WCAG."
     },
     "runtimeStyles": {
       "stylesheets": [
@@ -121,9 +111,16 @@
       "activeInjectedRules": 0
     },
     "angularHydration": {
+      "clientId": "fcs-ng-grid-ng-1-caption",
+      "framework": "Angular",
+      "interactive": true,
       "passed": true,
       "retained": true,
-      "interactive": true
+      "serverId": "fcs-ng-grid-ng-1-caption"
+    },
+    "manualInteractions": {
+      "reactHoverCardKeyboardTab": true,
+      "angularContextMenuButtonKeyboardEnterEscape": true
     },
     "npmAudit": {
       "info": 0,
@@ -137,59 +134,59 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.8.0-alpha.1",
+      "previous": "0.9.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.8.0-alpha.1",
+      "previous": "0.9.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.8.0-alpha.1",
+      "previous": "0.9.0-alpha.1",
       "removed": [],
-      "exports": 246
+      "exports": 284
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.8.0-alpha.1",
+      "previous": "0.9.0-alpha.1",
       "removed": [],
-      "exports": 168
+      "exports": 200
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 301509,
-      "gzipBytes": 43001,
-      "phase8BaselineGzip": 40186,
-      "maxGzip": 46000,
+      "bytes": 313274,
+      "gzipBytes": 44108,
+      "phase9BaselineGzip": 43001,
+      "maxGzip": 48000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1034894,
-      "gzipBytes": 265613,
-      "phase8BaselineGzip": 256436,
-      "maxGzip": 310000,
+      "bytes": 1158638,
+      "gzipBytes": 296199,
+      "phase9BaselineGzip": 265613,
+      "maxGzip": 320000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 936347,
-      "gzipBytes": 290459,
-      "phase8BaselineGzip": 279316,
-      "maxGzip": 305000,
+      "bytes": 969161,
+      "gzipBytes": 298475,
+      "phase9BaselineGzip": 290459,
+      "maxGzip": 325000,
       "passed": true
     }
   ],
   "limits": [
     "No production Tenant acceptance",
     "No npm publication",
-    "Automated accessibility has incomplete checks; no WCAG certification",
+    "Automated accessibility has incomplete contrast checks; no WCAG certification",
     "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families"
   ]
 }
