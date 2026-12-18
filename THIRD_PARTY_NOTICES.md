@@ -1268,3 +1268,73 @@ SOFTWARE.
 ## Lote 0.14.0-alpha.1
 
 Navigation Menu, Drawer, Field, Label, Native Select y Table provienen de Spartan Helm/Brain (MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848) y shadcn base-nova (MIT). Drawer React usa Base UI instalado. Originales en vendor; hashes e imports adaptados en components-provenance.json. Sin dependencias nuevas ni código Pro.
+
+## Lote 0.15.0-alpha.1
+
+Sidebar y Autocomplete Angular: Spartan Helm/Brain MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848. Sidebar React y use-mobile: shadcn Base Nova MIT, fuentes y registro archivados. Autocomplete React: ReUI público MIT, Copyright (c) 2025 Keenthemes Inc, commit 34c839ca20c576c99b1eb16739509431f1e5e1aa; original y licencia en vendor/reui-autocomplete. La licencia ReUI también acompaña el tarball React. Input Group y Textarea reutilizan las fuentes oficiales existentes. Adaptaciones de namespace/imports únicamente en estas familias; iconos lucide correspondientes y tokens Sidebar enlazados al CSS central. Geometría runtime original conservada; sin nuevas dependencias ni código Pro.
+
+Autocomplete Angular expone clearAriaLabel para nombrar su botón oficial de limpiar; no cambia eventos, métodos ni clases. El contenido de la vista previa usa un div dentro de su sección; el único main pertenece a la documentación. SidebarInset oficial sigue exportado para aplicaciones que lo requieran.
+
+## Textos de licencia de las fuentes de componentes distribuidas
+
+### Spartan
+
+The MIT License (MIT)
+
+Copyright (c) 2024 ROBIN GOETZ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+### shadcn/ui
+
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+### ReUI / Keenthemes
+
+MIT License
+
+Copyright (c) 2025 Keenthemes Inc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

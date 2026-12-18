@@ -1,6 +1,6 @@
 {
-  "version": "0.14.0-alpha.1",
-  "sourceCommit": "36f606e3fabd87f888ad6d8acdc9823a4ae8432b",
+  "version": "0.15.0-alpha.1",
+  "sourceCommit": "1da0629c092a687707c0780d362cc314d431f7d0",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 125,
-    "executions": 500,
+    "casesPerFramework": 143,
+    "executions": 572,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 125,
+        "tests": 143,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 125,
+        "tests": 143,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 125,
+        "tests": 143,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 125,
+        "tests": 143,
         "failures": 0
       }
     ],
@@ -59,12 +59,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 42
+              "nodes": 31
             }
           ]
         },
@@ -74,12 +70,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 39
+              "nodes": 32
             }
           ]
         },
@@ -90,7 +82,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 53
+              "nodes": 28
             }
           ]
         },
@@ -101,7 +93,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 48
+              "nodes": 31
             }
           ]
         }
@@ -112,52 +104,52 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.13.0-alpha.1",
+      "previous": "0.14.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.13.0-alpha.1",
+      "previous": "0.14.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.13.0-alpha.1",
+      "previous": "0.14.0-alpha.1",
       "removed": [],
-      "exports": 467
+      "exports": 513
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.13.0-alpha.1",
+      "previous": "0.14.0-alpha.1",
       "removed": [],
-      "exports": 324
+      "exports": 368
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 457592,
-      "gzipBytes": 60655,
-      "phase13BaselineGzip": 53736,
-      "maxGzip": 62000,
+      "bytes": 491936,
+      "gzipBytes": 64401,
+      "phase14BaselineGzip": 60655,
+      "maxGzip": 70000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1392891,
-      "gzipBytes": 349927,
-      "phase13BaselineGzip": 336748,
-      "maxGzip": 395000,
+      "bytes": 1449156,
+      "gzipBytes": 360676,
+      "phase14BaselineGzip": 349927,
+      "maxGzip": 420000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1215847,
-      "gzipBytes": 372488,
-      "phase13BaselineGzip": 345031,
-      "maxGzip": 395000,
+      "bytes": 1241435,
+      "gzipBytes": 377914,
+      "phase14BaselineGzip": 372488,
+      "maxGzip": 420000,
       "passed": true
     }
   ],
@@ -176,26 +168,24 @@
   },
   "manualInteractions": {
     "angular": {
-      "drawerKeyboardOpen": true,
-      "textareaEditAndSave": true,
-      "navigationKeyboardOpenAndEscape": true
+      "autocompleteNativeKeyboardSelection": "Tabla",
+      "autocompleteEscapeRetainsInputFocus": true,
+      "mobileSidebarTitle": "Navegación de biblioteca",
+      "mobileSidebarContentWidth": 292.5,
+      "mobileSidebarEscapeRestoresTrigger": true,
+      "textareaNativeMultilineSaved": true
     },
     "react": {
-      "drawerKeyboardOpen": true,
-      "inputEditAndSave": true,
-      "escapeTested": true,
-      "navigationActiveLinkAndStatus": true,
-      "disabledTriggerContract": "aria-disabled=true; native disabled=false, official Base UI roving focus contract"
+      "mobileSidebarFilterAndArchiveLink": true,
+      "mobileSidebarClosesOnDestination": true,
+      "mobileSidebarWidth": 292.5
     },
-    "mobile": {
-      "width": 390,
-      "documentWidth": 390,
-      "tableColumns": 6,
-      "tableWidth": 640,
-      "tableViewport": 326,
-      "drawerWidth": 390
+    "css": {
+      "activeStylesheets": 1,
+      "injectedActiveRules": 0,
+      "mobileDocumentWidth": 390
     },
-    "scope": "Local synthetic composition; native browser interactions. Complete focus and navigation assertions in regression reports."
+    "scope": "Local synthetic examples; native browser interactions and read-only measurements. No Tenant services."
   },
   "limits": [
     "No production Tenant acceptance",
