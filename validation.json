@@ -1,6 +1,6 @@
 {
-  "version": "0.11.0-alpha.1",
-  "sourceCommit": "9327aebff77e8b2df1f65a6299859c60604403cd",
+  "version": "0.12.0-alpha.1",
+  "sourceCommit": "5e997981cbc9d9700e0b3486bea5bc299cf87282",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,9 +10,9 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": true,
+    "workspaceChangedDuringRun": false,
     "headChanged": false,
-    "note": "Cambios concurrentes conservados fuera de esta entrega."
+    "note": "Sin cambios en la comparación de Tenant."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 80,
-    "executions": 320,
+    "casesPerFramework": 92,
+    "executions": 368,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 80,
+        "tests": 92,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 80,
+        "tests": 92,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 80,
+        "tests": 92,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 80,
+        "tests": 92,
         "failures": 0
       }
     ],
@@ -60,7 +60,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 38
+              "nodes": 31
             }
           ]
         },
@@ -70,12 +70,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 41
+              "nodes": 33
             }
           ]
         },
@@ -85,12 +81,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-toggle-field-name",
-              "nodes": 8
-            },
-            {
               "id": "color-contrast",
-              "nodes": 39
+              "nodes": 31
             }
           ]
         },
@@ -100,12 +92,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-toggle-field-name",
-              "nodes": 8
-            },
-            {
               "id": "color-contrast",
-              "nodes": 42
+              "nodes": 33
             }
           ]
         }
@@ -116,51 +104,51 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.10.0-alpha.1",
+      "previous": "0.11.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.10.0-alpha.1",
+      "previous": "0.11.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.10.0-alpha.1",
+      "previous": "0.11.0-alpha.1",
       "removed": [],
-      "exports": 326
+      "exports": 381
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.10.0-alpha.1",
+      "previous": "0.11.0-alpha.1",
       "removed": [],
-      "exports": 229
+      "exports": 259
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 360333,
-      "gzipBytes": 49041,
-      "phase10BaselineGzip": 44108,
-      "maxGzip": 54000,
+      "bytes": 379337,
+      "gzipBytes": 51576,
+      "phase11BaselineGzip": 49041,
+      "maxGzip": 56000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1247262,
-      "gzipBytes": 314426,
-      "phase10BaselineGzip": 296199,
+      "bytes": 1269487,
+      "gzipBytes": 318549,
+      "phase11BaselineGzip": 314426,
       "maxGzip": 355000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1009365,
-      "gzipBytes": 309579,
-      "phase10BaselineGzip": 298475,
+      "bytes": 1024833,
+      "gzipBytes": 312424,
+      "phase11BaselineGzip": 309579,
       "maxGzip": 345000,
       "passed": true
     }
@@ -179,21 +167,22 @@
     "angularBuildRequirement": "Apply structural CSS extraction before Angular linker; standard ngx-scrollbar builds can inject styles."
   },
   "manualInteractions": {
-    "angular": {
-      "spaceCheckbox": true,
-      "arrowRadio": true,
-      "spaceSwitch": true,
-      "menubarEnterEscapeFocus": true,
-      "scrollPageDownTop": 194
-    },
     "react": {
-      "spaceCheckbox": true,
-      "arrowRadio": true,
-      "spaceSwitch": true,
-      "menubarEnterEscapeFocus": true,
-      "scrollPageDownTop": 194
+      "nativeEnterCardSubmit": true,
+      "enterClosesAlert": true,
+      "enterFinishesLoading": true,
+      "enterSavesAfterLoading": true
     },
-    "note": "Interacciones nativas observadas en el navegador; no certifica todos los navegadores ni servicios reales."
+    "angular": {
+      "nativeEnterCardSubmit": true,
+      "enterClosesAlert": true,
+      "enterFinishesLoading": true,
+      "focusedPrimaryBackground": "rgb(23, 23, 23)",
+      "enterSavesAfterLoading": true
+    },
+    "singleStylesheet": true,
+    "injectedActiveRules": 0,
+    "note": "Comprobaciones nativas sobre ejemplos sintéticos; no aceptación de Tenant."
   },
   "limits": [
     "No production Tenant acceptance",

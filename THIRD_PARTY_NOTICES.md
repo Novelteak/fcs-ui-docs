@@ -49,6 +49,12 @@ Spartan Helm checkbox, radio-group, switch, menubar, pagination y scroll-area y 
 
 ngx-scrollbar 19.1.5, MIT, Murhaf Sousli; dependencia requerida por Scroll Area de Spartan. Licencia archivada en vendor/ngx-scrollbar/LICENSE y reproducida abajo. Geometría dinámica original conservada. Zard UI sigue siendo referencia, no dependencia instalada.
 
+## Ampliación 0.12.0-alpha.1
+
+Alert, Card, Badge, Empty, Item y Spinner oficiales: Spartan Helm MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848, y shadcn Base Nova MIT, registros públicos congelados con hashes. Los originales se conservan en vendor; se adaptan imports y namespaces para evitar colisiones con APIs previas. No se alteran métodos, props ni recetas visuales originales.
+
+El helper compartido de iconos deja de añadir aria-hidden cuando el componente oficial declara un role explícito; así conserva el Spinner SVG con role=status y aria-label. Los demás iconos siguen siendo decorativos. El cierre, los filtros y la carga pertenecen al estado local de los ejemplos. Sin nuevas dependencias ni componentes Pro.
+
 ## Textos de licencia incluidos en la distribución
 
 Textos originales de las fuentes incorporadas y dependencias directas disponibles en esta entrega.
