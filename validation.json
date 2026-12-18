@@ -1,6 +1,6 @@
 {
-  "version": "0.16.0-alpha.1",
-  "sourceCommit": "5a2d288a8cabe850807dfd7a310346ed1f8f20e5",
+  "version": "0.17.0-alpha.1",
+  "sourceCommit": "b0dbcc5307d9e0a632250671c0b6c237c5e1e4f1",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 159,
-    "executions": 636,
+    "casesPerFramework": 183,
+    "executions": 732,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 159,
+        "tests": 183,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 159,
+        "tests": 183,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 159,
+        "tests": 183,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 159,
+        "tests": 183,
         "failures": 0
       }
     ],
@@ -59,8 +59,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
               "id": "color-contrast",
-              "nodes": 37
+              "nodes": 36
             }
           ]
         },
@@ -70,8 +74,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
               "id": "color-contrast",
-              "nodes": 36
+              "nodes": 31
             }
           ]
         },
@@ -81,8 +89,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
               "id": "color-contrast",
-              "nodes": 36
+              "nodes": 35
             }
           ]
         },
@@ -92,8 +104,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-prohibited-attr",
+              "nodes": 2
+            },
+            {
               "id": "color-contrast",
-              "nodes": 35
+              "nodes": 31
             }
           ]
         }
@@ -104,52 +120,52 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.15.0-alpha.1",
+      "previous": "0.16.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.15.0-alpha.1",
+      "previous": "0.16.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.15.0-alpha.1",
+      "previous": "0.16.0-alpha.1",
       "removed": [],
-      "exports": 551
+      "exports": 598
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.15.0-alpha.1",
+      "previous": "0.16.0-alpha.1",
       "removed": [],
-      "exports": 391
+      "exports": 431
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 526373,
-      "gzipBytes": 68550,
-      "phase15BaselineGzip": 64409,
-      "maxGzip": 74000,
+      "bytes": 568224,
+      "gzipBytes": 73785,
+      "phase16BaselineGzip": 68550,
+      "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1473624,
-      "gzipBytes": 365431,
-      "phase15BaselineGzip": 360678,
-      "maxGzip": 430000,
+      "bytes": 1566495,
+      "gzipBytes": 385280,
+      "phase16BaselineGzip": 365431,
+      "maxGzip": 465000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1259418,
-      "gzipBytes": 381679,
-      "phase15BaselineGzip": 377914,
-      "maxGzip": 430000,
+      "bytes": 1324930,
+      "gzipBytes": 399053,
+      "phase16BaselineGzip": 381679,
+      "maxGzip": 465000,
       "passed": true
     }
   ],
@@ -167,29 +183,27 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "angular": {
-      "attachmentEnterOpensStableId": true,
-      "removeDifferentIdPreservesOpenedId": true,
-      "bubbleEnterReaction": true,
-      "bubbleSpaceExpandsNativeButton": true,
-      "nativeMultilineMessageAdded": true
-    },
+    "passed": true,
     "react": {
-      "attachmentEnterOpensStableId": true,
-      "removeDifferentIdPreservesOpenedId": true,
-      "bubbleEnterAndSpaceToggleReaction": true,
-      "nativeMultilineMessageAdded": true,
-      "markerSpaceTogglesPressed": true
+      "realClipboardMatches": true,
+      "numberShortcutSelects": "soporte",
+      "keyboardNavigation": true,
+      "multipleSelection": [
+        "correo",
+        "resumen"
+      ],
+      "validFormData": true,
+      "reset": true,
+      "traceEnter": true
     },
-    "mobile": {
-      "width": 390,
-      "documentWidth": 390
+    "angular": {
+      "numberShortcut": true,
+      "invalidSubmissionNotSaved": true,
+      "validFormData": true,
+      "nativeInputLabel": true,
+      "finalStepAutomaticAudit": []
     },
-    "css": {
-      "activeStylesheets": 1,
-      "injectedActiveRules": 0
-    },
-    "scope": "Native browser interactions on synthetic local examples; no Tenant services."
+    "note": "Interacciones manuales en navegador con datos sintéticos. Sin servicios Tenant."
   },
   "limits": [
     "No production Tenant acceptance",

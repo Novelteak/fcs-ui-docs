@@ -1342,3 +1342,55 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Lote 0.16.0-alpha.1
 
 Attachment, Bubble, Message y Marker: Spartan Helm MIT, commit bbdfe3c28a5cf187c135bd41b27354355f739848, y shadcn Base Nova MIT, registros originales archivados. Namespace/imports adaptados; eventos, métodos y clases originales conservados. Shimmer y scroll-fade proceden de @spartan-ng/brain/hlm-tailwind-preset.css 1.11.3, con propiedades, keyframes y reduced-motion originales incorporados al CSS central. Sin dependencias nuevas ni código Pro. Los textos de licencia completos anteriores cubren estas fuentes.
+
+## Fase 17 · código y flujos oficiales
+
+Code Block, Trace, Message Scroller y Questionnaire: Spartan Helm MIT (commit bbdfe3c28a5cf187c135bd41b27354355f739848) y shadcn Base Nova MIT (fuentes originales, registros y SHA-256 en vendor y evidence/phase17).
+
+Motor React oficial @shadcn/react 0.3.1, MIT, https://github.com/shadcn-ui/ui/tree/main/packages/react. Se conservan formularios, navegación, validación y desplazamiento. El default estático display:contents del Provider Angular se traslada al CSS central. Contadores y geometría de spacers dinámicos se conservan. No incluye resaltado de sintaxis ni código Pro.
+
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### @shadcn/react 0.3.1 · licencia original del paquete
+
+MIT License
+
+Copyright (c) 2023 shadcn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
