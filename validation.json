@@ -1,6 +1,6 @@
 {
-  "version": "0.20.0-alpha.1",
-  "sourceCommit": "3e5ec12ed22cea7314cc97962fa044ea86748e08",
+  "version": "0.21.0-alpha.1",
+  "sourceCommit": "71c381b7b471fd337a2709a013c71106856ad18c",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -11,7 +11,7 @@
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
     "workspaceChangedDuringRun": true,
-    "headChanged": false,
+    "headChanged": true,
     "note": "Cambios concurrentes conservados fuera de esta entrega."
   },
   "buildAndConsumers": true,
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 238,
-    "executions": 952,
+    "casesPerFramework": 256,
+    "executions": 1024,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 238,
+        "tests": 256,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 238,
+        "tests": 256,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 238,
+        "tests": 256,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 238,
+        "tests": 256,
         "failures": 0
       }
     ],
@@ -60,7 +60,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 40
+              "nodes": 20
             }
           ]
         },
@@ -71,7 +71,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 43
+              "nodes": 32
             }
           ]
         },
@@ -82,7 +82,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 55
+              "nodes": 23
             }
           ]
         },
@@ -93,7 +93,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 43
+              "nodes": 34
             }
           ]
         }
@@ -104,25 +104,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.19.0-alpha.1",
+      "previous": "0.20.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.19.0-alpha.1",
+      "previous": "0.20.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.19.0-alpha.1",
+      "previous": "0.20.0-alpha.1",
       "removed": [],
-      "exports": 638
+      "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.19.0-alpha.1",
+      "previous": "0.20.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -130,25 +130,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598523,
-      "gzipBytes": 77610,
-      "phase19BaselineGzip": 77066,
+      "bytes": 598553,
+      "gzipBytes": 77611,
+      "phase20BaselineGzip": 77610,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1730964,
-      "gzipBytes": 439411,
-      "phase19BaselineGzip": 434682,
+      "bytes": 1742027,
+      "gzipBytes": 442052,
+      "phase20BaselineGzip": 439411,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1752250,
-      "gzipBytes": 523792,
-      "phase19BaselineGzip": 522553,
+      "bytes": 1758299,
+      "gzipBytes": 524856,
+      "phase20BaselineGzip": 523798,
       "maxGzip": 600000,
       "passed": true
     }
@@ -167,39 +167,43 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic library, not Tenant acceptance",
-    "angularDesktop": {
-      "ArrowRightManual": "focus Sección 02, selected 01",
-      "EnterManual": "selected 02",
-      "disabledPaginated": "ArrowRight from 03 stays on 03; repeat same. Preserved official Brain behavior."
+    "scope": "Synthetic official component library; not Tenant acceptance",
+    "angularKeyboard": {
+      "ArrowRight": "Real focus moved from 16 to 17; selected dates remained 16 and 18",
+      "Enter": "Added 2026-12-17; retained the other two dates"
     },
-    "reactDesktop": {
-      "ArrowRightManual": "focus Sección 02, selected 01",
-      "SpaceManual": "selected 02",
-      "EndManual": {
-        "focus": "Sección 30",
-        "selected": "02",
-        "scrollLeft": 1944,
-        "viewportWidth": 622,
-        "scrollWidth": 2566
-      }
+    "reactKeyboard": {
+      "ArrowRight": "Real focus and data-focused both 17; selection remained 16 and 18",
+      "Space": "Added 2026-12-17; retained the other two dates",
+      "adapter": "Existing CalendarDayButton ref forwarded to Button; original effect and handlers retained"
+    },
+    "angularNavigation": {
+      "year": "2027 accepted with two complete allowed years",
+      "month": "February 2027 accepted; selected date stayed 2026-12-16",
+      "blockedTarget": "January 2027 rejected when focused day 16 is Saturday; source behavior retained",
+      "language": "English labels and December text updated without changing selected value"
     },
     "mobile": {
       "width": 390,
-      "compositionWidth": 326,
       "documentScrollWidth": 390,
-      "angularNextPaginatorWidth": 28
+      "tables": 4,
+      "weekdayColumnsPerTable": 7,
+      "angularTableWidths": [
+        224,
+        224,
+        224,
+        263.9375
+      ]
     },
-    "reducedMotion": {
-      "angular": "animation:none; background-image:none; text preserved",
-      "react": "animation:none; background-image:none; text preserved"
+    "audits": "Four axe-core 4.11.1 runs, final JSON reports retained with incomplete checks.",
+    "reactOfficialLocale": {
+      "source": "react-day-picker/locale",
+      "previousButton": "Ir al mes anterior",
+      "uniqueNavLabels": 3
     },
-    "reactVertical": {
-      "dataOrientation": "vertical",
-      "ariaOrientation": "vertical",
-      "ArrowDownManual": "focus Acceso; General stays selected",
-      "EnterManual": "Acceso selected",
-      "adapter": "orientation forwarded to official Root; no engine rewrite"
+    "renderedContracts": {
+      "multipleMax": "Brain 1.11.3 and DayPicker 10.0.3 reset to the fourth date when max=3",
+      "navigation": "Brain native disabled; DayPicker aria-disabled with official click guard. Clicks verified at both boundaries."
     }
   },
   "limits": [

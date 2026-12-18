@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T21:55:52.626Z",
+  "date": "2026-12-18T22:31:48.881Z",
   "records": [
     {
       "family": "tabs",
@@ -889,12 +889,15 @@
       "source": "vendor/spartan/libs/helm/calendar/src/lib/hlm-calendar-multi.ts",
       "target": "packages/angular/src/internal/official/calendar/hlm-calendar-multi.ts",
       "sha256": "c2c2c14e566ac35b347f26aa2cb6bf0dc1b358682e708b80ecffcec705b4b3fe",
-      "adaptedSha256": "cdfb0bba70e4c6a6a680d9910cfbf5f9fbec6de688178e3842026d38eae60802",
+      "adaptedSha256": "ba6882557629c767763601deeb64b3695268bfba657f487eccd4b4bfcd4d8aaa",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/calendar/src/lib/hlm-calendar-multi.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
-        "Sin reescritura de métodos ni clases visuales"
+        "Cabeceras usan el tag oficial hlm-select para que Brain aplique sus directivas de mes/año; motores sin cambios",
+        "Inputs monthAriaLabel/yearAriaLabel reenvían nombres a los triggers oficiales",
+        "Días fuera del mes usan text-muted-foreground de la receta shadcn Calendar oficial en lugar de opacity-50; sin colores nuevos ni CSS por página",
+        "Métodos originales conservados; ajustes de compatibilidad, nombres y receta de días adyacentes documentados"
       ]
     },
     {
@@ -903,12 +906,15 @@
       "source": "vendor/spartan/libs/helm/calendar/src/lib/hlm-calendar-range.ts",
       "target": "packages/angular/src/internal/official/calendar/hlm-calendar-range.ts",
       "sha256": "6d5e2f0f12dbe5c420612859ebc8a72684488c0086678dbfb8b553595a0c4f52",
-      "adaptedSha256": "70fd58ee18cb21052fd4d7afbd2e7a5693a88d4f72efe2cf68233230ca5888b2",
+      "adaptedSha256": "d45d11766c4044a3959f5da45b1df40826f9f1ffa5b963e3f18cad85a4635587",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/calendar/src/lib/hlm-calendar-range.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
-        "Sin reescritura de métodos ni clases visuales"
+        "Cabeceras usan el tag oficial hlm-select para que Brain aplique sus directivas de mes/año; motores sin cambios",
+        "Inputs monthAriaLabel/yearAriaLabel reenvían nombres a los triggers oficiales",
+        "Días fuera del mes usan text-muted-foreground de la receta shadcn Calendar oficial en lugar de opacity-50; sin colores nuevos ni CSS por página",
+        "Métodos originales conservados; ajustes de compatibilidad, nombres y receta de días adyacentes documentados"
       ]
     },
     {
@@ -917,12 +923,15 @@
       "source": "vendor/spartan/libs/helm/calendar/src/lib/hlm-calendar.ts",
       "target": "packages/angular/src/internal/official/calendar/hlm-calendar.ts",
       "sha256": "31be341e83c8a47f16c68bd5c38a863519587c72f906e76c4c226faa2cf8898c",
-      "adaptedSha256": "a417de713eed50a270ed41a186229711e9d2a37802505f7f3f1609a32ec22875",
+      "adaptedSha256": "89e676ec6c25f125df71aa215014644cc128b3a10c1e04688445b059b73cd877",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/calendar/src/lib/hlm-calendar.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
-        "Sin reescritura de métodos ni clases visuales"
+        "Cabeceras usan el tag oficial hlm-select para que Brain aplique sus directivas de mes/año; motores sin cambios",
+        "Inputs monthAriaLabel/yearAriaLabel reenvían nombres a los triggers oficiales",
+        "Días fuera del mes usan text-muted-foreground de la receta shadcn Calendar oficial en lugar de opacity-50; sin colores nuevos ni CSS por página",
+        "Métodos originales conservados; ajustes de compatibilidad, nombres y receta de días adyacentes documentados"
       ]
     },
     {
@@ -936,7 +945,7 @@
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
-        "Sin reescritura de métodos ni clases visuales"
+        "Métodos originales conservados; ajustes de compatibilidad, nombres y receta de días adyacentes documentados"
       ]
     },
     {
@@ -1590,11 +1599,12 @@
       "source": "vendor/spartan/libs/helm/select/src/lib/hlm-select-trigger.ts",
       "target": "packages/angular/src/internal/official/select/hlm-select-trigger.ts",
       "sha256": "7119eaa2bbacc28b15418af52b617c6b586a3208e5e45bdb4f6e37fa92453fb5",
-      "adaptedSha256": "41d0f7eb0948eec04bf41fe5a078d4263e93c305b38e50b128d14b1fd7d689be",
+      "adaptedSha256": "a07785372f4ffd14ffffb5879ec7a6887d8ffe0fd1f31ac90698b63331b0c039",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/select/src/lib/hlm-select-trigger.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
+        "Input ariaLabel añadido y reenviado al botón real del trigger; default null, sin alterar roles, métodos ni clases",
         "Sin reescritura de métodos ni clases visuales"
       ]
     },
@@ -1660,11 +1670,12 @@
       "source": "vendor/spartan/libs/helm/select/src/lib/hlm-select.ts",
       "target": "packages/angular/src/internal/official/select/hlm-select.ts",
       "sha256": "1e327f436fc8653fb24e48c331b867fcec895ee51ac9dfb3fdd4e7161fcc1114",
-      "adaptedSha256": "b3d0a2e583008583e6997bacfc426686c94d242179c9432af1da2aba1616e8ba",
+      "adaptedSha256": "5dd6488c0ad6c70bb2c73948a41ac8acd8d78a824160f40d877524257454aac9",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/select/src/lib/hlm-select.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
+        "Alias hlm-select conservado para los selectores oficiales BrnCalendarMonthSelect/YearSelect; Fcs y sus APIs siguen disponibles",
         "Sin reescritura de métodos ni clases visuales"
       ]
     },
@@ -5523,11 +5534,12 @@
       "source": "vendor/shadcn/calendar.tsx",
       "target": "packages/react/src/internal/calendar.tsx",
       "sha256": "18a4f7615b8996a9eae65568610aacfd99c1650236facc1c94d229eeb5d939b4",
-      "adaptedSha256": "9b9678172af704499145abf1a8898959d1c88de26514e624746d4befd5d4986d",
+      "adaptedSha256": "442dd7233500f845c1bfb27e4fab20e3313fd28c7daa5c04917849270297e67d",
       "url": "https://ui.shadcn.com/r/styles/base-nova/calendar.json",
       "changes": [
         "Imports locales de cn e iconos lucide existentes",
-        "Lógica, composición, props y clases originales sin reescritura"
+        "Ref existente de CalendarDayButton reenviado al botón real para que el efecto de foco oficial de DayPicker funcione; sin cambiar handlers ni clases",
+        "Motor, props y clases originales conservados; reenvío del ref de foco documentado"
       ]
     },
     {
@@ -6193,6 +6205,18 @@
       ]
     },
     {
+      "family": "calendar-i18n",
+      "framework": "angular",
+      "source": "node_modules/@spartan-ng/brain/types/spartan-ng-brain-calendar.d.ts",
+      "target": "packages/angular/src/workflow.ts",
+      "sha256": "9597ac7d12ec3b73b9b98f931a286475fd1fddfca599270d06d9a9f3c3645c1f",
+      "adaptedSha256": "90164703c46ffd6ed4441e766f9a526c532766f6189f5770de7127badd30f23c",
+      "url": "https://www.npmjs.com/package/@spartan-ng/brain/v/1.11.3",
+      "changes": [
+        "Cuatro reexports oficiales con alias Fcs; proveedor, token inyectado, servicio use/config y tipo conservados; sin motor propio"
+      ]
+    },
+    {
       "family": "typography-index",
       "framework": "angular",
       "source": "vendor/spartan/libs/helm/typography/src/index.ts",
@@ -6262,8 +6286,8 @@
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.20.0-alpha.1",
-  "sourceCommit": "3e5ec12ed22cea7314cc97962fa044ea86748e08",
+  "version": "0.21.0-alpha.1",
+  "sourceCommit": "71c381b7b471fd337a2709a013c71106856ad18c",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",
