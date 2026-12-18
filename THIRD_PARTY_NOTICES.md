@@ -1466,3 +1466,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Fase 19 · Typeset, tipografía y dirección
+
+Typeset CSS original MIT de shadcn/ui, commit b37b8de86abf8da35698ac8a0249118959330ed6, archivo apps/v4/app/(app)/(typeset)/typeset.css, incorporado íntegro en central.css. No se crean presets por página ni un parser Markdown. Se usa la licencia shadcn archivada en este documento.
+
+Direction oficial del registro Base Nova reexporta DirectionProvider/useDirection de Base UI 1.9.0 existente. Angular reexporta Dir/Directionality de CDK 21.2.14 existente, bajo alias FcsDirection. Tipografía Helm: 12 directivas y sus constantes originales MIT, namespace/imports adaptados; commit Spartan bbdfe3c28a5cf187c135bd41b27354355f739848. No se inventa una biblioteca de componentes Typography para React: consume Typeset sobre HTML nativo.

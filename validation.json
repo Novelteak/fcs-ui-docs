@@ -1,6 +1,6 @@
 {
-  "version": "0.18.0-alpha.1",
-  "sourceCommit": "80487556c00c36c1108b8d4006c3be7feba0f473",
+  "version": "0.19.0-alpha.1",
+  "sourceCommit": "5aa3aa13415fcac1a02d0f9d6dcdff2123e30578",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,9 +10,9 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": true,
+    "workspaceChangedDuringRun": false,
     "headChanged": false,
-    "note": "Cambios concurrentes conservados fuera de esta entrega."
+    "note": "Sin cambios en la comparación de Tenant."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 203,
-    "executions": 812,
+    "casesPerFramework": 226,
+    "executions": 904,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 203,
+        "tests": 226,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 203,
+        "tests": 226,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 203,
+        "tests": 226,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 203,
+        "tests": 226,
         "failures": 0
       }
     ],
@@ -60,11 +60,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 4
+              "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 123
+              "nodes": 67
             }
           ]
         },
@@ -75,11 +75,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 4
+              "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 100
+              "nodes": 70
             }
           ]
         },
@@ -90,11 +90,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 4
+              "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 150
+              "nodes": 70
             }
           ]
         },
@@ -105,11 +105,11 @@
           "incomplete": [
             {
               "id": "aria-prohibited-attr",
-              "nodes": 4
+              "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 154
+              "nodes": 68
             }
           ]
         }
@@ -120,51 +120,51 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.17.0-alpha.1",
+      "previous": "0.18.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.17.0-alpha.1",
+      "previous": "0.18.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.17.0-alpha.1",
+      "previous": "0.18.0-alpha.1",
       "removed": [],
-      "exports": 608
+      "exports": 637
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.17.0-alpha.1",
+      "previous": "0.18.0-alpha.1",
       "removed": [],
-      "exports": 438
+      "exports": 440
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 572708,
-      "gzipBytes": 74792,
-      "phase17BaselineGzip": 73785,
+      "bytes": 593974,
+      "gzipBytes": 77066,
+      "phase18BaselineGzip": 74792,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1697535,
-      "gzipBytes": 430530,
-      "phase17BaselineGzip": 385280,
+      "bytes": 1711665,
+      "gzipBytes": 434682,
+      "phase18BaselineGzip": 430530,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1737957,
-      "gzipBytes": 520284,
-      "phase17BaselineGzip": 399053,
+      "bytes": 1747132,
+      "gzipBytes": 522553,
+      "phase18BaselineGzip": 520275,
       "maxGzip": 600000,
       "passed": true
     }
@@ -185,24 +185,45 @@
   "manualInteractions": {
     "passed": true,
     "angular": {
-      "barArrowTooltip": "FebPlan140",
-      "mobileCompositionWidth": 390,
-      "mobileDocumentWidth": 390,
-      "svgWidth": 326
+      "rtlContext": true,
+      "rtlTabArrowLeft": true,
+      "rtlSubmenuArrowLeft": true,
+      "submenuAction": "Formato CSV",
+      "focusReturn": true,
+      "desktopHelmHeadingSizes": [
+        48,
+        30,
+        24
+      ],
+      "mobile": {
+        "width": 390,
+        "pageWidth": 390,
+        "tableColumns": 4,
+        "tableRows": 3,
+        "tableScrollWidth": 641,
+        "tableClientWidth": 326
+      }
     },
     "react": {
-      "barArrowTooltip": "FebPlan140",
-      "seriesAndPeriodNative": true,
-      "compositionRowsAfterThreeMonths": 12,
-      "updateEmptyAndReset": true,
-      "scatterPointerTooltip": true,
-      "scatterKeyboardTooltip": false
+      "rtlContext": true,
+      "rtlDraftPreserved": true,
+      "rtlTextareaPreserved": true,
+      "rtlTabArrowLeft": true,
+      "rtlSubmenuArrowLeft": true,
+      "submenuAction": "Formato JSON",
+      "nativeDetailsEnter": true,
+      "mobileWidth": 390,
+      "pageWidth": 390
     },
     "css": {
       "activeStylesheets": 1,
       "injectedActiveRules": 0
     },
-    "note": "Datos sintéticos. Dispersión Recharts 3.8.0 conserva interacción original por puntero; tabla alternativa completa. No hay servicios Tenant."
+    "auditDirections": {
+      "desktop": "ltr",
+      "mobile": "rtl"
+    },
+    "note": "Interacciones locales con datos sintéticos. No certifica RTL de todo el catálogo ni aceptación Tenant."
   },
   "limits": [
     "No production Tenant acceptance",

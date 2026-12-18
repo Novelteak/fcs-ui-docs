@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T20:58:06.201Z",
+  "date": "2026-12-18T21:28:38.434Z",
   "records": [
     {
       "family": "tabs",
@@ -5244,6 +5244,174 @@
       ]
     },
     {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-blockquote.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-blockquote.ts",
+      "sha256": "251d2304ae2bc914a969741a3a54ad3f83bb434b1369bb8eab428bd60b0cebde",
+      "adaptedSha256": "f1dece4de350a53b41ff77acb522483b6dbff00d4021688b8c38cb4abe052a9b",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-blockquote.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-code.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-code.ts",
+      "sha256": "75e438358e19a9c42bab0db9e319680f5e912e61842400a37f0239b01e87d12e",
+      "adaptedSha256": "fbd9c5efe3dff55e4a70caf205fc7836490b3716640110dde869b837c43202f9",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-code.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-h1.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-h1.ts",
+      "sha256": "d9d0fe2dcf4a470ee03eeb1c141d35f662bd6890373f33427297ddce51f08d91",
+      "adaptedSha256": "b25e913957837d4df5ab933f37091d3a3ed42bdf3c45091291079289bebec167",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-h1.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-h2.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-h2.ts",
+      "sha256": "459fa42165f7eab5f14680641bb7b5f6e066fbdfb6ef3aae6c8c683acaeb670c",
+      "adaptedSha256": "d22ee70f49c9f69abe14dd1e5eeecec756b94003015311032d4b8ca02c6f94b8",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-h2.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-h3.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-h3.ts",
+      "sha256": "60a64be35c0d477604a5c0bf2a25725632bccbba2a5678afb32ece9f97e3dc22",
+      "adaptedSha256": "f180a8fbd4534a1945d66f129c2de8fc38dc9ee32cda5d68a8878db1e1e16599",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-h3.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-h4.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-h4.ts",
+      "sha256": "bd582ba76b2afa2b1ef9f4389b88c5619bbad0d16f51657116219715d3e91a91",
+      "adaptedSha256": "b40ae792d098e685e0f8415a7fe9929297c825a6e68d41314b1842f5620a48e9",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-h4.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-large.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-large.ts",
+      "sha256": "51b4b6bb0f61beba107d31d536823ca86ccdf8aad6cf8e7de2370c00257858b5",
+      "adaptedSha256": "8378e0a06d165bcb24d1e932c1b09c855c17741a08a8d5288ce84955e02f8854",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-large.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-lead.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-lead.ts",
+      "sha256": "824cd6400d636bb8fb154cd168add42b54045edb695bdf72ba5a25ed124a72d0",
+      "adaptedSha256": "6f3e34dafa386e45ad13fe9f8f3167669214afbf5066444fe0bf2e764a6daa89",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-lead.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-muted.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-muted.ts",
+      "sha256": "561002e243311248879c4172b5633604597cee7ce28337d834f4aab03a5247f1",
+      "adaptedSha256": "91686329130ff93a96086d57c93c2c819c0ab3c3556055bcd07f1f91086987e6",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-muted.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-p.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-p.ts",
+      "sha256": "764426b228895d5db1c9462d7448791bc6b41bf3f88c2144d363b3d798233cd6",
+      "adaptedSha256": "380426b00bf345f96856180777f4faf8cb9c490d391f1d6707c97aa289c78c58",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-p.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-small.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-small.ts",
+      "sha256": "28e2e539669441cf72cf4699ae31d065f23af1ed5c632c8f83627af4e55e43a9",
+      "adaptedSha256": "3eda8cd7d29a25af4618c390b5a477dfe4333310deea1318366c486073a6caf3",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-small.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "typography",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/lib/hlm-ul.ts",
+      "target": "packages/angular/src/internal/official/typography/hlm-ul.ts",
+      "sha256": "f30ef9be959654b05ef88885aebe34e97638cc1eceec5742987922a1e90c2fd7",
+      "adaptedSha256": "e7edb85da4c9a6c98d4172a5c332a5ea83ca4723659627657611e4fd5eb722f8",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/typography/src/lib/hlm-ul.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
       "family": "tabs",
       "framework": "react",
       "source": "vendor/shadcn/tabs.tsx",
@@ -6008,6 +6176,50 @@
         "Imports locales de cn, iconos y Scroll Area oficial existente",
         "Lógica, props, eventos y clases originales conservados"
       ]
+    },
+    {
+      "family": "typography-index",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/typography/src/index.ts",
+      "target": "packages/angular/src/internal/official/typography/index.ts",
+      "sha256": "86aab735305e9ea8e83cdd9007b4d614cbe2d2ec251f8bf97b050b156eec12d4",
+      "adaptedSha256": "a90c38eed4e506dde9a35d8c0947c44b418c4bb6a60ea6744198461d3a3a471b",
+      "changes": [
+        "Hlm → Fcs e imports locales; array de imports anotado as const para AOT, sin cambio de runtime"
+      ]
+    },
+    {
+      "family": "direction",
+      "framework": "react",
+      "source": "vendor/shadcn/direction.tsx",
+      "target": "packages/react/src/internal/direction.tsx",
+      "sha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+      "adaptedSha256": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+      "url": "https://ui.shadcn.com/r/styles/base-nova/direction.json",
+      "changes": [
+        "Reexport oficial de DirectionProvider/useDirection desde Base UI, sin reescritura"
+      ]
+    },
+    {
+      "family": "typeset",
+      "framework": "shared-css",
+      "source": "vendor/shadcn/typeset.css",
+      "target": "packages/styles/central.css",
+      "sha256": "47e2af83b960d10cfa3196c9527bb0c143a71883f78e7da709cfca8de9576288",
+      "url": "https://github.com/shadcn-ui/ui/blob/b37b8de86abf8da35698ac8a0249118959330ed6/apps/v4/app/(app)/(typeset)/typeset.css",
+      "changes": [
+        "CSS original íntegro dentro de central.css; font-heading usa el font-sans global existente"
+      ]
+    },
+    {
+      "family": "direction",
+      "framework": "angular",
+      "source": "@angular/cdk/bidi",
+      "target": "packages/angular/src/reading.ts",
+      "version": "21.2.14",
+      "changes": [
+        "Reexport de Dir como FcsDirection, Directionality y Direction oficiales; sin motor propio"
+      ]
     }
   ],
   "iconHelper": {
@@ -6029,10 +6241,14 @@
     "sha256": "21e2717bd8810c4482b57433bb28511f22f3761ba41aacae57f49ac58254fa67",
     "rules": 369,
     "target": "packages/styles/central.css",
-    "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm."
+    "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm.",
+    "typographyCascade": {
+      "target": "packages/styles/central.css",
+      "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
+    }
   },
-  "version": "0.18.0-alpha.1",
-  "sourceCommit": "80487556c00c36c1108b8d4006c3be7feba0f473",
+  "version": "0.19.0-alpha.1",
+  "sourceCommit": "5aa3aa13415fcac1a02d0f9d6dcdff2123e30578",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",
