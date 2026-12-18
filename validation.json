@@ -1,6 +1,6 @@
 {
   "version": "0.18.0-alpha.1",
-  "sourceCommit": "a5b1af6240b4dd198a2ef2a1114413bd56c0f078",
+  "sourceCommit": "80487556c00c36c1108b8d4006c3be7feba0f473",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [

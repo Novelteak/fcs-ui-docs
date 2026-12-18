@@ -1,6 +1,6 @@
 {
   "version": "0.18.0-alpha.1",
-  "sourceCommit": "a5b1af6240b4dd198a2ef2a1114413bd56c0f078",
+  "sourceCommit": "80487556c00c36c1108b8d4006c3be7feba0f473",
   "scope": "Documentation, synthetic examples and runtime bundles only",
   "excluded": [
     "Tenant source",
@@ -222,12 +222,12 @@
     {
       "path": "provenance.json",
       "bytes": 325912,
-      "sha256": "2bcc566aa5203f3e008161059ea0cf5501691863f7e35d1d1849cfac81f7461d"
+      "sha256": "8d94fda18de8a2b3a36a0d4ae67563816b4b4b150854cce7740177098454a568"
     },
     {
       "path": "validation.json",
       "bytes": 5213,
-      "sha256": "c7d308336801fd9044ebb34d71d3d7094f3c8b2f12868d087cf7db48226671aa"
+      "sha256": "ca88a0b5903f6d46d3e106be6d88c059a0dc942541861b07b6e328212fd48d75"
     }
   ]
 }
