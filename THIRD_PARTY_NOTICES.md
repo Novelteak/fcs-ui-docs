@@ -55,6 +55,14 @@ Alert, Card, Badge, Empty, Item y Spinner oficiales: Spartan Helm MIT, commit bb
 
 El helper compartido de iconos deja de añadir aria-hidden cuando el componente oficial declara un role explícito; así conserva el Spinner SVG con role=status y aria-label. Los demás iconos siguen siendo decorativos. El cierre, los filtros y la carga pertenecen al estado local de los ejemplos. Sin nuevas dependencias ni componentes Pro.
 
+## Ampliación 0.13.0-alpha.1
+
+Input OTP, Resizable, Carousel, Aspect Ratio, Button Group y Kbd de Spartan Helm y shadcn Base Nova: fuentes MIT originales conservadas, con namespaces/imports adaptados y hashes registrados. Carousel Helm incorpora un input de passthrough eventsThrottleTime hacia la opción oficial del wrapper Angular, conservando default 100; no se reescriben métodos de navegación.
+
+input-otp 1.5.0, MIT, Guilherme Rodz: original del motor archivado en vendor/input-otp. Durante la compilación se extraen ocho reglas/defaults estáticos a central.css, se vacía únicamente la rama que inyecta CSS y se conserva el test con sus efectos previos, métodos, eventos y estilos dinámicos. El fallback noscript permanece original. El paquete React incorpora este motor adaptado visualmente. Brain OTP de Angular conserva sus métodos y recibe defaults CSS estáticos desde la hoja central por la adaptación del linker.
+
+react-resizable-panels 4.27.5, MIT, Brian Vaughn; Embla Carousel y wrappers React/reactive-utils 8.6.0, MIT, David Jerleke; embla-carousel-angular 21.0.0, MIT, Donald Mok. Las licencias completas se incluyen a continuación. Variables dinámicas y cursores de interacción del motor se conservan.
+
 ## Textos de licencia incluidos en la distribución
 
 Textos originales de las fuentes incorporadas y dependencias directas disponibles en esta entrega.
@@ -1128,6 +1136,114 @@ THE SOFTWARE.
 MIT License
 
 Copyright (c) 2018-2026 Murhaf Sousli
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### input-otp 1.5.0
+
+```text
+MIT License
+
+Copyright (c) 2024 Guilherme Rodz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### react-resizable-panels 4.27.5
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2018 Brian Vaughn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### Embla Carousel, React y reactive-utils 8.6.0
+
+```text
+MIT License
+
+Copyright (c) David Jerleke.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### embla-carousel-angular 21.0.0
+
+```text
+MIT License
+
+Copyright (c) 2024 Donald Mok
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
