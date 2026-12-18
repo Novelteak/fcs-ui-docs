@@ -1,6 +1,6 @@
 {
   "version": "0.15.0-alpha.1",
-  "sourceCommit": "1da0629c092a687707c0780d362cc314d431f7d0",
+  "sourceCommit": "3e239db5acc85fa7cbab9422277c12d32486434b",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -130,16 +130,16 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 491936,
-      "gzipBytes": 64401,
+      "bytes": 491970,
+      "gzipBytes": 64409,
       "phase14BaselineGzip": 60655,
       "maxGzip": 70000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1449156,
-      "gzipBytes": 360676,
+      "bytes": 1449157,
+      "gzipBytes": 360678,
       "phase14BaselineGzip": 349927,
       "maxGzip": 420000,
       "passed": true
@@ -185,7 +185,14 @@
       "injectedActiveRules": 0,
       "mobileDocumentWidth": 390
     },
-    "scope": "Local synthetic examples; native browser interactions and read-only measurements. No Tenant services."
+    "scope": "Local synthetic examples; native browser interactions and read-only measurements. No Tenant services.",
+    "previewContainment": {
+      "angularDesktop": 440,
+      "angularMobile": 440,
+      "reactDesktop": 440,
+      "reactMobile": 440,
+      "mobileDocumentWidth": 390
+    }
   },
   "limits": [
     "No production Tenant acceptance",

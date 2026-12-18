@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T17:22:13.197Z",
+  "date": "2026-12-18T17:30:48.504Z",
   "records": [
     {
       "family": "tabs",
@@ -5036,7 +5036,7 @@
     "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm."
   },
   "version": "0.15.0-alpha.1",
-  "sourceCommit": "1da0629c092a687707c0780d362cc314d431f7d0",
+  "sourceCommit": "3e239db5acc85fa7cbab9422277c12d32486434b",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",

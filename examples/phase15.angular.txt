@@ -6,7 +6,7 @@ import {FcsButton,FcsTextarea,FCS_SIDEBAR_IMPORTS,FCS_AUTOCOMPLETE_IMPORTS,FCS_I
 <h2>Navegación y entrada oficiales</h2>
 @if(show('sidebar')){
 <section aria-label="Sidebar oficial" class="fcs-phase3-stack min-w-0"><h3>Sidebar</h3>
-<div fcsHelmSidebarWrapper class="relative isolate h-[440px] min-h-0 overflow-hidden rounded-lg border">
+<div fcsHelmSidebarWrapper class="relative isolate h-[440px] min-h-0! overflow-hidden rounded-lg border">
 <fcs-helm-sidebar collapsible="icon" sidebarContainerClass="absolute h-full" srOnlySheetTitle="Navegación de biblioteca" srOnlySheetDescription="Enlaces sintéticos y submenú del ejemplo.">
 <div fcsHelmSidebarHeader><strong>Biblioteca</strong><label class="sr-only" for="p15-sidebar-filter">Buscar destinos</label><input fcsHelmSidebarInput id="p15-sidebar-filter" placeholder="Buscar destinos" [formControl]="navFilter"/></div>
 <div fcsHelmSidebarContent><div fcsHelmSidebarGroup><div fcsHelmSidebarGroupLabel>Destinos</div><nav aria-label="Destinos del ejemplo"><ul fcsHelmSidebarMenu>

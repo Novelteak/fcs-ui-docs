@@ -1,6 +1,6 @@
 {
   "version": "0.15.0-alpha.1",
-  "sourceCommit": "1da0629c092a687707c0780d362cc314d431f7d0",
+  "sourceCommit": "3e239db5acc85fa7cbab9422277c12d32486434b",
   "scope": "Documentation, synthetic examples and runtime bundles only",
   "excluded": [
     "Tenant source",
@@ -36,8 +36,8 @@
     },
     {
       "path": "assets/angular.js",
-      "bytes": 1447262,
-      "sha256": "12fd4f054df379b735ea959f61ef11a0c16678e77ef0fe75bd0c387db3dd1fca"
+      "bytes": 1447263,
+      "sha256": "e4cc0a87ac309d65da6a305c5afe01f06e073db7ef0304d79fbda162010f18f1"
     },
     {
       "path": "assets/docs.js",
@@ -61,8 +61,8 @@
     },
     {
       "path": "assets/ui.css",
-      "bytes": 491936,
-      "sha256": "5296911fb6691ce73d96eb49fbd0fd1355932a06479b09501f3744e60b04f539"
+      "bytes": 491970,
+      "sha256": "1f91b39706110310b9d6e7d1fc8c9cfc91d994a713cfa8f50a1392298b2c940e"
     },
     {
       "path": "examples/phase10.angular.txt",
@@ -116,8 +116,8 @@
     },
     {
       "path": "examples/phase15.angular.txt",
-      "bytes": 9779,
-      "sha256": "52e73e264e7d262c6103c39f9803d555d39f937ff49eb146eb1ed7a436b2a146"
+      "bytes": 9780,
+      "sha256": "06755c22fbaff4dc497851547dfee6abd25b6296668429747bec3ff53d42ab2f"
     },
     {
       "path": "examples/phase15.react.txt",
@@ -187,17 +187,17 @@
     {
       "path": "index.html",
       "bytes": 521,
-      "sha256": "c0abdc358aacf23d4b301c4ea67c758b6249cc5adff00a22b1b6cb8936d5b0e7"
+      "sha256": "88b86de9b8088b39a4210870200ff6c4432175ef2610b497c281f585b302f847"
     },
     {
       "path": "provenance.json",
       "bytes": 271636,
-      "sha256": "c2a642570778ca66683f5732d31214534d5d8d64134314220e1a3603910f3db1"
+      "sha256": "a107dfc078686918fdf47c887349be1367d2cfc5a12a0756058cc6296ff389ee"
     },
     {
       "path": "validation.json",
-      "bytes": 4843,
-      "sha256": "5c968fa59ba4992807e676cf32f239341b613ee23383ca996f1a5ef18d27ec2b"
+      "bytes": 5021,
+      "sha256": "a44dc306451ca8f35b4dd5e1780ef86a46fc1d32420459e38a1ed7bbd797c593"
     }
   ]
 }
