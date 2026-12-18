@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.19.0-alpha.1: Typeset, tipografía Helm y Direction/RTL oficiales. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
+Versión 0.20.0-alpha.1: Pestañas extensas, Scroll Fade y Shimmer oficiales. Ver limitación de disabled en la lista paginada Angular. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.

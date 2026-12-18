@@ -1,6 +1,6 @@
 {
-  "version": "0.19.0-alpha.1",
-  "sourceCommit": "5aa3aa13415fcac1a02d0f9d6dcdff2123e30578",
+  "version": "0.20.0-alpha.1",
+  "sourceCommit": "3e5ec12ed22cea7314cc97962fa044ea86748e08",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,9 +10,9 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": false,
+    "workspaceChangedDuringRun": true,
     "headChanged": false,
-    "note": "Sin cambios en la comparación de Tenant."
+    "note": "Cambios concurrentes conservados fuera de esta entrega."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -22,31 +22,31 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 226,
-    "executions": 904,
+    "casesPerFramework": 238,
+    "executions": 952,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 226,
+        "tests": 238,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 226,
+        "tests": 238,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 226,
+        "tests": 238,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 226,
+        "tests": 238,
         "failures": 0
       }
     ],
@@ -59,12 +59,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 67
+              "nodes": 40
             }
           ]
         },
@@ -74,12 +70,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 70
+              "nodes": 43
             }
           ]
         },
@@ -89,12 +81,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 70
+              "nodes": 55
             }
           ]
         },
@@ -104,12 +92,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 68
+              "nodes": 43
             }
           ]
         }
@@ -120,25 +104,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.18.0-alpha.1",
+      "previous": "0.19.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.18.0-alpha.1",
+      "previous": "0.19.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.18.0-alpha.1",
+      "previous": "0.19.0-alpha.1",
       "removed": [],
-      "exports": 637
+      "exports": 638
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.18.0-alpha.1",
+      "previous": "0.19.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -146,25 +130,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 593974,
-      "gzipBytes": 77066,
-      "phase18BaselineGzip": 74792,
+      "bytes": 598523,
+      "gzipBytes": 77610,
+      "phase19BaselineGzip": 77066,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1711665,
-      "gzipBytes": 434682,
-      "phase18BaselineGzip": 430530,
+      "bytes": 1730964,
+      "gzipBytes": 439411,
+      "phase19BaselineGzip": 434682,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1747132,
-      "gzipBytes": 522553,
-      "phase18BaselineGzip": 520275,
+      "bytes": 1752250,
+      "gzipBytes": 523792,
+      "phase19BaselineGzip": 522553,
       "maxGzip": 600000,
       "passed": true
     }
@@ -183,52 +167,46 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "passed": true,
-    "angular": {
-      "rtlContext": true,
-      "rtlTabArrowLeft": true,
-      "rtlSubmenuArrowLeft": true,
-      "submenuAction": "Formato CSV",
-      "focusReturn": true,
-      "desktopHelmHeadingSizes": [
-        48,
-        30,
-        24
-      ],
-      "mobile": {
-        "width": 390,
-        "pageWidth": 390,
-        "tableColumns": 4,
-        "tableRows": 3,
-        "tableScrollWidth": 641,
-        "tableClientWidth": 326
+    "scope": "Synthetic library, not Tenant acceptance",
+    "angularDesktop": {
+      "ArrowRightManual": "focus Sección 02, selected 01",
+      "EnterManual": "selected 02",
+      "disabledPaginated": "ArrowRight from 03 stays on 03; repeat same. Preserved official Brain behavior."
+    },
+    "reactDesktop": {
+      "ArrowRightManual": "focus Sección 02, selected 01",
+      "SpaceManual": "selected 02",
+      "EndManual": {
+        "focus": "Sección 30",
+        "selected": "02",
+        "scrollLeft": 1944,
+        "viewportWidth": 622,
+        "scrollWidth": 2566
       }
     },
-    "react": {
-      "rtlContext": true,
-      "rtlDraftPreserved": true,
-      "rtlTextareaPreserved": true,
-      "rtlTabArrowLeft": true,
-      "rtlSubmenuArrowLeft": true,
-      "submenuAction": "Formato JSON",
-      "nativeDetailsEnter": true,
-      "mobileWidth": 390,
-      "pageWidth": 390
+    "mobile": {
+      "width": 390,
+      "compositionWidth": 326,
+      "documentScrollWidth": 390,
+      "angularNextPaginatorWidth": 28
     },
-    "css": {
-      "activeStylesheets": 1,
-      "injectedActiveRules": 0
+    "reducedMotion": {
+      "angular": "animation:none; background-image:none; text preserved",
+      "react": "animation:none; background-image:none; text preserved"
     },
-    "auditDirections": {
-      "desktop": "ltr",
-      "mobile": "rtl"
-    },
-    "note": "Interacciones locales con datos sintéticos. No certifica RTL de todo el catálogo ni aceptación Tenant."
+    "reactVertical": {
+      "dataOrientation": "vertical",
+      "ariaOrientation": "vertical",
+      "ArrowDownManual": "focus Acceso; General stays selected",
+      "EnterManual": "Acceso selected",
+      "adapter": "orientation forwarded to official Root; no engine rewrite"
+    }
   },
   "limits": [
     "No production Tenant acceptance",
     "No npm publication",
     "Automated accessibility has incomplete checks; no WCAG certification",
-    "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families"
+    "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families",
+    "Official Angular paginated tabs can block arrow focus before native disabled triggers; End or pointer selection provides another route. Documented, not fixed."
   ]
 }

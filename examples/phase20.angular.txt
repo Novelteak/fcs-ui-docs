@@ -1,0 +1,28 @@
+import{Component,input,signal}from'@angular/core';
+import{FcsButton,FcsInput,FCS_TABS_IMPORTS,FCS_LABEL_IMPORTS,FCS_NATIVE_SELECT_IMPORTS}from'@fcs-ui/angular';
+@Component({selector:'phase20-demo',standalone:true,imports:[FcsButton,FcsInput,FCS_TABS_IMPORTS,FCS_LABEL_IMPORTS,FCS_NATIVE_SELECT_IMPORTS],template:`
+<div class="fcs-phase3-stack min-w-0" data-phase20>
+<h2>Pestañas extensas y utilidades oficiales</h2>
+@if(show('tabs')){
+<section class="fcs-phase3-stack min-w-0" aria-label="Pestañas extensas" data-extensive-tabs>
+<h3>Treinta pestañas · lista paginada Spartan</h3>
+<p>Flechas para enfocar; en modo manual, Enter o espacio para activar. La sección 04 está deshabilitada.</p>
+<div><label fcsLabel for="p20-mode">Activación de pestañas</label><fcs-helm-native-select selectId="p20-mode" class="w-full" [value]="mode()" (valueChange)="mode.set($event==='automatic'?'automatic':'manual')"><option value="manual">Manual</option><option value="automatic">Automática</option></fcs-helm-native-select></div>
+<div fcsTabs [tab]="selected()" (tabActivated)="selected.set($event)" [activationMode]="mode()" class="w-full min-w-0">
+<fcs-paginated-tabs-list class="w-full min-w-0" tabListClass="w-max" data-long-list>
+@for(i of tabs;track i){<button [fcsTabsTrigger]="'tab-'+i" [disabled]="i===3" [attr.data-tab-index]="i">Sección {{number(i)}}</button>}
+</fcs-paginated-tabs-list>
+@for(i of tabs;track i){<div [fcsTabsContent]="'tab-'+i" class="p-3" [attr.data-panel-index]="i"><h4>Contenido de la sección {{number(i)}}</h4><p>Panel sintético {{number(i)}}. La selección pertenece al motor oficial.</p></div>}
+</div>
+<p role="status" data-tabs-status>Sección activa: {{number(index())}} · Activación: {{mode()}}</p>
+<label fcsLabel for="p20-draft">Borrador compartido entre secciones</label><input fcsInput id="p20-draft" [value]="draft()" (input)="draft.set($any($event.target).value)" placeholder="Escribe y cambia de pestaña"/>
+<button fcsButton variant="outline" (click)="selected.set('tab-29')">Ir a la última sección</button>
+<p>Paginación de BrnTabsPaginatedList. Límite de Brain 1.11.3: ArrowRight desde la sección 03 queda en ella al intentar enfocar el botón nativo deshabilitado 04. Para continuar, usa End o selecciona otra sección con puntero. La lista vertical normal sí omite disabled.</p>
+</section>
+<section class="fcs-phase3-stack min-w-0" aria-label="Pestañas verticales" data-vertical-tabs><h3>Pestañas verticales · activación manual</h3>
+<div fcsTabs [tab]="vertical()" (tabActivated)="vertical.set($event)" orientation="vertical" activationMode="manual" class="min-w-0"><div fcsTabsList aria-label="Configuración de muestra"><button fcsTabsTrigger="general">General</button><button fcsTabsTrigger="access">Acceso</button><button fcsTabsTrigger="blocked" disabled>Bloqueado</button></div><div fcsTabsContent="general" class="min-w-0 p-3">Configuración general de ejemplo.</div><div fcsTabsContent="access" class="min-w-0 p-3">Configuración de acceso de ejemplo.</div><div fcsTabsContent="blocked">No disponible.</div></div>
+</section>}
+@if(show('scroll-fade')){<section class="fcs-phase3-stack min-w-0" aria-label="Scroll Fade oficial" data-scroll-fade><h3>Scroll Fade · contenido con desplazamiento</h3><p>Máscara y scroll timeline originales del preset. El contenido sigue siendo HTML nativo.</p><div class="scroll-fade-y h-48 overflow-y-auto px-3" tabindex="0" role="region" aria-label="Actividad sintética desplazable" data-fade-region><ol class="space-y-3">@for(i of tabs;track i){<li>Actividad {{number(i)}} · Registro sintético de la biblioteca</li>}</ol></div><p>Sin soporte de scroll timeline se conserva el fallback de máscara del preset; no hay eventos de scroll propios.</p></section>}
+@if(show('shimmer')){<section class="fcs-phase3-stack min-w-0" aria-label="Shimmer oficial" data-shimmer-section><h3>Shimmer · texto y movimiento reducido</h3><p [class]="plain()?'shimmer shimmer-none':'shimmer shimmer-duration-3000'" data-shimmer-text>Preparando la vista de ejemplo</p><button fcsButton variant="outline" (click)="plain.set(!plain())">{{plain()?'Restaurar efecto':'Mostrar texto estático'}}</button><p>Estado de demostración; no representa una carga real. El preset respeta prefers-reduced-motion y conserva el texto legible.</p></section>}
+<p>Fuentes oficiales conservadas; un CSS global. Sin fuentes ni servicios de Tenant.</p></div>`})
+export class Phase20Demo{readonly example=input('phase20-composition');readonly tabs=Array.from({length:30},(_,i)=>i);readonly mode=signal<'manual'|'automatic'>('manual');readonly selected=signal('tab-0');readonly vertical=signal('general');readonly draft=signal('');readonly plain=signal(false);number(i:number){return String(i+1).padStart(2,'0')}index(){return Number(this.selected().slice(4))}show(name:string){return this.example()==='phase20-composition'||this.example()==='phase20-'+name}}

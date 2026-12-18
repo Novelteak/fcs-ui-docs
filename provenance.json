@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T21:28:38.434Z",
+  "date": "2026-12-18T21:55:52.626Z",
   "records": [
     {
       "family": "tabs",
@@ -37,6 +37,20 @@
       "sha256": "4ec573ce87e66a976bbd4e6c5e7243fbd2787c80a0937a5e53b0e6787de4dcde",
       "adaptedSha256": "ea437520946aedf01bcc03385a2773c47d452fcf6e43949d04e8b472dd1baa60",
       "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/tabs/src/lib/hlm-tabs-list.ts",
+      "changes": [
+        "Hlm/hlm → Fcs/fcs en nombres y selectores",
+        "Imports locales de helpers; ClassValue desde clsx",
+        "Sin reescritura de métodos ni clases visuales"
+      ]
+    },
+    {
+      "family": "tabs",
+      "framework": "angular",
+      "source": "vendor/spartan/libs/helm/tabs/src/lib/hlm-tabs-paginated-list.ts",
+      "target": "packages/angular/src/internal/official/tabs/hlm-tabs-paginated-list.ts",
+      "sha256": "c372cf00b58fb7e250a3e57340a60d002e25e1ed6ca80c14bb339f24a4afeea0",
+      "adaptedSha256": "c6d6c957bceb12b72545e4bfaae91d90041022b0c8a6731df2aac4e11cbebe81",
+      "url": "https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/helm/tabs/src/lib/hlm-tabs-paginated-list.ts",
       "changes": [
         "Hlm/hlm → Fcs/fcs en nombres y selectores",
         "Imports locales de helpers; ClassValue desde clsx",
@@ -5417,11 +5431,12 @@
       "source": "vendor/shadcn/tabs.tsx",
       "target": "packages/react/src/internal/tabs.tsx",
       "sha256": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef",
-      "adaptedSha256": "d7902a98c6060e8d532b5890bb5c92cc4de934034eb740bb36a2e314c42fdc16",
+      "adaptedSha256": "0bfb37379ce81609e81707884014db0af7f86945e176bf376899d7fb47dd3d97",
       "url": "https://ui.shadcn.com/r/styles/base-nova/tabs.json",
       "changes": [
         "Imports locales de cn e iconos lucide existentes",
-        "Lógica, composición, props y clases originales sin reescritura"
+        "Reenvío de orientation ya declarada al Root oficial Base UI; corrige contexto vertical, teclado y ARIA sin modificar el motor ni las clases",
+        "Motor y clases originales conservados; reenvío explícito de orientation documentado"
       ]
     },
     {
@@ -6247,8 +6262,8 @@
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.19.0-alpha.1",
-  "sourceCommit": "5aa3aa13415fcac1a02d0f9d6dcdff2123e30578",
+  "version": "0.20.0-alpha.1",
+  "sourceCommit": "3e5ec12ed22cea7314cc97962fa044ea86748e08",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",
