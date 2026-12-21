@@ -1,6 +1,6 @@
 {
-  "version": "0.27.0-alpha.1",
-  "sourceCommit": "46de52439d1f431370e0858642d29229f3cf16ed",
+  "version": "0.28.0-alpha.1",
+  "sourceCommit": "806c5a1bc01f5767ed74e732ba95c18ca66f215d",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 351,
-    "executions": 1404,
+    "casesPerFramework": 363,
+    "executions": 1452,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 351,
+        "tests": 363,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 351,
+        "tests": 363,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 351,
+        "tests": 363,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 351,
+        "tests": 363,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial closed menu composition at desktop and mobile widths. Open menu interactions reviewed separately: right click, Enter, Escape and controlled preferences.",
+      "scope": "Initial composition with Popover and Tooltip closed, at desktop and mobile widths. Open form and tooltip interactions reviewed separately: Enter submit, validation, Escape, outside click and keyboard focus.",
       "audits": [
         {
           "framework": "angular",
@@ -61,8 +61,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 60
+              "nodes": 66
             }
           ]
         },
@@ -71,6 +75,10 @@
           "width": 390,
           "violations": 0,
           "incomplete": [
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
             {
               "id": "color-contrast",
               "nodes": 24
@@ -84,7 +92,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 60
+              "nodes": 66
             }
           ]
         },
@@ -106,25 +114,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.26.0-alpha.1",
+      "previous": "0.27.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.26.0-alpha.1",
+      "previous": "0.27.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.26.0-alpha.1",
+      "previous": "0.27.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.26.0-alpha.1",
+      "previous": "0.27.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -134,23 +142,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598643,
       "gzipBytes": 77623,
-      "phase26BaselineGzip": 77623,
+      "phase27BaselineGzip": 77623,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1785665,
-      "gzipBytes": 451292,
-      "phase26BaselineGzip": 450084,
+      "bytes": 1792689,
+      "gzipBytes": 452992,
+      "phase27BaselineGzip": 451292,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1790610,
-      "gzipBytes": 532154,
-      "phase26BaselineGzip": 531090,
+      "bytes": 1795649,
+      "gzipBytes": 533510,
+      "phase27BaselineGzip": 532154,
       "maxGzip": 600000,
       "passed": true
     }
@@ -169,50 +177,45 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic library examples; desktop 1280 and mobile emulation 390, not Tenant acceptance",
+    "scope": "Synthetic library examples; no Tenant acceptance; mobile emulation not physical hardware",
     "angular": {
-      "rightClickContext": true,
-      "radioAndCheckboxPointerSelection": true,
-      "enterOpensDropdown": true,
-      "escapeReturnsTrigger": true,
-      "mobileButtonAlternative": true,
-      "oneStylesheet": true,
-      "documentWidthMobile": 390
+      "mobileFormInvalidEnterAnnouncesError": true,
+      "mobileFormEnterCommitsReference": "REF-MOVIL",
+      "mobileFormEnterCommitsQuantity": 4,
+      "desktopTabOpensTooltipBelow": true,
+      "outsideClickClosesPopover": true,
+      "reopenRetainsDraft": "Borrador por fuera",
+      "cancelRecoversSavedValues": true
     },
     "react": {
-      "rightClickContext": true,
-      "radioAndCheckboxPointerSelection": true,
-      "enterOpensFallback": true,
-      "spaceTogglesCheckbox": true,
-      "escapeCloses": true,
-      "mobileButtonAlternative": true,
-      "oneStylesheet": true,
-      "documentWidthMobile": 390,
-      "nativeInputType": "text"
+      "desktopEnterOpensPopover": true,
+      "desktopEnterSubmitsReference": "REF-TECLADO",
+      "desktopEnterSubmitsQuantity": 7,
+      "tabOpensTooltipBelow": true,
+      "escapeClosesTooltip": true,
+      "mobileInvalidQuantityAnnouncesError": true,
+      "mobileOutsideClickClosesAndReopenRetainsDraft": "Borrador móvil"
+    },
+    "mobileTooltip": "Essential text remains visible; touch opening is not required or claimed.",
+    "openOverlayAudit": "Four audits cover closed composition only. Previous React open Context Menu focus guard and portal warnings remain unresolved.",
+    "mobileLayout": {
+      "angular": {
+        "width": 390,
+        "scrollWidth": 390,
+        "stylesheets": 1
+      },
+      "react": {
+        "width": 390,
+        "scrollWidth": 390,
+        "stylesheets": 1,
+        "popoverLeft": 51,
+        "popoverRight": 339,
+        "popoverWidth": 288
+      }
     },
     "fullSourceExamples": {
-      "angularCharacters": 5245,
-      "reactCharacters": 5841
-    },
-    "reviewOverlay": "Local audit panel obscured pointer targets; pointer selection verified again with panel removed. No product change.",
-    "openContextAuditObservation": {
-      "framework": "React",
-      "width": 1280,
-      "scope": "Exploratory local observation outside four closed-composition audits",
-      "violations": [
-        {
-          "id": "aria-hidden-focus",
-          "nodes": 2,
-          "target": "Base UI inside focus guards"
-        },
-        {
-          "id": "region",
-          "nodes": 1,
-          "target": "Context Menu portal"
-        }
-      ],
-      "resolved": false,
-      "note": "Retained as an open accessibility limitation; no certification and no changes to official engines."
+      "angularCharacters": 5557,
+      "reactCharacters": 5308
     }
   },
   "limits": [
