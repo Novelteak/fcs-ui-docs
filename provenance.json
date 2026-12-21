@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T22:51:54.030Z",
+  "date": "2026-12-21T17:03:08.538Z",
   "records": [
     {
       "family": "tabs",
@@ -6286,8 +6286,8 @@
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.22.0-alpha.1",
-  "sourceCommit": "17dc6df9124eb0521ce65fcf22c471915edd6a9f",
+  "version": "0.23.0-alpha.1",
+  "sourceCommit": "9792031ed141d3b7560a9cf256a77fade8cad508",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",

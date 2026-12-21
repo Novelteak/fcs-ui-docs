@@ -1,6 +1,6 @@
 {
-  "version": "0.22.0-alpha.1",
-  "sourceCommit": "17dc6df9124eb0521ce65fcf22c471915edd6a9f",
+  "version": "0.23.0-alpha.1",
+  "sourceCommit": "9792031ed141d3b7560a9cf256a77fade8cad508",
   "scope": "Documentation, synthetic examples and runtime bundles only",
   "excluded": [
     "Tenant source",
@@ -21,8 +21,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 534,
-      "sha256": "b1240c85af24d3c4a6bfdf382ff160d23b02c524eee6e3c01a99496dd1154159"
+      "bytes": 553,
+      "sha256": "7849543d255b22c8f00b515f9f5caa88467393d42050cc3a46bdbbd0f638fcbf"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -31,18 +31,18 @@
     },
     {
       "path": "VALIDATION.md",
-      "bytes": 5277,
-      "sha256": "63975289a05024c57625abb4737fae0e6be862b9d0233ce1bafc15a31e14eb18"
+      "bytes": 4837,
+      "sha256": "fdfa25d5607da36b43317f9df4098590324d87e700827dc8458a7902b5d1fc7c"
     },
     {
       "path": "assets/angular.js",
-      "bytes": 1751160,
-      "sha256": "4b4b2c3d8d35ded11da30163af7a3b22b3b2c910c067470a68c7bc2c92f3fbf8"
+      "bytes": 1755789,
+      "sha256": "06b44fa92520343bd37982a8fe2a0898b17ecb349388e706331ac1b9459ea07e"
     },
     {
       "path": "assets/docs.js",
-      "bytes": 1875928,
-      "sha256": "baae4b2116f248a58bcebd93d9d2adaadc8a391761a7087bc908133d3b2ae93a"
+      "bytes": 1884287,
+      "sha256": "5db73682adfe07ca29b4d1a91e98415d5757bbebf742ece84249aa536b36786e"
     },
     {
       "path": "assets/fonts/geist-cyrillic-wght-normal.woff2",
@@ -205,6 +205,16 @@
       "sha256": "8ce7a10f695b6e28e21ce1f8b7b00721a830ccd4d41e95bffcfd299cb0ea3561"
     },
     {
+      "path": "examples/phase23.angular.txt",
+      "bytes": 3399,
+      "sha256": "8a24c5096be2d0375c437f35237a85bd8a5109c3b783ea8e7e84faee8a917b4a"
+    },
+    {
+      "path": "examples/phase23.react.txt",
+      "bytes": 3353,
+      "sha256": "98c4088f3429ec622b66bd47bb6dc59a53123d61718f10a12f2a479f8e2cda30"
+    },
+    {
       "path": "examples/phase3.angular.txt",
       "bytes": 4921,
       "sha256": "924b4aa595499a4f499e5c7fffe9a9c7fa353ab108f93d8e27677166ead01235"
@@ -257,17 +267,17 @@
     {
       "path": "index.html",
       "bytes": 521,
-      "sha256": "3d671ee3e2d76089c5bc5236e42effdb28c9471a302bf21e874d29ea4b128ccf"
+      "sha256": "5117654313c77eac83761995f98e74ea6c471b5394e08a9630199c7e82917848"
     },
     {
       "path": "provenance.json",
       "bytes": 340365,
-      "sha256": "1a9649b96d09793dd870322a5725db42776ae91b19ca330bdcf71c5208423d79"
+      "sha256": "60fcccd57372d744d0a9beb73ac18f6f9828693d68ffe46d0831e66e8a34a97f"
     },
     {
       "path": "validation.json",
-      "bytes": 6098,
-      "sha256": "640444da1ef8529555561ac16a2b9e53e6150fc559dee493a4a14d28e17dc722"
+      "bytes": 5620,
+      "sha256": "197b077707725857edfcca566111eecd626ff2756780e7eead4a44c14aec901a"
     }
   ]
 }

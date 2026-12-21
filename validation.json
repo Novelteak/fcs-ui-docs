@@ -1,6 +1,6 @@
 {
-  "version": "0.22.0-alpha.1",
-  "sourceCommit": "17dc6df9124eb0521ce65fcf22c471915edd6a9f",
+  "version": "0.23.0-alpha.1",
+  "sourceCommit": "9792031ed141d3b7560a9cf256a77fade8cad508",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -13,7 +13,7 @@
     "workspaceChangedDuringRun": false,
     "headChanged": false,
     "hashVerified": false,
-    "note": "HEAD, estado Git y cantidad de archivos sin cambios; hash integral no disponible por EPERM del sistema al leer una imagen existente."
+    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 276,
-    "executions": 1104,
+    "casesPerFramework": 291,
+    "executions": 1164,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 276,
+        "tests": 291,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 276,
+        "tests": 291,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 276,
+        "tests": 291,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 276,
+        "tests": 291,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Closed component compositions; opened dialogs additionally reviewed manually and in rendered regression tests.",
+      "scope": "Complete Slider composition at desktop and mobile widths; native pointer and keyboard reviewed manually.",
       "audits": [
         {
           "framework": "angular",
@@ -61,12 +61,12 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
+              "id": "aria-prohibited-attr",
               "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 37
+              "nodes": 42
             }
           ]
         },
@@ -76,12 +76,12 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
+              "id": "aria-prohibited-attr",
               "nodes": 3
             },
             {
               "id": "color-contrast",
-              "nodes": 29
+              "nodes": 25
             }
           ]
         },
@@ -92,7 +92,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 37
+              "nodes": 42
             }
           ]
         },
@@ -103,7 +103,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 29
+              "nodes": 25
             }
           ]
         }
@@ -114,25 +114,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.21.0-alpha.1",
+      "previous": "0.22.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.21.0-alpha.1",
+      "previous": "0.22.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.21.0-alpha.1",
+      "previous": "0.22.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.21.0-alpha.1",
+      "previous": "0.22.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -142,23 +142,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598598,
       "gzipBytes": 77616,
-      "phase21BaselineGzip": 77611,
+      "phase22BaselineGzip": 77616,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1753024,
-      "gzipBytes": 444387,
-      "phase21BaselineGzip": 442052,
+      "bytes": 1757649,
+      "gzipBytes": 445359,
+      "phase22BaselineGzip": 444387,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1765031,
-      "gzipBytes": 526907,
-      "phase21BaselineGzip": 524856,
+      "bytes": 1768500,
+      "gzipBytes": 527678,
+      "phase22BaselineGzip": 526907,
       "maxGzip": 600000,
       "passed": true
     }
@@ -177,34 +177,22 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic library examples; no Tenant acceptance",
-    "angularNested": {
-      "childRole": "alertdialog",
-      "initialFocus": "Volver a la ficha",
-      "Escape": "Child closes after official animation; parent remains; focus returns to Revisar guardado"
+    "scope": "Synthetic official Slider examples only; viewport 390x844",
+    "angular": {
+      "nativeKeyboard": "Pointer focused lower thumb; Right changed [20,60] to [25,60]",
+      "nativeDrag": "Lower thumb dragged right; values [35,60]"
     },
-    "reactMobileNested": {
-      "TabFromLastButton": "Wraps to Volver a la ficha inside child",
-      "Cancel": "Focus returns to Revisar guardado; Borrador móvil remains in input; parent remains open"
+    "react": {
+      "nativeKeyboard": "Pointer focused lower native range input; Right changed [20,60] to [25,60]",
+      "nativeDrag": "Lower thumb dragged right; values [35,60]",
+      "disabled": "Both native range inputs observed disabled and unfocused; real Right key left [20,60] unchanged. Re-enabling removed native disabled.",
+      "reverse": "Localized RTL slider: real Right key changed 30 to 25; document direction remained unchanged."
     },
-    "mobileSheetBackdrop": {
-      "width": 390,
-      "left": 97.5,
-      "right": 390,
-      "outsidePoint": [
-        48.75,
-        40
-      ],
-      "angular": "Backdrop closes; saved remains Ninguno; reopened draft Borrador sin guardar",
-      "react": "Backdrop closes; reopened draft Borrador React conservado"
-    },
-    "mobileDrawerSwipe": {
-      "direction": "bottom",
-      "angular": "Dragging official .spartan-drawer-handle closes drawer; removal awaited after animation",
-      "react": "Dragging official drawer-swipe-handle closes drawer; removal awaited after animation",
-      "limit": "Only bottom-direction swipe manually validated; not every gesture or device."
-    },
-    "accessibilityScope": "Four closed-composition axe audits; modal roles, native controls and focus separately checked in rendered tests and manual interactions."
+    "limitations": [
+      "Mouse pointer drag in mobile emulation, not a physical touch device",
+      "No screen-reader certification",
+      "No Tenant services or writes"
+    ]
   },
   "limits": [
     "No production Tenant acceptance",
