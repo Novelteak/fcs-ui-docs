@@ -10,10 +10,10 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": false,
+    "workspaceChangedDuringRun": true,
     "headChanged": false,
     "hashVerified": false,
-    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
+    "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
   },
   "buildAndConsumers": true,
   "unitTests": {
