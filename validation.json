@@ -1,6 +1,6 @@
 {
-  "version": "0.24.0-alpha.1",
-  "sourceCommit": "6ea7dfd2b2bd9c847e0f70e54e89e9b92b249fd1",
+  "version": "0.25.0-alpha.1",
+  "sourceCommit": "03c5be7aeb9d06ab4793fde7600a6ecc3d08190a",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,10 +10,10 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": true,
+    "workspaceChangedDuringRun": false,
     "headChanged": false,
     "hashVerified": false,
-    "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
+    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 306,
-    "executions": 1224,
+    "casesPerFramework": 321,
+    "executions": 1284,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 306,
+        "tests": 321,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 306,
+        "tests": 321,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 306,
+        "tests": 321,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 306,
+        "tests": 321,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Complete composition with single Detalle, multiple General and Detalle, and Collapsible form open; desktop and mobile. Native keyboard reviewed manually.",
+      "scope": "Initial complete selection composition, master mixed with Alfa selected and disabled options, at desktop and mobile widths. Native keyboard and disabled snapshot reviewed manually.",
       "audits": [
         {
           "framework": "angular",
@@ -62,7 +62,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 57
+              "nodes": 52
             }
           ]
         },
@@ -73,7 +73,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 37
+              "nodes": 36
             }
           ]
         },
@@ -83,8 +83,12 @@
           "violations": 0,
           "incomplete": [
             {
+              "id": "aria-toggle-field-name",
+              "nodes": 10
+            },
+            {
               "id": "color-contrast",
-              "nodes": 54
+              "nodes": 51
             }
           ]
         },
@@ -93,6 +97,10 @@
           "width": 390,
           "violations": 0,
           "incomplete": [
+            {
+              "id": "aria-toggle-field-name",
+              "nodes": 10
+            },
             {
               "id": "color-contrast",
               "nodes": 35
@@ -106,25 +114,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.23.0-alpha.1",
+      "previous": "0.24.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.23.0-alpha.1",
+      "previous": "0.24.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.23.0-alpha.1",
+      "previous": "0.24.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.23.0-alpha.1",
+      "previous": "0.24.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -132,25 +140,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598598,
-      "gzipBytes": 77616,
-      "phase23BaselineGzip": 77616,
+      "bytes": 598643,
+      "gzipBytes": 77623,
+      "phase24BaselineGzip": 77616,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1765876,
-      "gzipBytes": 446875,
-      "phase23BaselineGzip": 445359,
+      "bytes": 1772410,
+      "gzipBytes": 448449,
+      "phase24BaselineGzip": 446875,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1774250,
-      "gzipBytes": 528709,
-      "phase23BaselineGzip": 527678,
+      "bytes": 1778942,
+      "gzipBytes": 529864,
+      "phase24BaselineGzip": 528709,
       "maxGzip": 600000,
       "passed": true
     }
@@ -169,23 +177,24 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Official Accordion and Collapsible synthetic examples only",
+    "scope": "Synthetic Checkbox, Radio Group and Switch examples; native browser interactions, mobile emulation 390x844",
     "angular": {
-      "nativeEnter": "Click closed General; Return reopened it",
-      "nativeArrowDown": "Moved focus from General to Detalle",
-      "nativeEnd": "Focused Detalle, skipping disabled Bloqueado",
-      "nativeHome": "Focused General"
+      "master": "Tab from Guardar preferencias focused the named checkbox. Space selected all three eligible IDs from an empty selection.",
+      "radio": "Native click changed standard to priority.",
+      "disabledSnapshot": "Native input note set, controls blocked, external preset applied and snapshot saved as beta,gamma / priority / false with original note preserved."
     },
     "react": {
-      "nativeEnter": "Click closed General; Return reopened it",
-      "nativeTab": "Tab from expanded General focused native input p24-single-note",
-      "closedTrigger": "data-slot collapsible-trigger, aria-expanded false; aria-controls omitted while closed, as observed in the official render composition."
+      "master": "Native click changed mixed to all eligible; native Space cleared all.",
+      "radio": "Native click changed standard to priority.",
+      "switch": "Native click changed true to false.",
+      "disabledSnapshot": "Note filled, controls blocked, external preset updated values without enabling input; native save captured beta,gamma / priority / false and note."
     },
-    "accessibilityAuditScope": "Complete composition with single Detalle open, multiple General and Detalle open, and Collapsible form open, in Angular/React at 1280 and 390 pixels.",
+    "accessibilityAuditScope": "Initial complete composition, master mixed with Alfa selected, one disabled option in each family; Angular/React at 1280 and 390 pixels.",
     "limitations": [
       "No screen-reader certification",
-      "No touch hardware certification",
-      "No Tenant services or writes"
+      "Mobile emulation is not physical touch hardware",
+      "No FormData submission or Tenant service acceptance",
+      "Zero Tenant writes by this work"
     ]
   },
   "limits": [
