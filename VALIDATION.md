@@ -1,41 +1,43 @@
-# Validación de 0.23.0-alpha.1
+# Validación de 0.24.0-alpha.1
 
 ## Compilación, API y dependencias
 
-npm run verify completado: cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento de frameworks, smoke SSR, contratos negativos y 38 pruebas Node. Sin APIs eliminadas frente a 0.22.0-alpha.1. Se conservan 32/2/642/440 exports de contratos/styles/Angular/React. Sin dependencias nuevas; Tailwind y CLI fijados en 4.3.3. Auditoría npm y métricas publicadas en validation.json.
+npm run verify completado: cuatro paquetes, Angular AOT/APF, tipos React, consumidores independientes desde tarballs, aislamiento de frameworks, smoke SSR, contratos negativos y 38 pruebas Node. Sin APIs eliminadas frente al baseline real 0.23.0-alpha.1. Se conservan 32/2/642/440 exports de contratos/styles/Angular/React. No hay dependencias nuevas; Tailwind y CLI fijados en 4.3.3.
 
-Este lote amplía variantes de Slider ya exportado. No incorpora familias nuevas ni modifica fuentes vendor, motores, handlers, recetas o adaptadores de componentes. Se conservan hashes y licencias oficiales de Spartan Helm/Brain y shadcn/Base UI.
+Este lote amplía variantes de Accordion y Collapsible existentes. No añade familias, motores, handlers, recetas ni adaptadores. Los 451 registros de procedencia, helpers y estilos oficiales se comparan con la entrega anterior; se conservan fuentes vendor, hashes y licencias. Solo cambia la fecha de generación de la evidencia.
 
 ## Regresión renderizada
 
-291 casos por framework, en escritorio de 1280 px y móvil de 390 px: 1164 ejecuciones. Los 15 casos nuevos comprueban nombres y límites, dos extremos, paso, Home/End, distancia mínima y orden tras flechas repetidas, valor externo, disabled y actualización externa estando bloqueado, orientación y geometría verticales, flecha arriba, origen invertido, snapshot local independiente del borrador, restablecer conservando nota, cuatro thumbs, hoja CSS única y ausencia de overflow global.
+306 casos por framework en escritorio de 1280 px y móvil de 390 px: 1224 ejecuciones completas. Los 15 nuevos verifican apertura inicial única y disabled nativo, cierre de la sección anterior, plegar la activa, acciones externas, persistencia de input/textarea, aria-controls enlazado al panel, apertura múltiple independiente, expandir/plegar externo, borrador múltiple, bloqueo de foco y estado, restablecer con borrador persistente, formulario Collapsible, actualización externa con trigger disabled, snapshot local independiente y composición sin overflow con CSS único.
 
-Las pruebas respetan el DOM de cada motor: Brain expone role slider explícito; Base UI utiliza inputs HTML type range con rol implícito. Sus límites se leen de min/max nativos. No se añaden roles ni controles falsos para hacer coincidir las pruebas. Las regresiones React se repitieron después de corregir esa selección del DOM en la simulación. El caso disabled verifica el input nativo deshabilitado, que no puede recibir foco ni cambiar interactivamente; no despacha manualmente un KeyboardEvent al input bloqueado, pues eso eludiría la barrera del navegador. No se modificaron los componentes.
+Se probó primero el lote nuevo con el filtro opcional testPrefix=P24: del harness privado. Ese filtro no cambia componentes ni se usa para la evidencia de publicación: los cuatro informes finales requieren testPrefix vacío, availableTests 306 y tests 306. Las pruebas enfocadas son adicionales, no sustituyen a la regresión completa.
 
-## Accesibilidad y revisión manual
+La simulación Angular inicialmente esperaba data-slot collapsible-trigger. La composición con Button conserva data-slot button: se corrigió únicamente la selección del test para usar la cabecera con aria-controls dentro de la sección. React conserva data-slot collapsible-trigger y omite aria-controls mientras está cerrado: su selección original se conserva por framework. Los 15 casos enfocados pasaron inicialmente en React; la selección no se generaliza entre frameworks. No se modificó ningún componente para acomodar expectativas del test.
 
-Cuatro auditorías axe-core 4.11.1 sobre la composición completa, Angular/React en escritorio/móvil. Se publican infracciones y comprobaciones incompletas; no es certificación WCAG ni prueba con lectores de pantalla.
+Disabled se comprueba con la propiedad nativa y la imposibilidad de recibir foco; no se despachan eventos sintéticos a un botón deshabilitado, pues eso eludiría la barrera del navegador.
 
-Se verificó entrada real del navegador en móvil emulado 390x844: tras enfocar el extremo inferior, Right cambió [20,60] a [25,60]; arrastrarlo a la derecha cambió a [35,60], en Angular y React. Es arrastre de puntero bajo emulación móvil, no prueba de hardware táctil físico.
+## Accesibilidad y teclado real
 
-Modern Web Guidance se consultó para nombres, teclado y verificación técnica. Se mantienen los controles y recetas oficiales solicitados; no se usa una guía de diseño para reemplazarlos por otro slider ni escribir handlers propios.
+Cuatro auditorías axe-core 4.11.1 de la composición Angular/React en escritorio/móvil, con Detalle único, General y Detalle múltiple y el formulario Collapsible abiertos. Informes con infracciones y comprobaciones incompletas en validation.json. No es certificación WCAG ni prueba con lectores de pantalla.
 
-## Contratos y diferencias oficiales
+Entrada real del navegador: en Angular un click plegó General y Return lo abrió; ArrowDown movió el foco a Detalle, End enfocó Detalle saltando Bloqueado y Home volvió a General. En React click y Return plegaron/abrieron General; Tab desde su cabecera abierta entró en el input nativo. No se añade navegación roving propia ni se fuerza equivalencia entre motores. La declaración instalada Base UI marca orientation como obsoleta; se conserva el contrato original.
 
-Intervalo: min 0, max 100, step 5, distancia mínima de dos pasos. Angular usa minStepsBetweenThumbs y preventStepOverThumb; React usa minStepsBetweenValues. No se afirma equivalencia de todas sus reglas de cruce. Los métodos de teclado, interacción y geometría dinámica son originales.
+## Estados, bloqueo y montaje
 
-Vertical: valor inicial 40, paso 10 y altura de composición mediante utilidades centrales. Inversión horizontal: Brain expone inverted; React usa DirectionProvider direction rtl oficial y localizado. No se afirma una prop inverted compartida, ni equivalencia de RTL con inversión para todo caso vertical o todo el catálogo.
+Accordion Angular: type single/multiple y bindings isOpened/openedChange por item. React: multiple y value/onValueChange en root, con arrays incluso en modo único. El consumidor mantiene IDs seleccionados y borradores, sin reemplazar la lógica de cabeceras y foco oficial.
 
-Guardar captura los tres valores y una nota en un snapshot local. Restablecer recupera valores iniciales, conserva la nota nativa input text y borra ese snapshot. Bloquear impide interacción, pero no evita actualizaciones externas del consumidor. No equivale a readonly, persistencia de servidor o envío a Tenant.
+Brain rechaza abrir/cerrar un item disabled desde isOpened; por eso el consumidor bloquea también las acciones externas del acordeón durante el bloqueo global. El bloqueo no convierte inputs visibles en readonly ni borra datos.
+
+Collapsible Angular usa expanded/expandedChange y ocultación original. React utiliza open/onOpenChange, composición de Trigger mediante render y keepMounted oficial. El control externo permanece disponible estando el trigger disabled, porque disabled no prohíbe actualizar el valor del consumidor. Los campos usan input text y textarea reales.
+
+Guardar captura cinco valores en un snapshot sintético; editar después no altera lo guardado. Restablecer recupera aperturas iniciales, habilita secciones, cierra Collapsible, conserva borradores y limpia el snapshot. No representa persistencia de servidor ni envío real.
 
 ## CSS, tamaños y límites
 
-Una sola fuente de diseño packages/styles/central.css y una sola hoja generada assets/ui.css. Sin CSS/SCSS por página ni estilos inline propios; se conserva el posicionamiento dinámico del motor oficial. Cero Bootstrap. No se modificó central.css en este lote: las utilidades ya existían.
+Una fuente de diseño packages/styles/central.css y una hoja generada assets/ui.css. Sin CSS/SCSS por página ni estilos inline propios; se conserva la geometría dinámica de los motores. No hay cambios a central.css en este lote. Cero Bootstrap.
 
-Presupuestos gzip CSS 85000, consumidor Angular 500000 y React 600000 bytes. Los tamaños no miden tiempos de carga. Se conservan fixtures históricas SSR/hidratación, sin afirmar cobertura exhaustiva del nuevo lote en todos los navegadores. Permanece la limitación documentada de pestañas paginadas Angular ante botones nativos disabled; no se cambió ese motor.
-
-La publicación contiene documentación y ejemplos sintéticos; excluye pilotos, fuentes y snapshots Tenant. Sin publicación npm ni aceptación con servicios reales.
+Presupuestos gzip CSS 85000, consumidor Angular 500000 y React 600000 bytes; no miden tiempos de carga. Se conservan las fixtures históricas SSR/hidratación, sin afirmar cobertura exhaustiva de este lote en todos los navegadores. Permanece la limitación de pestañas paginadas Angular ante triggers disabled, documentada en entregas anteriores y sin cambios.
 
 ## Frontera Tenant
 
-Cero escrituras de esta entrega. Se compararon en solo lectura HEAD, estado Git y cantidad de archivos con el inicio, conservando los cambios preexistentes. El resultado y cualquier concurrencia quedan en validation.json. No se certifica igualdad byte a byte del árbol Tenant: no se realizó un hash integral en esta entrega.
+Cero escrituras de esta entrega. Se comparan en solo lectura HEAD, estado Git y cantidad de archivos con el inicio, preservando trabajo preexistente. El resultado y cualquier concurrencia quedan en validation.json; no se certifica igualdad byte a byte del árbol Tenant. La publicación excluye fuentes, pilotos y snapshots Tenant. Sin servicios reales ni publicación npm.

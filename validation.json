@@ -1,6 +1,6 @@
 {
-  "version": "0.23.0-alpha.1",
-  "sourceCommit": "9792031ed141d3b7560a9cf256a77fade8cad508",
+  "version": "0.24.0-alpha.1",
+  "sourceCommit": "6ea7dfd2b2bd9c847e0f70e54e89e9b92b249fd1",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 291,
-    "executions": 1164,
+    "casesPerFramework": 306,
+    "executions": 1224,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 291,
+        "tests": 306,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 291,
+        "tests": 306,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 291,
+        "tests": 306,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 291,
+        "tests": 306,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Complete Slider composition at desktop and mobile widths; native pointer and keyboard reviewed manually.",
+      "scope": "Complete composition with single Detalle, multiple General and Detalle, and Collapsible form open; desktop and mobile. Native keyboard reviewed manually.",
       "audits": [
         {
           "framework": "angular",
@@ -61,12 +61,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 42
+              "nodes": 57
             }
           ]
         },
@@ -76,12 +72,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-prohibited-attr",
-              "nodes": 3
-            },
-            {
               "id": "color-contrast",
-              "nodes": 25
+              "nodes": 37
             }
           ]
         },
@@ -92,7 +84,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 42
+              "nodes": 54
             }
           ]
         },
@@ -103,7 +95,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 25
+              "nodes": 35
             }
           ]
         }
@@ -114,25 +106,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.22.0-alpha.1",
+      "previous": "0.23.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.22.0-alpha.1",
+      "previous": "0.23.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.22.0-alpha.1",
+      "previous": "0.23.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.22.0-alpha.1",
+      "previous": "0.23.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -142,23 +134,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598598,
       "gzipBytes": 77616,
-      "phase22BaselineGzip": 77616,
+      "phase23BaselineGzip": 77616,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1757649,
-      "gzipBytes": 445359,
-      "phase22BaselineGzip": 444387,
+      "bytes": 1765876,
+      "gzipBytes": 446875,
+      "phase23BaselineGzip": 445359,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1768500,
-      "gzipBytes": 527678,
-      "phase22BaselineGzip": 526907,
+      "bytes": 1774250,
+      "gzipBytes": 528709,
+      "phase23BaselineGzip": 527678,
       "maxGzip": 600000,
       "passed": true
     }
@@ -177,20 +169,22 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic official Slider examples only; viewport 390x844",
+    "scope": "Official Accordion and Collapsible synthetic examples only",
     "angular": {
-      "nativeKeyboard": "Pointer focused lower thumb; Right changed [20,60] to [25,60]",
-      "nativeDrag": "Lower thumb dragged right; values [35,60]"
+      "nativeEnter": "Click closed General; Return reopened it",
+      "nativeArrowDown": "Moved focus from General to Detalle",
+      "nativeEnd": "Focused Detalle, skipping disabled Bloqueado",
+      "nativeHome": "Focused General"
     },
     "react": {
-      "nativeKeyboard": "Pointer focused lower native range input; Right changed [20,60] to [25,60]",
-      "nativeDrag": "Lower thumb dragged right; values [35,60]",
-      "disabled": "Both native range inputs observed disabled and unfocused; real Right key left [20,60] unchanged. Re-enabling removed native disabled.",
-      "reverse": "Localized RTL slider: real Right key changed 30 to 25; document direction remained unchanged."
+      "nativeEnter": "Click closed General; Return reopened it",
+      "nativeTab": "Tab from expanded General focused native input p24-single-note",
+      "closedTrigger": "data-slot collapsible-trigger, aria-expanded false; aria-controls omitted while closed, as observed in the official render composition."
     },
+    "accessibilityAuditScope": "Complete composition with single Detalle open, multiple General and Detalle open, and Collapsible form open, in Angular/React at 1280 and 390 pixels.",
     "limitations": [
-      "Mouse pointer drag in mobile emulation, not a physical touch device",
       "No screen-reader certification",
+      "No touch hardware certification",
       "No Tenant services or writes"
     ]
   },
