@@ -1,6 +1,6 @@
 {
-  "version": "0.25.0-alpha.1",
-  "sourceCommit": "03c5be7aeb9d06ab4793fde7600a6ecc3d08190a",
+  "version": "0.26.0-alpha.1",
+  "sourceCommit": "58400998779456a4c97d74c3d35b4f0c848447d7",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,10 +10,10 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": false,
-    "headChanged": false,
+    "workspaceChangedDuringRun": true,
+    "headChanged": true,
     "hashVerified": false,
-    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
+    "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 321,
-    "executions": 1284,
+    "casesPerFramework": 336,
+    "executions": 1344,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 321,
+        "tests": 336,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 321,
+        "tests": 336,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 321,
+        "tests": 336,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 321,
+        "tests": 336,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial complete selection composition, master mixed with Alfa selected and disabled options, at desktop and mobile widths. Native keyboard and disabled snapshot reviewed manually.",
+      "scope": "Initial running loading composition, value 2 of 8, three decorative Skeleton placeholders and named Spinner, at desktop and mobile widths. Native retry with Enter and completion reviewed manually.",
       "audits": [
         {
           "framework": "angular",
@@ -62,7 +62,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 52
+              "nodes": 50
             }
           ]
         },
@@ -73,7 +73,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 36
+              "nodes": 29
             }
           ]
         },
@@ -82,10 +82,6 @@
           "width": 1280,
           "violations": 0,
           "incomplete": [
-            {
-              "id": "aria-toggle-field-name",
-              "nodes": 10
-            },
             {
               "id": "color-contrast",
               "nodes": 51
@@ -98,12 +94,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-toggle-field-name",
-              "nodes": 10
-            },
-            {
               "id": "color-contrast",
-              "nodes": 35
+              "nodes": 31
             }
           ]
         }
@@ -114,25 +106,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.24.0-alpha.1",
+      "previous": "0.25.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.24.0-alpha.1",
+      "previous": "0.25.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.24.0-alpha.1",
+      "previous": "0.25.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.24.0-alpha.1",
+      "previous": "0.25.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -142,23 +134,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598643,
       "gzipBytes": 77623,
-      "phase24BaselineGzip": 77616,
+      "phase25BaselineGzip": 77623,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1772410,
-      "gzipBytes": 448449,
-      "phase24BaselineGzip": 446875,
+      "bytes": 1778876,
+      "gzipBytes": 450084,
+      "phase25BaselineGzip": 448449,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1778942,
-      "gzipBytes": 529864,
-      "phase24BaselineGzip": 528709,
+      "bytes": 1783687,
+      "gzipBytes": 531090,
+      "phase25BaselineGzip": 529864,
       "maxGzip": 600000,
       "passed": true
     }
@@ -177,23 +169,20 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic Checkbox, Radio Group and Switch examples; native browser interactions, mobile emulation 390x844",
+    "scope": "Synthetic manual loading examples only; no timers, network cancellation or Tenant acceptance.",
     "angular": {
-      "master": "Tab from Guardar preferencias focused the named checkbox. Space selected all three eligible IDs from an empty selection.",
-      "radio": "Native click changed standard to priority.",
-      "disabledSnapshot": "Native input note set, controls blocked, external preset applied and snapshot saved as beta,gamma / priority / false with original note preserved."
+      "retryKeyboard": "From error, focus note then Shift+Tab twice focused Reintentar carga; native Return restarted at 0 of 8.",
+      "completion": "Switch to indeterminate and complete; busy false, eight list items, original note retained."
     },
     "react": {
-      "master": "Native click changed mixed to all eligible; native Space cleared all.",
-      "radio": "Native click changed standard to priority.",
-      "switch": "Native click changed true to false.",
-      "disabledSnapshot": "Note filled, controls blocked, external preset updated values without enabling input; native save captured beta,gamma / priority / false and note."
+      "retryKeyboard": "In mobile emulation 390x844, cancel indeterminate; from note Shift+Tab twice focused Reintentar carga, Return restarted at 0 of 8.",
+      "completion": "Native completion showed eight items, busy false and note retained. One stylesheet and document width 390."
     },
-    "accessibilityAuditScope": "Initial complete composition, master mixed with Alfa selected, one disabled option in each family; Angular/React at 1280 and 390 pixels.",
+    "accessibilityAuditScope": "Initial running composition at 2 of 8 with three decorative Skeleton placeholders and named Spinner; Angular/React at 1280 and 390 pixels.",
     "limitations": [
       "No screen-reader certification",
       "Mobile emulation is not physical touch hardware",
-      "No FormData submission or Tenant service acceptance",
+      "Cancel is local state, not AbortController or a Tenant service operation",
       "Zero Tenant writes by this work"
     ]
   },
