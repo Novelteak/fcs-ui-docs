@@ -1,6 +1,6 @@
 {
-  "version": "0.26.0-alpha.1",
-  "sourceCommit": "58400998779456a4c97d74c3d35b4f0c848447d7",
+  "version": "0.27.0-alpha.1",
+  "sourceCommit": "46de52439d1f431370e0858642d29229f3cf16ed",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,10 +10,10 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": true,
-    "headChanged": true,
+    "workspaceChangedDuringRun": false,
+    "headChanged": false,
     "hashVerified": false,
-    "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
+    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
   },
   "buildAndConsumers": true,
   "unitTests": {
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 336,
-    "executions": 1344,
+    "casesPerFramework": 351,
+    "executions": 1404,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 336,
+        "tests": 351,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 336,
+        "tests": 351,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 336,
+        "tests": 351,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 336,
+        "tests": 351,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial running loading composition, value 2 of 8, three decorative Skeleton placeholders and named Spinner, at desktop and mobile widths. Native retry with Enter and completion reviewed manually.",
+      "scope": "Initial closed menu composition at desktop and mobile widths. Open menu interactions reviewed separately: right click, Enter, Escape and controlled preferences.",
       "audits": [
         {
           "framework": "angular",
@@ -62,7 +62,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 50
+              "nodes": 60
             }
           ]
         },
@@ -73,7 +73,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 29
+              "nodes": 24
             }
           ]
         },
@@ -84,7 +84,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 51
+              "nodes": 60
             }
           ]
         },
@@ -95,7 +95,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 31
+              "nodes": 24
             }
           ]
         }
@@ -106,25 +106,25 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.25.0-alpha.1",
+      "previous": "0.26.0-alpha.1",
       "removed": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.25.0-alpha.1",
+      "previous": "0.26.0-alpha.1",
       "removed": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.25.0-alpha.1",
+      "previous": "0.26.0-alpha.1",
       "removed": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.25.0-alpha.1",
+      "previous": "0.26.0-alpha.1",
       "removed": [],
       "exports": 440
     }
@@ -134,23 +134,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598643,
       "gzipBytes": 77623,
-      "phase25BaselineGzip": 77623,
+      "phase26BaselineGzip": 77623,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1778876,
-      "gzipBytes": 450084,
-      "phase25BaselineGzip": 448449,
+      "bytes": 1785665,
+      "gzipBytes": 451292,
+      "phase26BaselineGzip": 450084,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1783687,
-      "gzipBytes": 531090,
-      "phase25BaselineGzip": 529864,
+      "bytes": 1790610,
+      "gzipBytes": 532154,
+      "phase26BaselineGzip": 531090,
       "maxGzip": 600000,
       "passed": true
     }
@@ -169,27 +169,57 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic manual loading examples only; no timers, network cancellation or Tenant acceptance.",
+    "scope": "Synthetic library examples; desktop 1280 and mobile emulation 390, not Tenant acceptance",
     "angular": {
-      "retryKeyboard": "From error, focus note then Shift+Tab twice focused Reintentar carga; native Return restarted at 0 of 8.",
-      "completion": "Switch to indeterminate and complete; busy false, eight list items, original note retained."
+      "rightClickContext": true,
+      "radioAndCheckboxPointerSelection": true,
+      "enterOpensDropdown": true,
+      "escapeReturnsTrigger": true,
+      "mobileButtonAlternative": true,
+      "oneStylesheet": true,
+      "documentWidthMobile": 390
     },
     "react": {
-      "retryKeyboard": "In mobile emulation 390x844, cancel indeterminate; from note Shift+Tab twice focused Reintentar carga, Return restarted at 0 of 8.",
-      "completion": "Native completion showed eight items, busy false and note retained. One stylesheet and document width 390."
+      "rightClickContext": true,
+      "radioAndCheckboxPointerSelection": true,
+      "enterOpensFallback": true,
+      "spaceTogglesCheckbox": true,
+      "escapeCloses": true,
+      "mobileButtonAlternative": true,
+      "oneStylesheet": true,
+      "documentWidthMobile": 390,
+      "nativeInputType": "text"
     },
-    "accessibilityAuditScope": "Initial running composition at 2 of 8 with three decorative Skeleton placeholders and named Spinner; Angular/React at 1280 and 390 pixels.",
-    "limitations": [
-      "No screen-reader certification",
-      "Mobile emulation is not physical touch hardware",
-      "Cancel is local state, not AbortController or a Tenant service operation",
-      "Zero Tenant writes by this work"
-    ]
+    "fullSourceExamples": {
+      "angularCharacters": 5245,
+      "reactCharacters": 5841
+    },
+    "reviewOverlay": "Local audit panel obscured pointer targets; pointer selection verified again with panel removed. No product change.",
+    "openContextAuditObservation": {
+      "framework": "React",
+      "width": 1280,
+      "scope": "Exploratory local observation outside four closed-composition audits",
+      "violations": [
+        {
+          "id": "aria-hidden-focus",
+          "nodes": 2,
+          "target": "Base UI inside focus guards"
+        },
+        {
+          "id": "region",
+          "nodes": 1,
+          "target": "Context Menu portal"
+        }
+      ],
+      "resolved": false,
+      "note": "Retained as an open accessibility limitation; no certification and no changes to official engines."
+    }
   },
   "limits": [
     "No production Tenant acceptance",
     "No npm publication",
     "Automated accessibility has incomplete checks; no WCAG certification",
+    "React open Context Menu exploratory audit reported aria-hidden-focus on two Base UI focus guards and region on the portal; unresolved. Zero-violation matrix covers only closed composition.",
     "Previous SSR/hydration fixtures retained; no exhaustive matrix for new families",
     "Official Angular paginated tabs can block arrow focus before native disabled triggers; End or pointer selection provides another route. Documented, not fixed."
   ]

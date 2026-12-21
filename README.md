@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.26.0-alpha.1: Progress, Skeleton y Spinner oficiales. Estados de carga manuales, valor desconocido, cancelación local y recuperación documentados. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
+Versión 0.27.0-alpha.1: Dropdown Menu y Context Menu oficiales. Selección exclusiva, casillas independientes, preferencias compartidas y acceso alternativo por botón. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
