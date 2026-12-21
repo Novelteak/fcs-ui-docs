@@ -1,6 +1,6 @@
 {
-  "version": "0.28.0-alpha.1",
-  "sourceCommit": "806c5a1bc01f5767ed74e732ba95c18ca66f215d",
+  "version": "0.29.0-alpha.1",
+  "sourceCommit": "5b08bde41922e61c00add0f18def87150818fca8",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -23,37 +23,37 @@
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 363,
-    "executions": 1452,
+    "casesPerFramework": 377,
+    "executions": 1508,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 363,
+        "tests": 377,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 363,
+        "tests": 377,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 363,
+        "tests": 377,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 363,
+        "tests": 377,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial composition with Popover and Tooltip closed, at desktop and mobile widths. Open form and tooltip interactions reviewed separately: Enter submit, validation, Escape, outside click and keyboard focus.",
+      "scope": "Initial composition with Select lists closed, at desktop and mobile widths. Open list behavior, groups, disabled items, multiple selection and keyboard reviewed separately. Angular multiple listbox omits aria-multiselectable; unresolved.",
       "audits": [
         {
           "framework": "angular",
@@ -61,12 +61,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 66
+              "nodes": 74
             }
           ]
         },
@@ -76,12 +72,8 @@
           "violations": 0,
           "incomplete": [
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 24
+              "nodes": 26
             }
           ]
         },
@@ -92,7 +84,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 66
+              "nodes": 72
             }
           ]
         },
@@ -114,27 +106,35 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.27.0-alpha.1",
+      "previous": "0.28.0-alpha.1",
       "removed": [],
+      "added": [],
       "exports": 32
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.27.0-alpha.1",
+      "previous": "0.28.0-alpha.1",
       "removed": [],
+      "added": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.27.0-alpha.1",
+      "previous": "0.28.0-alpha.1",
       "removed": [],
+      "added": [],
       "exports": 642
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.27.0-alpha.1",
+      "previous": "0.28.0-alpha.1",
       "removed": [],
-      "exports": 440
+      "added": [
+        "SelectGroup",
+        "SelectLabel",
+        "SelectSeparator"
+      ],
+      "exports": 443
     }
   ],
   "metrics": [
@@ -142,23 +142,23 @@
       "file": "public/assets/ui.css",
       "bytes": 598643,
       "gzipBytes": 77623,
-      "phase27BaselineGzip": 77623,
+      "phase28BaselineGzip": 77623,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1792689,
-      "gzipBytes": 452992,
-      "phase27BaselineGzip": 451292,
+      "bytes": 1799715,
+      "gzipBytes": 454475,
+      "phase28BaselineGzip": 452992,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1795649,
-      "gzipBytes": 533510,
-      "phase27BaselineGzip": 532154,
+      "bytes": 1800363,
+      "gzipBytes": 534674,
+      "phase28BaselineGzip": 533510,
       "maxGzip": 600000,
       "passed": true
     }
@@ -179,25 +179,20 @@
   "manualInteractions": {
     "scope": "Synthetic library examples; no Tenant acceptance; mobile emulation not physical hardware",
     "angular": {
-      "mobileFormInvalidEnterAnnouncesError": true,
-      "mobileFormEnterCommitsReference": "REF-MOVIL",
-      "mobileFormEnterCommitsQuantity": 4,
-      "desktopTabOpensTooltipBelow": true,
-      "outsideClickClosesPopover": true,
-      "reopenRetainsDraft": "Borrador por fuera",
-      "cancelRecoversSavedValues": true
+      "desktopArrowDownEndEnterSelectsReview": true,
+      "disabledLastOptionSkipped": true,
+      "mobileMultipleAddsResourcesRetainingDocuments": true,
+      "mobileEscapeCloses": true,
+      "mobileAppliedSnapshot": "review / doc, res / Nota de revisión móvil",
+      "multipleListboxAriaMultiselectable": null,
+      "multipleAriaLimitationUnresolved": true
     },
     "react": {
-      "desktopEnterOpensPopover": true,
-      "desktopEnterSubmitsReference": "REF-TECLADO",
-      "desktopEnterSubmitsQuantity": 7,
-      "tabOpensTooltipBelow": true,
-      "escapeClosesTooltip": true,
-      "mobileInvalidQuantityAnnouncesError": true,
-      "mobileOutsideClickClosesAndReopenRetainsDraft": "Borrador móvil"
+      "desktopEnterSelectsReview": true,
+      "multipleAddsResourcesRetainingDocuments": true,
+      "mobileNativeDisabledTriggers": 2,
+      "multipleListboxAriaMultiselectable": "true"
     },
-    "mobileTooltip": "Essential text remains visible; touch opening is not required or claimed.",
-    "openOverlayAudit": "Four audits cover closed composition only. Previous React open Context Menu focus guard and portal warnings remain unresolved.",
     "mobileLayout": {
       "angular": {
         "width": 390,
@@ -208,17 +203,34 @@
         "width": 390,
         "scrollWidth": 390,
         "stylesheets": 1,
-        "popoverLeft": 51,
-        "popoverRight": 339,
-        "popoverWidth": 288
+        "listboxWidth": 314,
+        "listboxLeft": 38,
+        "listboxRight": 352
       }
     },
-    "fullSourceExamples": {
-      "angularCharacters": 5557,
-      "reactCharacters": 5308
-    }
+    "sourceExamples": {
+      "angularCharacters": 5702,
+      "reactCharacters": 4523
+    },
+    "angularMobileInitialRun": {
+      "failures": 2,
+      "tests": 377,
+      "failedCases": [
+        "P28: cuatro Tooltip oficiales muestran ayuda complementaria y cierran con Escape",
+        "P28: desactivar y reactivar ayudas conserva motor oficial"
+      ],
+      "context": "During simultaneous native review; repeated full suite without concurrent native input. Same implementation and tests.",
+      "rerun": {
+        "tests": 377,
+        "failures": 0,
+        "withoutConcurrentNativeInput": true,
+        "implementationOrTestsChanged": false
+      }
+    },
+    "closedCompositionAuditOnly": true
   },
   "limits": [
+    "Angular official multiple Select listbox omits aria-multiselectable; unresolved accessibility limitation.",
     "No production Tenant acceptance",
     "No npm publication",
     "Automated accessibility has incomplete checks; no WCAG certification",

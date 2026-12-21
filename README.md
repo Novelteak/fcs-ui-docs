@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.28.0-alpha.1: Popover y Tooltip oficiales. Formulario con borrador, validación, aplicar/cancelar y ayuda complementaria con cuatro posiciones y disponibilidad controlada. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
+Versión 0.29.0-alpha.1: Select agrupado y múltiple oficiales. Formularios reactivos Angular, estado controlado React y tres exports oficiales de agrupación añadidos. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
