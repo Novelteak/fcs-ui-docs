@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.36.0-alpha.1: Alert Dialog, Toast y Badge oficiales. Confirmación y cambio reversible para avisos de muestra. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
+Versión 0.37.0-alpha.1: Resizable y Scroll Area oficiales. Paneles ajustables con notas por registro. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.

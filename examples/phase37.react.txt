@@ -1,0 +1,88 @@
+import { useId, useState } from 'react';
+import {
+  Button, ResizableHandle, ResizablePanel, ResizablePanelGroup, ScrollArea, Textarea, useResizableGroupRef,
+} from '@fcs-ui/react';
+import { DEFAULT_LIST_SIZE, MAX_LIST_SIZE, MIN_LIST_SIZE, RECORDS } from '../shared/phase37-model';
+
+export function Phase37Demo() {
+  const id = useId();
+  const listId = id + '-list';
+  const detailId = id + '-detail';
+  const groupRef = useResizableGroupRef();
+  const [direction, setDirection] = useState<'horizontal' | 'vertical'>('horizontal');
+  const [locked, setLocked] = useState(false);
+  const [layout, setLayout] = useState<Record<string, number>>({});
+  const [selected, setSelected] = useState(RECORDS[0]);
+  const [notes, setNotes] = useState<Partial<Record<string, string>>>({});
+
+  function resetLayout() {
+    groupRef.current?.setLayout({ [listId]: DEFAULT_LIST_SIZE, [detailId]: 100 - DEFAULT_LIST_SIZE });
+  }
+
+  return (
+    <section className="grid w-full min-w-0 gap-4" aria-label="Explorador de registros" data-phase37>
+      <h2>Explorador de registros</h2>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline"
+          onClick={() => setDirection(value => value === 'horizontal' ? 'vertical' : 'horizontal')}>
+          {direction === 'horizontal' ? 'Apilar paneles' : 'Colocar lado a lado'}
+        </Button>
+        <Button type="button" variant="outline" onClick={() => setLocked(value => !value)}>
+          {locked ? 'Habilitar ajuste' : 'Bloquear ajuste'}
+        </Button>
+        <Button type="button" variant="outline" onClick={resetLayout}>Restablecer tamaños</Button>
+      </div>
+      <div className="h-96 min-w-0 overflow-hidden rounded-lg border">
+        <ResizablePanelGroup groupRef={groupRef} orientation={direction} onLayoutChange={setLayout}
+          data-p37-direction={direction}>
+          <ResizablePanel id={listId} defaultSize={DEFAULT_LIST_SIZE + '%'} minSize={MIN_LIST_SIZE + '%'}
+            maxSize={MAX_LIST_SIZE + '%'} data-p37-list>
+            <ScrollArea className="h-full w-full" role="region" aria-label="Lista de registros">
+              <ul className="grid gap-1 p-2">
+                {RECORDS.map(record => (
+                  <li key={record.id}>
+                    <Button type="button" variant={record.id === selected.id ? 'secondary' : 'ghost'}
+                      className="h-auto w-full min-w-0 justify-start whitespace-normal text-left"
+                      aria-pressed={record.id === selected.id} onClick={() => setSelected(record)}>
+                      {record.id} · {record.title}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </ScrollArea>
+          </ResizablePanel>
+          <ResizableHandle withHandle disabled={locked} aria-label="Tamaño de la lista" />
+          <ResizablePanel id={detailId} defaultSize={100 - DEFAULT_LIST_SIZE + '%'}
+            minSize={100 - MAX_LIST_SIZE + '%'} maxSize={100 - MIN_LIST_SIZE + '%'} data-p37-detail>
+            <ScrollArea className="h-full w-full" role="region" aria-label="Detalle del registro">
+              <div className="grid min-w-0 gap-2 p-3">
+                <h3>{selected.title}</h3>
+                <p data-p37-record>{selected.id}</p>
+                <label htmlFor={id + '-note'}>Nota del registro</label>
+                <Textarea id={id + '-note'} className="w-full min-w-0 resize-none" rows={3}
+                  value={notes[selected.id] ?? ''}
+                  onChange={event => {
+                    const text = event.target.value;
+                    setNotes(current => ({ ...current, [selected.id]: text }));
+                  }} />
+              </div>
+            </ScrollArea>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+      <p data-p37-size>Lista: {Math.round(layout[listId] ?? DEFAULT_LIST_SIZE)}% · Detalle: {Math.round(layout[detailId] ?? 100 - DEFAULT_LIST_SIZE)}%</p>
+    </section>
+  );
+}
+
+// Archivo compartido: src/shared/phase37-model.ts
+const TOPICS = ['Material de referencia', 'Guía de trabajo', 'Ficha de revisión', 'Lista de verificación'];
+
+export const RECORDS = Array.from({ length: 24 }, (_, index) => ({
+  id: 'REG-' + String(index + 1).padStart(2, '0'),
+  title: TOPICS[index % TOPICS.length],
+}));
+
+export const DEFAULT_LIST_SIZE = 45;
+export const MIN_LIST_SIZE = 30;
+export const MAX_LIST_SIZE = 70;

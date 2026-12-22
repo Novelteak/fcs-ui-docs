@@ -1,0 +1,98 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  FCS_RESIZABLE_IMPORTS, FCS_SCROLL_AREA_IMPORTS, FcsButton, FcsTextarea,
+} from '@fcs-ui/angular';
+import { DEFAULT_LIST_SIZE, MAX_LIST_SIZE, MIN_LIST_SIZE, RECORDS } from '../shared/phase37-model';
+
+@Component({
+  selector: 'phase37-demo',
+  imports: [...FCS_RESIZABLE_IMPORTS, ...FCS_SCROLL_AREA_IMPORTS, FcsButton, FcsTextarea],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section class="grid w-full min-w-0 gap-4" aria-label="Explorador de registros" data-phase37>
+      <h2>Explorador de registros</h2>
+      <div class="flex flex-wrap gap-2">
+        <button fcsButton type="button" variant="outline" (click)="toggleDirection()">
+          {{ direction() === 'horizontal' ? 'Apilar paneles' : 'Colocar lado a lado' }}
+        </button>
+        <button fcsButton type="button" variant="outline" (click)="locked.set(!locked())">
+          {{ locked() ? 'Habilitar ajuste' : 'Bloquear ajuste' }}
+        </button>
+        <button fcsButton type="button" variant="outline" (click)="resetLayout()">Restablecer tamaños</button>
+      </div>
+      <div class="h-96 min-w-0 overflow-hidden rounded-lg border">
+        <div fcsResizableGroup [direction]="direction()" [layout]="layout()"
+          (layoutChange)="layout.set($event)" [attr.data-p37-direction]="direction()">
+          <div fcsResizablePanel id="p37-list" [defaultSize]="initial"
+            [minSize]="min" [maxSize]="max" data-p37-list>
+            <ng-scrollbar fcsScrollbar class="h-full w-full" role="region" aria-label="Lista de registros" tabindex="0">
+              <ul class="grid gap-1 p-2">
+                @for (record of records; track record.id) {
+                  <li>
+                    <button fcsButton type="button" [variant]="record.id === selected().id ? 'secondary' : 'ghost'"
+                      class="h-auto w-full min-w-0 justify-start whitespace-normal text-left"
+                      [attr.aria-pressed]="record.id === selected().id" (click)="selected.set(record)">
+                      {{ record.id }} · {{ record.title }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            </ng-scrollbar>
+          </div>
+          <fcs-resizable-handle withHandle [disabled]="locked()" aria-label="Tamaño de la lista"
+            aria-controls="p37-list" [attr.aria-valuenow]="round(layout()[0])"
+            [attr.aria-valuemin]="min" [attr.aria-valuemax]="max" />
+          <div fcsResizablePanel id="p37-detail" [defaultSize]="100 - initial"
+            [minSize]="100 - max" [maxSize]="100 - min" data-p37-detail>
+            <ng-scrollbar fcsScrollbar class="h-full w-full" role="region" aria-label="Detalle del registro">
+              <div class="grid min-w-0 gap-2 p-3">
+                <h3>{{ selected().title }}</h3>
+                <p data-p37-record>{{ selected().id }}</p>
+                <label for="p37-note">Nota del registro</label>
+                <textarea #note fcsTextarea id="p37-note" class="w-full min-w-0 resize-none" rows="3"
+                  [value]="notes()[selected().id] ?? ''" (input)="writeNote(note.value)"></textarea>
+              </div>
+            </ng-scrollbar>
+          </div>
+        </div>
+      </div>
+      <p data-p37-size>Lista: {{ round(layout()[0]) }}% · Detalle: {{ round(layout()[1]) }}%</p>
+    </section>
+  `,
+})
+export class Phase37Demo {
+  readonly records = RECORDS;
+  readonly min = MIN_LIST_SIZE;
+  readonly max = MAX_LIST_SIZE;
+  readonly initial = DEFAULT_LIST_SIZE;
+  readonly round = Math.round;
+  readonly direction = signal<'horizontal' | 'vertical'>('horizontal');
+  readonly layout = signal([DEFAULT_LIST_SIZE, 100 - DEFAULT_LIST_SIZE]);
+  readonly locked = signal(false);
+  readonly selected = signal(RECORDS[0]);
+  readonly notes = signal<Partial<Record<string, string>>>({});
+
+  toggleDirection() {
+    this.direction.update(value => value === 'horizontal' ? 'vertical' : 'horizontal');
+  }
+
+  resetLayout() {
+    this.layout.set([DEFAULT_LIST_SIZE, 100 - DEFAULT_LIST_SIZE]);
+  }
+
+  writeNote(text: string) {
+    this.notes.update(notes => ({ ...notes, [this.selected().id]: text }));
+  }
+}
+
+// Archivo compartido: src/shared/phase37-model.ts
+const TOPICS = ['Material de referencia', 'Guía de trabajo', 'Ficha de revisión', 'Lista de verificación'];
+
+export const RECORDS = Array.from({ length: 24 }, (_, index) => ({
+  id: 'REG-' + String(index + 1).padStart(2, '0'),
+  title: TOPICS[index % TOPICS.length],
+}));
+
+export const DEFAULT_LIST_SIZE = 45;
+export const MIN_LIST_SIZE = 30;
+export const MAX_LIST_SIZE = 70;
