@@ -1,6 +1,6 @@
 {
-  "version": "0.34.0-alpha.1",
-  "sourceCommit": "10eb044685b8e73c8f41ba0677db0465337aa9a2",
+  "version": "0.35.0-alpha.1",
+  "sourceCommit": "ffb4d08ad79295127adc3099f4dce9459aaa7424",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -10,15 +10,15 @@
   "tenantBoundary": {
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
-    "workspaceChangedDuringRun": false,
+    "workspaceChangedDuringRun": true,
     "headChanged": false,
     "hashVerified": false,
-    "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
+    "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
   },
   "buildAndConsumers": true,
   "githubCI": {
     "conclusion": "success",
-    "headSha": "10eb044685b8e73c8f41ba0677db0465337aa9a2"
+    "headSha": "ffb4d08ad79295127adc3099f4dce9459aaa7424"
   },
   "unitTests": {
     "tests": 43,
@@ -28,73 +28,94 @@
   "browser": {
     "passed": true,
     "casesPerFramework": {
-      "angular": 422,
-      "react": 423
+      "angular": 428,
+      "react": 429
     },
-    "executions": 1690,
+    "executions": 1714,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 422,
+        "tests": 428,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 422,
+        "tests": 428,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 423,
+        "tests": 429,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 423,
+        "tests": 429,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Request form in light mode. Initial, invalid and saved states checked separately. Historical accessibility limitations remain documented.",
+      "scope": "Command palette in light mode. Closed, open and no-results states checked separately. Historical accessibility limitations remain documented.",
       "audits": [
         {
           "framework": "angular",
           "width": 1280,
           "scenario": "initial",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 97
+              "nodes": 113
             }
           ]
         },
         {
           "framework": "angular",
           "width": 1280,
-          "scenario": "invalid",
+          "scenario": "open",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 104
+              "nodes": 113
             }
           ]
         },
         {
           "framework": "angular",
           "width": 1280,
-          "scenario": "saved",
-          "violations": 0,
+          "scenario": "empty",
+          "violations": 1,
+          "violationIds": [
+            "aria-required-children"
+          ],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 103
+              "nodes": 113
             }
           ]
         },
@@ -103,34 +124,55 @@
           "width": 390,
           "scenario": "initial",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 20
             }
           ]
         },
         {
           "framework": "angular",
           "width": 390,
-          "scenario": "invalid",
+          "scenario": "open",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 20
             }
           ]
         },
         {
           "framework": "angular",
           "width": 390,
-          "scenario": "saved",
-          "violations": 0,
+          "scenario": "empty",
+          "violations": 1,
+          "violationIds": [
+            "aria-required-children"
+          ],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 20
             }
           ]
         },
@@ -139,34 +181,47 @@
           "width": 1280,
           "scenario": "initial",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 96
+              "nodes": 114
             }
           ]
         },
         {
           "framework": "react",
           "width": 1280,
-          "scenario": "invalid",
+          "scenario": "open",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 104
+              "nodes": 12
             }
           ]
         },
         {
           "framework": "react",
           "width": 1280,
-          "scenario": "saved",
-          "violations": 0,
+          "scenario": "empty",
+          "violations": 1,
+          "violationIds": [
+            "aria-required-children"
+          ],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 103
+              "nodes": 12
             }
           ]
         },
@@ -175,66 +230,79 @@
           "width": 390,
           "scenario": "initial",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 20
             }
           ]
         },
         {
           "framework": "react",
           "width": 390,
-          "scenario": "invalid",
+          "scenario": "open",
           "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 13
             }
           ]
         },
         {
           "framework": "react",
           "width": 390,
-          "scenario": "saved",
-          "violations": 0,
+          "scenario": "empty",
+          "violations": 1,
+          "violationIds": [
+            "aria-required-children"
+          ],
           "incomplete": [
             {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
               "id": "color-contrast",
-              "nodes": 9
+              "nodes": 13
             }
           ]
         }
       ],
-      "note": "Sin infracciones automáticas; comprobaciones incompletas indicadas. No certifica WCAG."
+      "note": "Sin infracciones automáticas en estados cerrado y con resultados. Listbox sin opciones: aria-required-children en ambos motores."
     }
   },
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.33.0-alpha.1",
+      "previous": "0.34.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 34
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.33.0-alpha.1",
+      "previous": "0.34.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.33.0-alpha.1",
+      "previous": "0.34.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 644
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.33.0-alpha.1",
+      "previous": "0.34.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 445
@@ -243,25 +311,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598766,
-      "gzipBytes": 77641,
-      "phase33BaselineGzip": 77641,
+      "bytes": 598814,
+      "gzipBytes": 77658,
+      "phase34BaselineGzip": 77641,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1828867,
-      "gzipBytes": 462230,
-      "phase33BaselineGzip": 460783,
+      "bytes": 1832986,
+      "gzipBytes": 463413,
+      "phase34BaselineGzip": 462230,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1824603,
-      "gzipBytes": 540841,
-      "phase33BaselineGzip": 539978,
+      "bytes": 1827398,
+      "gzipBytes": 541625,
+      "phase34BaselineGzip": 540841,
       "maxGzip": 600000,
       "passed": true
     }
@@ -282,54 +350,94 @@
   "manualInteractions": {
     "angular-desktop": {
       "initial": [],
-      "invalid": [],
-      "saved": [],
-      "focused": true,
-      "category": "consulta",
+      "open": [],
+      "empty": [
+        {
+          "id": "aria-required-children",
+          "nodes": [
+            [
+              "#brn-command-list-1"
+            ]
+          ]
+        }
+      ],
+      "visible": [
+        "Ver actividad"
+      ],
       "css": 1,
-      "documentWidth": 1280,
-      "notes": "Línea uno\nLínea dos",
-      "status": "Copia guardada: Revisar material · Consulta",
-      "title": "Revisar material",
+      "docWidth": 1280,
+      "focus": "Abrir paleta",
+      "note": "Nota de prueba",
+      "view": "Actividad",
       "width": 1280
     },
     "angular-mobile": {
       "initial": [],
-      "invalid": [],
-      "saved": [],
-      "focused": true,
-      "category": "consulta",
+      "open": [],
+      "empty": [
+        {
+          "id": "aria-required-children",
+          "nodes": [
+            [
+              "#brn-command-list-1"
+            ]
+          ]
+        }
+      ],
+      "visible": [
+        "Ver actividad"
+      ],
       "css": 1,
-      "documentWidth": 390,
-      "notes": "Línea uno\nLínea dos",
-      "status": "Copia guardada: Revisar material · Consulta",
-      "title": "Revisar material",
+      "docWidth": 390,
+      "focus": "Abrir paleta",
+      "note": "Nota de prueba",
+      "view": "Actividad",
       "width": 390
     },
     "react-desktop": {
       "initial": [],
-      "invalid": [],
-      "saved": [],
-      "focused": true,
-      "category": "consulta",
+      "open": [],
+      "empty": [
+        {
+          "id": "aria-required-children",
+          "nodes": [
+            [
+              "#radix-_r_6_"
+            ]
+          ]
+        }
+      ],
+      "visible": [
+        "Ver actividad"
+      ],
       "css": 1,
-      "documentWidth": 1280,
-      "notes": "Línea uno\nLínea dos",
-      "status": "Copia guardada: Revisar material · Consulta",
-      "title": "Revisar material",
+      "docWidth": 1280,
+      "focus": "Abrir paleta",
+      "note": "Nota de prueba",
+      "view": "Actividad",
       "width": 1280
     },
     "react-mobile": {
       "initial": [],
-      "invalid": [],
-      "saved": [],
-      "focused": true,
-      "category": "consulta",
+      "open": [],
+      "empty": [
+        {
+          "id": "aria-required-children",
+          "nodes": [
+            [
+              "#radix-_r_6_"
+            ]
+          ]
+        }
+      ],
+      "visible": [
+        "Ver actividad"
+      ],
       "css": 1,
-      "documentWidth": 390,
-      "notes": "Línea uno\nLínea dos",
-      "status": "Copia guardada: Revisar material · Consulta",
-      "title": "Revisar material",
+      "docWidth": 390,
+      "focus": "Abrir paleta",
+      "note": "Nota de prueba",
+      "view": "Actividad",
       "width": 390
     }
   },

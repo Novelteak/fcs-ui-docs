@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T17:26:13.373Z",
+  "date": "2026-12-22T17:41:43.860Z",
   "records": [
     {
       "family": "tabs",
@@ -6281,14 +6281,14 @@
     "sha256": "21e2717bd8810c4482b57433bb28511f22f3761ba41aacae57f49ac58254fa67",
     "rules": 369,
     "target": "packages/styles/central.css",
-    "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm.",
+    "changes": "Reglas Nova originales, sin containment exclusivo del sitio de documentación. Se conservan tokens centrales. Las recetas Slider se ubican en @layer components para respetar la utilidad absolute original de Helm. Command Item respeta data-hidden aun cuando Nova aplica display flex.",
     "typographyCascade": {
       "target": "packages/styles/central.css",
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.34.0-alpha.1",
-  "sourceCommit": "10eb044685b8e73c8f41ba0677db0465337aa9a2",
+  "version": "0.35.0-alpha.1",
+  "sourceCommit": "ffb4d08ad79295127adc3099f4dce9459aaa7424",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",

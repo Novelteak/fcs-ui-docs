@@ -1,0 +1,98 @@
+import { useId, useState } from 'react';
+import { Button, Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, Input, Kbd } from '@fcs-ui/react';
+import { COMMAND_GROUPS, matchesCommand, type PaletteCommand } from '../shared/phase35-model';
+
+export function Phase35Demo() {
+  const noteId = useId();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [view, setView] = useState('Resumen');
+  const [density, setDensity] = useState('Cómoda');
+  const [lastAction, setLastAction] = useState('');
+
+  function openPalette() {
+    setQuery('');
+    setOpen(true);
+  }
+
+  function run(command: PaletteCommand) {
+    if (command.disabled || !matchesCommand(command.id, query)) return;
+    switch (command.id) {
+      case 'summary': setView('Resumen'); break;
+      case 'activity': setView('Actividad'); break;
+      case 'compact': setDensity('Compacta'); break;
+      case 'comfortable': setDensity('Cómoda'); break;
+    }
+    setLastAction(command.label);
+    setOpen(false);
+  }
+
+  return (
+    <section className="grid min-w-0 gap-4" aria-label="Acciones rápidas" data-phase35>
+      <h2>Acciones rápidas</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button type="button" onClick={openPalette}>Abrir paleta</Button>
+        <span>Elegir con <Kbd>↑</Kbd> <Kbd>↓</Kbd> y <Kbd>Enter</Kbd></span>
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor={noteId}>Nota de trabajo</label>
+        <Input id={noteId} type="text" />
+      </div>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        <div><dt>Vista</dt><dd data-p35-view>{view}</dd></div>
+        <div><dt>Densidad</dt><dd data-p35-density>{density}</dd></div>
+      </dl>
+      <p role="status" data-p35-last>{lastAction ? 'Última acción: ' + lastAction : 'Sin acciones ejecutadas'}</p>
+      <CommandDialog open={open} onOpenChange={setOpen} title="Paleta de acciones" description="Busca por nombre o por alias.">
+        <Command loop filter={(value, search) => Number(matchesCommand(value, search))}>
+          <CommandInput aria-label="Buscar comando" placeholder="Buscar comando…" value={query} onValueChange={setQuery} />
+          <CommandList>
+            <CommandEmpty>Sin comandos para esta búsqueda.</CommandEmpty>
+            {COMMAND_GROUPS.map(group => (
+              <CommandGroup key={group.label} heading={group.label}>
+                {group.commands.map(command => (
+                  <CommandItem key={command.id} value={command.id} disabled={command.disabled}
+                    onSelect={() => run(command)}>{command.label}</CommandItem>
+                ))}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </Command>
+      </CommandDialog>
+    </section>
+  );
+}
+
+// Archivo compartido: src/shared/phase35-model.ts
+export type PaletteCommand = {
+  id: string;
+  label: string;
+  aliases: string;
+  disabled?: boolean;
+};
+
+export const COMMAND_GROUPS: ReadonlyArray<{ label: string; commands: readonly PaletteCommand[] }> = [
+  {
+    label: 'Vistas',
+    commands: [
+      { id: 'summary', label: 'Ver resumen', aliases: 'inicio general' },
+      { id: 'activity', label: 'Ver actividad', aliases: 'historial bitácora movimientos' },
+    ],
+  },
+  {
+    label: 'Preferencias',
+    commands: [
+      { id: 'compact', label: 'Activar vista compacta', aliases: 'densidad reducir' },
+      { id: 'comfortable', label: 'Activar vista cómoda', aliases: 'densidad ampliar' },
+      { id: 'export', label: 'Exportar informe', aliases: 'descargar', disabled: true },
+    ],
+  },
+];
+
+export function matchesCommand(id: string, query: string) {
+  const command = COMMAND_GROUPS.flatMap(group => group.commands).find(item => item.id === id);
+  if (!command) return false;
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es');
+  const text = normalize(command.label + ' ' + command.aliases);
+  return normalize(query).trim().split(/\s+/).every(term => text.includes(term));
+}

@@ -1,0 +1,107 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { FCS_COMMAND_IMPORTS, FCS_KBD_IMPORTS, FcsButton, FcsInput } from '@fcs-ui/angular';
+import { COMMAND_GROUPS, matchesCommand, type PaletteCommand } from '../shared/phase35-model';
+
+@Component({
+  selector: 'phase35-demo',
+  imports: [...FCS_COMMAND_IMPORTS, ...FCS_KBD_IMPORTS, FcsButton, FcsInput],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section class="grid min-w-0 gap-4" aria-label="Acciones rápidas" data-phase35>
+      <h2>Acciones rápidas</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <button fcsButton type="button" (click)="open()">Abrir paleta</button>
+        <span>Elegir con <kbd fcsKbd>↑</kbd> <kbd fcsKbd>↓</kbd> y <kbd fcsKbd>Enter</kbd></span>
+      </div>
+      <div class="grid gap-2">
+        <label for="p35-note">Nota de trabajo</label>
+        <input fcsInput id="p35-note" type="text" />
+      </div>
+      <dl class="grid gap-3 sm:grid-cols-2">
+        <div><dt>Vista</dt><dd data-p35-view>{{ view() }}</dd></div>
+        <div><dt>Densidad</dt><dd data-p35-density>{{ density() }}</dd></div>
+      </dl>
+      <p role="status" data-p35-last>{{ lastAction() ? 'Última acción: ' + lastAction() : 'Sin acciones ejecutadas' }}</p>
+      <fcs-command-dialog title="Paleta de acciones" description="Busca por nombre o por alias."
+        [state]="state()" (stateChange)="state.set($event)" dialogContentClass="max-w-[calc(100%-2rem)]">
+        <fcs-command [filter]="matches" [search]="query()" (searchChange)="query.set($event)">
+          <label for="p35-search" class="sr-only">Buscar comando</label>
+          <fcs-command-input inputId="p35-search" placeholder="Buscar comando…" />
+          <div fcsCommandList>
+            <div *fcsCommandEmptyState fcsCommandEmpty>Sin comandos para esta búsqueda.</div>
+            @for (group of groups; track group.label) {
+              <div fcsCommandGroup [attr.aria-label]="group.label">
+                <div fcsCommandGroupLabel>{{ group.label }}</div>
+                @for (command of group.commands; track command.id) {
+                  <button fcsCommandItem [value]="command.id" [disabled]="!!command.disabled"
+                    [attr.aria-disabled]="command.disabled ? 'true' : null"
+                    (selected)="run(command)">{{ command.label }}</button>
+                }
+              </div>
+            }
+          </div>
+        </fcs-command>
+      </fcs-command-dialog>
+    </section>
+  `,
+})
+export class Phase35Demo {
+  readonly state = signal<'open' | 'closed'>('closed');
+  readonly query = signal('');
+  readonly view = signal('Resumen');
+  readonly density = signal('Cómoda');
+  readonly lastAction = signal('');
+  readonly groups = COMMAND_GROUPS;
+  readonly matches = matchesCommand;
+
+  open() {
+    this.query.set('');
+    this.state.set('open');
+  }
+
+  run(command: PaletteCommand) {
+    if (command.disabled || !matchesCommand(command.id, this.query())) return;
+    switch (command.id) {
+      case 'summary': this.view.set('Resumen'); break;
+      case 'activity': this.view.set('Actividad'); break;
+      case 'compact': this.density.set('Compacta'); break;
+      case 'comfortable': this.density.set('Cómoda'); break;
+    }
+    this.lastAction.set(command.label);
+    this.state.set('closed');
+  }
+}
+
+// Archivo compartido: src/shared/phase35-model.ts
+export type PaletteCommand = {
+  id: string;
+  label: string;
+  aliases: string;
+  disabled?: boolean;
+};
+
+export const COMMAND_GROUPS: ReadonlyArray<{ label: string; commands: readonly PaletteCommand[] }> = [
+  {
+    label: 'Vistas',
+    commands: [
+      { id: 'summary', label: 'Ver resumen', aliases: 'inicio general' },
+      { id: 'activity', label: 'Ver actividad', aliases: 'historial bitácora movimientos' },
+    ],
+  },
+  {
+    label: 'Preferencias',
+    commands: [
+      { id: 'compact', label: 'Activar vista compacta', aliases: 'densidad reducir' },
+      { id: 'comfortable', label: 'Activar vista cómoda', aliases: 'densidad ampliar' },
+      { id: 'export', label: 'Exportar informe', aliases: 'descargar', disabled: true },
+    ],
+  },
+];
+
+export function matchesCommand(id: string, query: string) {
+  const command = COMMAND_GROUPS.flatMap(group => group.commands).find(item => item.id === id);
+  if (!command) return false;
+  const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('es');
+  const text = normalize(command.label + ' ' + command.aliases);
+  return normalize(query).trim().split(/\s+/).every(term => text.includes(term));
+}
