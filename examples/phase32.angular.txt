@@ -1,0 +1,98 @@
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  FCS_BUTTON_GROUP_IMPORTS,
+  FCS_TOGGLE_GROUP_IMPORTS,
+  FcsButton,
+  FcsInput,
+} from '@fcs-ui/angular';
+import { describePreferences, DETAIL_OPTIONS, DISPLAY_OPTIONS, INITIAL_DETAILS, INITIAL_DISPLAY } from '../shared/phase32-model';
+
+@Component({
+  selector: 'phase32-demo',
+  imports: [...FCS_BUTTON_GROUP_IMPORTS, ...FCS_TOGGLE_GROUP_IMPORTS, FcsButton, FcsInput],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="grid min-w-0 gap-5" data-phase32>
+      <section class="grid gap-3" aria-label="Preferencias de vista">
+        <h2>Preferencias de vista</h2>
+        <div fcsToggleGroup type="single" variant="outline" [spacing]="0"
+          aria-label="Vista" [orientation]="orientation()" [nullable]="false"
+          [value]="display()" (valueChange)="display.set($any($event))" [disabled]="locked()">
+          @for (option of displays; track option.value) {
+            <button fcsToggleGroupItem [value]="option.value" [disabled]="option.disabled">{{ option.value }}</button>
+          }
+        </div>
+        <div fcsToggleGroup type="multiple" variant="outline" [spacing]="2"
+          aria-label="Detalles visibles" [orientation]="orientation()"
+          [value]="details()" (valueChange)="details.set($any($event))" [disabled]="locked()">
+          @for (detail of detailOptions; track detail) {
+            <button fcsToggleGroupItem [value]="detail">{{ detail }}</button>
+          }
+        </div>
+        <p data-p32-draft>Selección: {{ describe(display(), details()) }}</p>
+      </section>
+
+      <section class="grid gap-3" aria-label="Acciones de preferencias">
+        <div fcsButtonGroup aria-label="Acciones" [orientation]="orientation()">
+          <button fcsButton type="button" (click)="apply()" [disabled]="locked()">Aplicar</button>
+          <span fcsButtonGroupSeparator [orientation]="orientation() === 'vertical' ? 'horizontal' : 'vertical'" [decorative]="true"></span>
+          <button fcsButton type="button" variant="outline" (click)="reset()">Restablecer</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button fcsButton type="button" variant="outline" (click)="toggleOrientation()">
+            {{ orientation() === 'horizontal' ? 'Disposición vertical' : 'Disposición horizontal' }}
+          </button>
+          <button fcsButton type="button" variant="outline" (click)="locked.set(!locked())">
+            {{ locked() ? 'Habilitar selección' : 'Bloquear selección' }}
+          </button>
+        </div>
+        <div class="grid gap-2">
+          <label for="p32-note">Nota de preferencias</label>
+          <input fcsInput id="p32-note" type="text" />
+        </div>
+        <p role="status" data-p32-applied>Aplicado: {{ applied() || 'Sin aplicar' }}</p>
+      </section>
+    </div>
+  `,
+})
+export class Phase32Demo {
+  readonly displays = DISPLAY_OPTIONS;
+  readonly detailOptions = DETAIL_OPTIONS;
+  readonly describe = describePreferences;
+  readonly display = signal<string>(INITIAL_DISPLAY);
+  readonly details = signal([...INITIAL_DETAILS]);
+  readonly orientation = signal<'horizontal' | 'vertical'>('horizontal');
+  readonly locked = signal(false);
+  readonly applied = signal('');
+
+  apply() {
+    this.applied.set(describePreferences(this.display(), this.details()));
+  }
+
+  reset() {
+    this.display.set(INITIAL_DISPLAY);
+    this.details.set([...INITIAL_DETAILS]);
+    this.orientation.set('horizontal');
+    this.locked.set(false);
+    this.applied.set('');
+  }
+
+  toggleOrientation() {
+    this.orientation.update(value => value === 'horizontal' ? 'vertical' : 'horizontal');
+  }
+}
+
+// Archivo compartido: src/shared/phase32-model.ts
+export const DISPLAY_OPTIONS = [
+  { value: 'Lista', disabled: false },
+  { value: 'Cuadrícula', disabled: false },
+  { value: 'Mapa', disabled: true },
+] as const;
+
+export const DETAIL_OPTIONS = ['Código', 'Estado', 'Fecha'] as const;
+export const INITIAL_DISPLAY = 'Lista';
+export const INITIAL_DETAILS = ['Código'];
+
+export function describePreferences(display: string, details: readonly string[]) {
+  return display + ' · ' + (details.join(', ') || 'Sin detalles');
+}

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T15:29:33.084Z",
+  "date": "2026-12-22T16:51:53.430Z",
   "records": [
     {
       "family": "tabs",
@@ -5717,10 +5717,11 @@
       "source": "vendor/shadcn/toggle-group.tsx",
       "target": "packages/react/src/internal/toggle-group.tsx",
       "sha256": "143ec051e67e2d31729ba87f2a4bd7ab82efe9b82c6e68c0358bc814fbdea997",
-      "adaptedSha256": "71b10877bda25496ecaff3e703670621d3dc710aceffe895ff22ff337411518f",
+      "adaptedSha256": "66b26850ae019d7dab9f9cf3cf8f4b17ec0bd8e96f6d380a3c6ef92bde95f545",
       "url": "https://ui.shadcn.com/r/styles/base-nova/toggle-group.json",
       "changes": [
         "Imports locales de cn e iconos lucide existentes",
+        "Reenvío de orientation al grupo Base UI original para navegación por el eje correspondiente",
         "Lógica, composición, props y clases originales sin reescritura"
       ]
     },
@@ -6286,8 +6287,8 @@
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.31.0-alpha.1",
-  "sourceCommit": "7d81abf724d58eb5341c3041ce23ac8776d06f56",
+  "version": "0.32.0-alpha.1",
+  "sourceCommit": "75a77690b2744ceb6d589e3e92be019f2e349923",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",

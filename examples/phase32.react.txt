@@ -1,0 +1,88 @@
+import { useId, useState } from 'react';
+import { Button, ButtonGroup, ButtonGroupSeparator, Input, ToggleGroup, ToggleGroupItem } from '@fcs-ui/react';
+import { describePreferences, DETAIL_OPTIONS, DISPLAY_OPTIONS, INITIAL_DETAILS, INITIAL_DISPLAY } from '../shared/phase32-model';
+
+export function Phase32Demo() {
+  const noteId = useId();
+  const [display, setDisplay] = useState<string>(INITIAL_DISPLAY);
+  const [details, setDetails] = useState([...INITIAL_DETAILS]);
+  const [orientation, setOrientation] = useState<'horizontal' | 'vertical'>('horizontal');
+  const [locked, setLocked] = useState(false);
+  const [applied, setApplied] = useState('');
+
+  function reset() {
+    setDisplay(INITIAL_DISPLAY);
+    setDetails([...INITIAL_DETAILS]);
+    setOrientation('horizontal');
+    setLocked(false);
+    setApplied('');
+  }
+
+  return (
+    <div className="grid min-w-0 gap-5" data-phase32>
+      <section className="grid gap-3" aria-label="Preferencias de vista">
+        <h2>Preferencias de vista</h2>
+        <ToggleGroup aria-label="Vista" variant="outline" spacing={0}
+          value={[display]} orientation={orientation} disabled={locked}
+          onValueChange={([next], event) => {
+            if (next === undefined) {
+              event.cancel();
+              return;
+            }
+            setDisplay(next);
+          }}>
+          {DISPLAY_OPTIONS.map(option => (
+            <ToggleGroupItem key={option.value} value={option.value} disabled={option.disabled}>
+              {option.value}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <ToggleGroup multiple aria-label="Detalles visibles" variant="outline" spacing={2}
+          value={details} onValueChange={setDetails} orientation={orientation} disabled={locked}>
+          {DETAIL_OPTIONS.map(detail => (
+            <ToggleGroupItem key={detail} value={detail}>{detail}</ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <p data-p32-draft>Selección: {describePreferences(display, details)}</p>
+      </section>
+
+      <section className="grid gap-3" aria-label="Acciones de preferencias">
+        <ButtonGroup aria-label="Acciones" orientation={orientation}>
+          <Button type="button" disabled={locked}
+            onClick={() => setApplied(describePreferences(display, details))}>Aplicar</Button>
+          <ButtonGroupSeparator orientation={orientation === 'vertical' ? 'horizontal' : 'vertical'} />
+          <Button type="button" variant="outline" onClick={reset}>Restablecer</Button>
+        </ButtonGroup>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline"
+            onClick={() => setOrientation(value => value === 'horizontal' ? 'vertical' : 'horizontal')}>
+            {orientation === 'horizontal' ? 'Disposición vertical' : 'Disposición horizontal'}
+          </Button>
+          <Button type="button" variant="outline" onClick={() => setLocked(!locked)}>
+            {locked ? 'Habilitar selección' : 'Bloquear selección'}
+          </Button>
+        </div>
+        <div className="grid gap-2">
+          <label htmlFor={noteId}>Nota de preferencias</label>
+          <Input id={noteId} type="text" />
+        </div>
+        <p role="status" data-p32-applied>Aplicado: {applied || 'Sin aplicar'}</p>
+      </section>
+    </div>
+  );
+}
+
+// Archivo compartido: src/shared/phase32-model.ts
+export const DISPLAY_OPTIONS = [
+  { value: 'Lista', disabled: false },
+  { value: 'Cuadrícula', disabled: false },
+  { value: 'Mapa', disabled: true },
+] as const;
+
+export const DETAIL_OPTIONS = ['Código', 'Estado', 'Fecha'] as const;
+export const INITIAL_DISPLAY = 'Lista';
+export const INITIAL_DETAILS = ['Código'];
+
+export function describePreferences(display: string, details: readonly string[]) {
+  return display + ' · ' + (details.join(', ') || 'Sin detalles');
+}
