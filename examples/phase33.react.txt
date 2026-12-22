@@ -1,0 +1,119 @@
+import { useId, useRef, useState } from 'react';
+import {
+  AlertAction, AlertBox, AlertDescription, AlertTitle, BadgeTag, Button,
+  Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle, Input,
+  Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle,
+} from '@fcs-ui/react';
+import { SAMPLE_DOCUMENTS, filterDocuments, moveDocument, type SampleDocument } from '../shared/phase33-model';
+
+export function Phase33Demo() {
+  const searchId = useId();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [rows, setRows] = useState(SAMPLE_DOCUMENTS);
+  const [query, setQuery] = useState('');
+  const [archived, setArchived] = useState(false);
+  const [lastMove, setLastMove] = useState<SampleDocument | null>(null);
+  const visible = filterDocuments(rows, query, archived);
+  const searching = Boolean(query.trim());
+
+  function move(document: SampleDocument) {
+    setRows(current => moveDocument(current, document.id, !document.archived));
+    setLastMove(document);
+    searchRef.current?.focus();
+  }
+
+  function undo() {
+    if (!lastMove) return;
+    setRows(current => moveDocument(current, lastMove.id, lastMove.archived));
+    setLastMove(null);
+    searchRef.current?.focus();
+  }
+
+  return (
+    <section className="grid min-w-0 gap-4" aria-label="Documentos de muestra" data-phase33>
+      <h2>Documentos de muestra</h2>
+      <div className="grid gap-2">
+        <label htmlFor={searchId}>Buscar por nombre o código</label>
+        <Input ref={searchRef} id={searchId} type="search" value={query} onChange={event => setQuery(event.target.value)} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" aria-pressed={archived} onClick={() => setArchived(value => !value)}>
+          Mostrar archivados
+        </Button>
+      </div>
+      <p role="status" data-p33-count>{archived ? 'Archivados' : 'Activos'}: {visible.length}</p>
+      {lastMove && (
+        <AlertBox className="pr-24">
+          <AlertTitle>{lastMove.archived ? 'Documento restaurado' : 'Documento archivado'}</AlertTitle>
+          <AlertDescription>{lastMove.name}</AlertDescription>
+          <AlertAction>
+            <Button type="button" size="sm" variant="outline" onClick={undo}>Deshacer</Button>
+          </AlertAction>
+        </AlertBox>
+      )}
+      {visible.length ? (
+        <ItemGroup aria-label="Resultados de documentos" className="gap-2">
+          {visible.map(document => (
+            <Item key={document.id} variant="outline" role="listitem" className="flex-wrap" data-document={document.id}>
+              <ItemContent className="min-w-0">
+                <ItemTitle>{document.name}</ItemTitle>
+                <ItemDescription>{document.id} · {document.description}</ItemDescription>
+              </ItemContent>
+              <ItemActions className="flex-wrap">
+                <BadgeTag variant={document.archived ? 'secondary' : 'outline'}>
+                  {document.archived ? 'Archivado' : 'Activo'}
+                </BadgeTag>
+                <Button type="button" variant="outline" size="sm"
+                  aria-label={(document.archived ? 'Restaurar ' : 'Archivar ') + document.name}
+                  onClick={() => move(document)}>{document.archived ? 'Restaurar' : 'Archivar'}</Button>
+              </ItemActions>
+            </Item>
+          ))}
+        </ItemGroup>
+      ) : (
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle><h3>{searching ? 'Sin coincidencias' : archived ? 'Sin documentos archivados' : 'Sin documentos activos'}</h3></EmptyTitle>
+            <EmptyDescription>{searching ? 'Cambia el término de búsqueda.' : 'Puedes consultar la otra lista.'}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            {searching ? (
+              <Button type="button" variant="outline" onClick={() => { setQuery(''); searchRef.current?.focus(); }}>
+                Limpiar búsqueda
+              </Button>
+            ) : (
+              <Button type="button" variant="outline"
+                onClick={() => { setArchived(value => !value); searchRef.current?.focus(); }}>
+                {archived ? 'Ver activos' : 'Ver archivados'}
+              </Button>
+            )}
+          </EmptyContent>
+        </Empty>
+      )}
+    </section>
+  );
+}
+
+// Archivo compartido: src/shared/phase33-model.ts
+export type SampleDocument = {
+  id: string;
+  name: string;
+  description: string;
+  archived: boolean;
+};
+
+export const SAMPLE_DOCUMENTS: readonly SampleDocument[] = [
+  { id: 'DOC-01', name: 'Guía de operación', description: 'Procedimientos internos de muestra', archived: false },
+  { id: 'DOC-02', name: 'Lista de verificación', description: 'Material de referencia de muestra', archived: false },
+  { id: 'DOC-03', name: 'Ficha de equipo', description: 'Inventario de muestra', archived: true },
+];
+
+export function filterDocuments(rows: readonly SampleDocument[], query: string, archived: boolean) {
+  const term = query.trim().toLocaleLowerCase('es');
+  return rows.filter(row => row.archived === archived &&
+    (row.id + ' ' + row.name).toLocaleLowerCase('es').includes(term));
+}
+
+export function moveDocument(rows: readonly SampleDocument[], id: string, archived: boolean) {
+  return rows.map(row => row.id === id ? { ...row, archived } : row);
+}

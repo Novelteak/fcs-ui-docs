@@ -1,0 +1,118 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  FCS_ALERT_IMPORTS,
+  FCS_BADGE_IMPORTS,
+  FCS_EMPTY_IMPORTS,
+  FCS_ITEM_IMPORTS,
+  FcsButton,
+  FcsInput,
+} from '@fcs-ui/angular';
+import { SAMPLE_DOCUMENTS, filterDocuments, moveDocument, type SampleDocument } from '../shared/phase33-model';
+
+@Component({
+  selector: 'phase33-demo',
+  imports: [...FCS_ALERT_IMPORTS, ...FCS_BADGE_IMPORTS, ...FCS_EMPTY_IMPORTS, ...FCS_ITEM_IMPORTS, FcsButton, FcsInput],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section class="grid min-w-0 gap-4" aria-label="Documentos de muestra" data-phase33>
+      <h2>Documentos de muestra</h2>
+      <div class="grid gap-2">
+        <label for="p33-search">Buscar por nombre o código</label>
+        <input #search fcsInput id="p33-search" type="search" [value]="query()" (input)="query.set(search.value)" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button fcsButton type="button" variant="outline" [attr.aria-pressed]="archived()"
+          (click)="archived.set(!archived())">Mostrar archivados</button>
+      </div>
+      <p role="status" data-p33-count>{{ archived() ? 'Archivados' : 'Activos' }}: {{ visible().length }}</p>
+      @if (lastMove(); as document) {
+        <div fcsHelmAlert class="pr-24">
+          <div fcsHelmAlertTitle>{{ document.archived ? 'Documento restaurado' : 'Documento archivado' }}</div>
+          <div fcsHelmAlertDescription>{{ document.name }}</div>
+          <div fcsHelmAlertAction>
+            <button fcsButton type="button" size="sm" variant="outline" (click)="undo(); search.focus()">Deshacer</button>
+          </div>
+        </div>
+      }
+      @if (visible().length) {
+        <div fcsItemGroup role="list" aria-label="Resultados de documentos" class="gap-2">
+          @for (document of visible(); track document.id) {
+            <div fcsItem variant="outline" role="listitem" class="flex-wrap" [attr.data-document]="document.id">
+              <div fcsItemContent class="min-w-0">
+                <div fcsItemTitle>{{ document.name }}</div>
+                <p fcsItemDescription>{{ document.id }} · {{ document.description }}</p>
+              </div>
+              <div fcsItemActions class="flex-wrap">
+                <span fcsHelmBadge [variant]="document.archived ? 'secondary' : 'outline'">
+                  {{ document.archived ? 'Archivado' : 'Activo' }}
+                </span>
+                <button fcsButton type="button" variant="outline" size="sm"
+                  [attr.aria-label]="(document.archived ? 'Restaurar ' : 'Archivar ') + document.name"
+                  (click)="move(document); search.focus()">{{ document.archived ? 'Restaurar' : 'Archivar' }}</button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div fcsEmpty>
+          <div fcsEmptyHeader>
+            <h3 fcsEmptyTitle>{{ query().trim() ? 'Sin coincidencias' : archived() ? 'Sin documentos archivados' : 'Sin documentos activos' }}</h3>
+            <p fcsEmptyDescription>{{ query().trim() ? 'Cambia el término de búsqueda.' : 'Puedes consultar la otra lista.' }}</p>
+          </div>
+          <div fcsEmptyContent>
+            @if (query().trim()) {
+              <button fcsButton type="button" variant="outline" (click)="query.set(''); search.focus()">Limpiar búsqueda</button>
+            } @else {
+              <button fcsButton type="button" variant="outline" (click)="archived.set(!archived()); search.focus()">
+                {{ archived() ? 'Ver activos' : 'Ver archivados' }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  `,
+})
+export class Phase33Demo {
+  readonly rows = signal(SAMPLE_DOCUMENTS);
+  readonly query = signal('');
+  readonly archived = signal(false);
+  readonly lastMove = signal<SampleDocument | null>(null);
+  readonly visible = computed(() => filterDocuments(this.rows(), this.query(), this.archived()));
+
+  move(document: SampleDocument) {
+    this.rows.update(rows => moveDocument(rows, document.id, !document.archived));
+    this.lastMove.set(document);
+  }
+
+  undo() {
+    const previous = this.lastMove();
+    if (!previous) return;
+    this.rows.update(rows => moveDocument(rows, previous.id, previous.archived));
+    this.lastMove.set(null);
+  }
+}
+
+// Archivo compartido: src/shared/phase33-model.ts
+export type SampleDocument = {
+  id: string;
+  name: string;
+  description: string;
+  archived: boolean;
+};
+
+export const SAMPLE_DOCUMENTS: readonly SampleDocument[] = [
+  { id: 'DOC-01', name: 'Guía de operación', description: 'Procedimientos internos de muestra', archived: false },
+  { id: 'DOC-02', name: 'Lista de verificación', description: 'Material de referencia de muestra', archived: false },
+  { id: 'DOC-03', name: 'Ficha de equipo', description: 'Inventario de muestra', archived: true },
+];
+
+export function filterDocuments(rows: readonly SampleDocument[], query: string, archived: boolean) {
+  const term = query.trim().toLocaleLowerCase('es');
+  return rows.filter(row => row.archived === archived &&
+    (row.id + ' ' + row.name).toLocaleLowerCase('es').includes(term));
+}
+
+export function moveDocument(rows: readonly SampleDocument[], id: string, archived: boolean) {
+  return rows.map(row => row.id === id ? { ...row, archived } : row);
+}

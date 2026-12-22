@@ -1,6 +1,6 @@
 {
-  "version": "0.32.0-alpha.1",
-  "sourceCommit": "75a77690b2744ceb6d589e3e92be019f2e349923",
+  "version": "0.33.0-alpha.1",
+  "sourceCommit": "6272889b3a12c8d83bc4d42f2511bedb38a9c8bd",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -18,7 +18,7 @@
   "buildAndConsumers": true,
   "githubCI": {
     "conclusion": "success",
-    "headSha": "75a77690b2744ceb6d589e3e92be019f2e349923"
+    "headSha": "6272889b3a12c8d83bc4d42f2511bedb38a9c8bd"
   },
   "unitTests": {
     "tests": 43,
@@ -28,81 +28,181 @@
   "browser": {
     "passed": true,
     "casesPerFramework": {
-      "angular": 411,
-      "react": 412
+      "angular": 416,
+      "react": 417
     },
-    "executions": 1646,
+    "executions": 1666,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 411,
+        "tests": 416,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 411,
+        "tests": 416,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 412,
+        "tests": 417,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 412,
+        "tests": 417,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial Toggle Group and Button Group composition in light mode, with Lista and Código selected. Keyboard and changes of layout checked separately. Historical accessibility limitations remain documented.",
+      "scope": "Document list in light mode. Initial, filtered-empty and undo-alert/empty states checked separately. Historical accessibility limitations remain documented.",
       "audits": [
         {
           "framework": "angular",
           "width": 1280,
+          "scenario": "initial",
           "violations": 0,
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 104
+              "nodes": 110
+            }
+          ]
+        },
+        {
+          "framework": "angular",
+          "width": 1280,
+          "scenario": "filtered",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 105
+            }
+          ]
+        },
+        {
+          "framework": "angular",
+          "width": 1280,
+          "scenario": "restore",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 106
             }
           ]
         },
         {
           "framework": "angular",
           "width": 390,
+          "scenario": "initial",
           "violations": 0,
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 16
+              "nodes": 18
+            }
+          ]
+        },
+        {
+          "framework": "angular",
+          "width": 390,
+          "scenario": "filtered",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 14
+            }
+          ]
+        },
+        {
+          "framework": "angular",
+          "width": 390,
+          "scenario": "restore",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 14
             }
           ]
         },
         {
           "framework": "react",
           "width": 1280,
+          "scenario": "initial",
           "violations": 0,
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 104
+              "nodes": 110
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 1280,
+          "scenario": "filtered",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 105
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 1280,
+          "scenario": "restore",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 106
             }
           ]
         },
         {
           "framework": "react",
           "width": 390,
+          "scenario": "initial",
           "violations": 0,
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 16
+              "nodes": 18
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "scenario": "filtered",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 14
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "scenario": "restore",
+          "violations": 0,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 14
             }
           ]
         }
@@ -113,28 +213,28 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.31.0-alpha.1",
+      "previous": "0.32.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 34
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.31.0-alpha.1",
+      "previous": "0.32.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.31.0-alpha.1",
+      "previous": "0.32.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 644
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.31.0-alpha.1",
+      "previous": "0.32.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 445
@@ -143,25 +243,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598719,
-      "gzipBytes": 77635,
-      "phase31BaselineGzip": 77635,
+      "bytes": 598766,
+      "gzipBytes": 77641,
+      "phase32BaselineGzip": 77635,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1818877,
-      "gzipBytes": 459537,
-      "phase31BaselineGzip": 458693,
+      "bytes": 1823691,
+      "gzipBytes": 460783,
+      "phase32BaselineGzip": 459537,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1818227,
-      "gzipBytes": 539154,
-      "phase31BaselineGzip": 538518,
+      "bytes": 1821375,
+      "gzipBytes": 539978,
+      "phase32BaselineGzip": 539154,
       "maxGzip": 600000,
       "passed": true
     }
@@ -180,25 +280,65 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "angular": {
-      "applied": "Aplicado: Lista · Código, Estado",
-      "css": 1,
-      "documentWidth": 390,
-      "draft": "Selección: Lista · Código",
-      "note": "Borrador móvil",
-      "width": 390
+    "angular-desktop": {
+      "violations": {
+        "initial": [],
+        "filtered": [],
+        "restore": []
+      },
+      "moved": {
+        "count": "Archivados: 0",
+        "css": 1,
+        "focused": true,
+        "scroll": 1280,
+        "width": 1280
+      },
+      "restored": "Archivados: 1"
     },
-    "react": {
-      "applied": "Aplicado: Lista · Código, Estado",
-      "css": 1,
-      "documentWidth": 390,
-      "draft": "Selección: Lista · Código",
-      "note": "Borrador móvil",
-      "width": 390
+    "angular-mobile": {
+      "violations": {
+        "initial": [],
+        "filtered": [],
+        "restore": []
+      },
+      "moved": {
+        "count": "Archivados: 0",
+        "css": 1,
+        "focused": true,
+        "scroll": 390,
+        "width": 390
+      },
+      "restored": "Archivados: 1"
     },
-    "reactKeyboard": {
-      "verticalArrowRight": "Lista",
-      "verticalArrowDown": "Cuadrícula"
+    "react-desktop": {
+      "violations": {
+        "initial": [],
+        "filtered": [],
+        "restore": []
+      },
+      "moved": {
+        "count": "Archivados: 0",
+        "css": 1,
+        "focused": true,
+        "scroll": 1280,
+        "width": 1280
+      },
+      "restored": "Archivados: 1"
+    },
+    "react-mobile": {
+      "violations": {
+        "initial": [],
+        "filtered": [],
+        "restore": []
+      },
+      "moved": {
+        "count": "Archivados: 0",
+        "css": 1,
+        "focused": true,
+        "scroll": 390,
+        "width": 390
+      },
+      "restored": "Archivados: 1"
     }
   },
   "limits": [
