@@ -1472,3 +1472,48 @@ SOFTWARE.
 Typeset CSS original MIT de shadcn/ui, commit b37b8de86abf8da35698ac8a0249118959330ed6, archivo apps/v4/app/(app)/(typeset)/typeset.css, incorporado íntegro en central.css. No se crean presets por página ni un parser Markdown. Se usa la licencia shadcn archivada en este documento.
 
 Direction oficial del registro Base Nova reexporta DirectionProvider/useDirection de Base UI 1.9.0 existente. Angular reexporta Dir/Directionality de CDK 21.2.14 existente, bajo alias FcsDirection. Tipografía Helm: 12 directivas y sus constantes originales MIT, namespace/imports adaptados; commit Spartan bbdfe3c28a5cf187c135bd41b27354355f739848. No se inventa una biblioteca de componentes Typography para React: consume Typeset sobre HTML nativo.
+
+## Ampliación 0.31.0-alpha.1
+
+`paginationPages` y `PaginationPage`, expuestos por contracts y ambos frameworks, extraen las funciones puras `createPageArray` y `calculatePageNumber` del snapshot Spartan anterior, que acredita su origen a ngx-pagination (MIT, copyright 2016 Michael Bromley). Se renombran únicamente el export y el tipo; el algoritmo no cambia. Las licencias completas Spartan y ngx-pagination se incluyen en los tres paquetes que lo exponen. La documentación pública conserva esta atribución. No se añade ngx-pagination como dependencia ni se importa Angular en React.
+
+### Licencias completas del helper neutral de paginación
+
+#### ngx-pagination
+
+```text
+The MIT License (MIT)
+Copyright (c) 2016 Michael Bromley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+#### Spartan
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2024 ROBIN GOETZ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

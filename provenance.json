@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T06:57:58.228Z",
+  "date": "2026-12-22T15:29:33.084Z",
   "records": [
     {
       "family": "tabs",
@@ -6286,8 +6286,8 @@
       "changes": "Defaults globales existentes a/h1/h2/h3/code,pre movidos a @layer base; valores conservados para respetar recetas oficiales de components/utilities"
     }
   },
-  "version": "0.30.0-alpha.1",
-  "sourceCommit": "0cf14ad3a113a93d2c01ff17aa34ee28092fe0b8",
+  "version": "0.31.0-alpha.1",
+  "sourceCommit": "7d81abf724d58eb5341c3041ce23ac8776d06f56",
   "otpEngine": {
     "version": "1.5.0",
     "license": "MIT",
@@ -6301,5 +6301,19 @@
       "Valores dinámicos de geometría, dirección, estado y autofill conservados",
       "Fallback noscript oficial conservado; no emite reglas activas con JavaScript habilitado"
     ]
+  },
+  "paginationHelper": {
+    "upstream": "Spartan Helm",
+    "revision": "bbdfe3c28a5cf187c135bd41b27354355f739848",
+    "origin": "ngx-pagination",
+    "originalFile": "libs/helm/pagination/src/lib/hlm-numbered-pagination.ts",
+    "originalSha256": "bda6b29910d11b53aadf5a94730d920bb94756d237e2b19a4fbd3f673bf55c2a",
+    "adaptedFile": "packages/angular/src/internal/official/pagination/hlm-numbered-pagination.ts",
+    "adaptedSha256": "275602379194e26919f43641a60ce56d8c0fac0f7ce8994a0c376dcab8b0dc9b",
+    "derivedFile": "packages/contracts/src/pagination.ts",
+    "derivedSha256": "0cf5b7f78f0b737741d1c20719848f92d707010a21740b54c9df440fb7cbd7e0",
+    "algorithmChanged": false,
+    "renamedExport": "paginationPages",
+    "renamedType": "PaginationPage"
   }
 }

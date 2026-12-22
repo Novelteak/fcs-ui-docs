@@ -1,6 +1,6 @@
 {
-  "version": "0.30.0-alpha.1",
-  "sourceCommit": "0cf14ad3a113a93d2c01ff17aa34ee28092fe0b8",
+  "version": "0.31.0-alpha.1",
+  "sourceCommit": "7d81abf724d58eb5341c3041ce23ac8776d06f56",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -16,44 +16,48 @@
     "note": "HEAD, estado Git y cantidad de archivos comparados en solo lectura; no se certifica igualdad byte a byte del arbol Tenant."
   },
   "buildAndConsumers": true,
+  "githubCI": {
+    "conclusion": "success",
+    "headSha": "7d81abf724d58eb5341c3041ce23ac8776d06f56"
+  },
   "unitTests": {
-    "tests": 38,
-    "passed": 38,
+    "tests": 43,
+    "passed": 43,
     "failed": 0
   },
   "browser": {
     "passed": true,
-    "casesPerFramework": 390,
-    "executions": 1560,
+    "casesPerFramework": 405,
+    "executions": 1620,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 390,
+        "tests": 405,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 390,
+        "tests": 405,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 390,
+        "tests": 405,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 390,
+        "tests": 405,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Initial composition with named Avatar fallbacks, six participants with three visible and +3 counter, full list hidden and availability active. Image decoding, fallback, groups, sizes and keyboard reviewed separately. Historical accessibility limitations remain documented.",
+      "scope": "Initial composition on page 8 of 15, five table rows, window 1/ellipsis/8/ellipsis/15 and closed page-size Select. Keyboard, pagination, sizes and horizontal mobile scroll reviewed separately. Historical accessibility limitations remain documented.",
       "audits": [
         {
           "framework": "angular",
@@ -62,7 +66,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 67
+              "nodes": 76
             }
           ]
         },
@@ -73,7 +77,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 32
+              "nodes": 40
             }
           ]
         },
@@ -84,7 +88,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 67
+              "nodes": 86
             }
           ]
         },
@@ -95,7 +99,7 @@
           "incomplete": [
             {
               "id": "color-contrast",
-              "nodes": 32
+              "nodes": 49
             }
           ]
         }
@@ -106,55 +110,64 @@
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.29.0-alpha.1",
+      "previous": "0.30.0-alpha.1",
       "removed": [],
-      "added": [],
-      "exports": 32
+      "added": [
+        "PaginationPage",
+        "paginationPages"
+      ],
+      "exports": 34
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.29.0-alpha.1",
+      "previous": "0.30.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.29.0-alpha.1",
+      "previous": "0.30.0-alpha.1",
       "removed": [],
-      "added": [],
-      "exports": 642
+      "added": [
+        "PaginationPage",
+        "paginationPages"
+      ],
+      "exports": 644
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.29.0-alpha.1",
+      "previous": "0.30.0-alpha.1",
       "removed": [],
-      "added": [],
-      "exports": 443
+      "added": [
+        "PaginationPage",
+        "paginationPages"
+      ],
+      "exports": 445
     }
   ],
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598686,
-      "gzipBytes": 77631,
-      "phase29BaselineGzip": 77623,
+      "bytes": 598719,
+      "gzipBytes": 77635,
+      "phase30BaselineGzip": 77631,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1808334,
-      "gzipBytes": 456688,
-      "phase29BaselineGzip": 454475,
+      "bytes": 1815099,
+      "gzipBytes": 458693,
+      "phase30BaselineGzip": 456688,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1808135,
-      "gzipBytes": 536478,
-      "phase29BaselineGzip": 534674,
+      "bytes": 1815581,
+      "gzipBytes": 538518,
+      "phase30BaselineGzip": 536478,
       "maxGzip": 600000,
       "passed": true
     }
@@ -173,44 +186,47 @@
     "angularBuildRequirement": "Apply static CSS extraction before Angular linker for Scroll Area and Brain OTP. React bundles the official input-otp engine with static CSS extracted; dynamic geometry and noscript fallback remain."
   },
   "manualInteractions": {
-    "scope": "Synthetic Avatar examples; no Tenant acceptance; mobile emulation not physical hardware",
-    "angular": {
-      "mobileImageNaturalWidth": 80,
-      "loadedFallbackVisibility": "hidden",
-      "invalidImageShowsInitials": true,
-      "enterAppliesSmallSize": true,
-      "sampleParticipants": 4,
-      "sampleCounter": "+1",
-      "noteAfterReset": "Nota de revisión Angular"
+    "angularDesktop": {
+      "nativeEnter": "8->9; 14->15",
+      "focusAfterNextRemoved": "active page 15",
+      "codeExampleLength": 8070
     },
-    "react": {
-      "desktopImageNaturalWidth": 80,
-      "invalidImageShowsInitials": true,
-      "enterExpandsCompleteSixNames": true,
-      "largeSize": "lg",
-      "limitedCounter": "+4",
-      "availabilityText": "No disponible",
-      "noteAfterReset": "Nota de revisión React"
-    },
-    "mobileLayout": {
-      "angular": {
-        "width": 390,
-        "scrollWidth": 390,
-        "stylesheets": 1
+    "reactDesktop": {
+      "enter": "8->9",
+      "pageSize20": "page 4/4",
+      "nextAtLast": {
+        "ariaDisabled": true,
+        "tabIndex": -1
       },
-      "react": {
-        "width": 390,
-        "scrollWidth": 390,
-        "stylesheets": 1,
-        "largeGroupWidth": 136
-      }
+      "codeExampleLength": 8787
     },
-    "sourceExamples": {
-      "angularCharacters": 6871,
-      "reactCharacters": 6349
+    "angularMobile": {
+      "width": 390,
+      "documentWidth": 390,
+      "columns": 4,
+      "tableScrollWidth": 550,
+      "tableClientWidth": 324,
+      "tableScrollLeftAfterConsult": 174,
+      "pageSize10": "8/8 range71-73",
+      "notePreserved": true,
+      "consultedID": "R-036",
+      "ellipsisContainment": "Tailwind relative on composition wrapper"
     },
-    "fullSuites": "Run without concurrent native review input; manual review completed before full suites.",
-    "accessibilityScope": "Initial fallback composition only, not all image/network states or historical overlays."
+    "reactMobile": {
+      "width": 390,
+      "documentWidth": 390,
+      "columns": 4,
+      "tableScrollWidth": 600,
+      "tableClientWidth": 326,
+      "tableScrollLeftAfterConsult": 212,
+      "pageSize20": "4/4 range61-73",
+      "empty": "1/1 range0-0",
+      "reset": "8/15 range36-40",
+      "notePreserved": "Nota React móvil",
+      "consultedID": "R-036",
+      "activeStylesheets": 1
+    },
+    "scope": "Synthetic data, emulated mobile, no Tenant services. No physical touch or screen reader certification."
   },
   "limits": [
     "Angular official multiple Select listbox omits aria-multiselectable; unresolved accessibility limitation.",

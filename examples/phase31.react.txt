@@ -1,0 +1,93 @@
+import{useId,useState}from'react';
+import{Button,Input,Pagination,PaginationContent,PaginationItem,PaginationLink,PaginationPrevious,PaginationNext,PaginationEllipsis,SelectRoot,SelectTrigger,SelectValue,SelectContent,SelectItem,Table,TableCaption,TableHeader,TableRow,TableHead,TableBody,TableCell,TableFooter,paginationPages}from'@fcs-ui/react';
+import{PAGE_SIZES,RECORDS}from'../shared/phase31-model';
+export function Phase31Demo({example='phase31-composition'}:{example?:string}){const id=useId();const[page,setPage]=useState(8);const[size,setSize]=useState(5);const[empty,setEmpty]=useState(false);const[note,setNote]=useState('Borrador de paginación');const[consulted,setConsulted]=useState('');const rows=empty?[]:RECORDS,last=Math.max(1,Math.ceil(rows.length/size)),visible=rows.slice((page-1)*size,page*size),start=rows.length?(page-1)*size+1:0,end=Math.min(page*size,rows.length),pages=paginationPages(page,size,rows.length,5);function go(value:number){setPage(Math.max(1,Math.min(value,last)))}function changeSize(value:number){setSize(value);setPage(p=>Math.min(p,Math.max(1,Math.ceil(rows.length/value))))}return <div className="fcs-phase3-stack min-w-0" data-phase31><h2>Paginación numerada y tabla oficial</h2><p>shadcn/Base UI. Pagination, Table y Select conservan sus slots oficiales; función pura de ventana extraída de Spartan, sin importar Angular.</p>
+{example!=='phase31-pagination'&&<section className="grid min-w-0 gap-3" aria-label="Tabla paginada"><h3>Table · cuatro columnas completas</h3><div className="max-w-full overflow-x-auto" role="region" aria-label="Tabla desplazable con cuatro columnas" tabIndex={0}><Table className="min-w-[600px]" tabIndex={0} data-p31-table><TableCaption>Registros sintéticos paginados; código, descripción, estado y acción.</TableCaption><TableHeader><TableRow>{['Código','Descripción','Estado','Acción'].map(h=><TableHead scope="col" key={h}>{h}</TableHead>)}</TableRow></TableHeader><TableBody>{visible.length?visible.map(row=><TableRow key={row.id}><TableHead scope="row">{row.id}</TableHead><TableCell>{row.description}</TableCell><TableCell>{row.status}</TableCell><TableCell><Button variant="outline" onClick={()=>setConsulted(row.id)}>Consultar {row.id}</Button></TableCell></TableRow>):<TableRow><TableCell colSpan={4}>No hay registros en el conjunto de muestra.</TableCell></TableRow>}</TableBody><TableFooter><TableRow><TableHead scope="row" colSpan={3}>Registros en esta página</TableHead><TableCell>{visible.length}</TableCell></TableRow></TableFooter></Table></div><p data-p31-detail>Consulta local: {consulted||'Ninguna'}</p></section>}
+<section className="grid min-w-0 gap-3" aria-label="Paginación oficial"><h3>Pagination · números, elipsis y tamaño</h3><div className="max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label="Controles de paginación desplazables" data-p31-controls><div className="flex min-w-[600px] items-center justify-between gap-2 px-4 py-2"><p className="text-sm text-muted-foreground whitespace-nowrap"><b>{rows.length}</b> registros | <b>{last}</b> páginas</p><Pagination aria-label="Páginas de registros"><PaginationContent><PaginationItem><PaginationPrevious text="Anterior" aria-label="Página anterior" aria-disabled={page===1} tabIndex={page===1?-1:0} className="aria-disabled:opacity-50" href={'#p31-page-'+Math.max(1,page-1)} onClick={e=>{e.preventDefault();if(page>1)go(page-1)}}/></PaginationItem>{pages.map((p,i)=><PaginationItem key={typeof p==='number'?p:'ellipsis-'+i}>{p==='...'?<PaginationEllipsis/>:<PaginationLink href={'#p31-page-'+p} isActive={page===p} onClick={e=>{e.preventDefault();go(p)}}>{p}</PaginationLink>}</PaginationItem>)}<PaginationItem><PaginationNext text="Siguiente" aria-label="Página siguiente" aria-disabled={page===last} tabIndex={page===last?-1:0} className="aria-disabled:opacity-50" href={'#p31-page-'+Math.min(last,page+1)} onClick={e=>{e.preventDefault();if(page<last)go(page+1)}}/></PaginationItem></PaginationContent></Pagination><SelectRoot items={PAGE_SIZES.map(n=>({value:n,label:String(n)}))} value={size} onValueChange={value=>{if(value!==null)changeSize(value)}}><SelectTrigger id={id+'-size'} aria-label="Filas por página"><SelectValue/></SelectTrigger><SelectContent alignItemWithTrigger={false}>{PAGE_SIZES.map(n=><SelectItem value={n} key={n}>{n}</SelectItem>)}</SelectContent></SelectRoot></div></div><p role="status" data-p31-status>Página {page} de {last} · Registros {start}–{end} de {rows.length}</p><p>Las elipsis son decorativas. Los enlaces React interceptan únicamente la navegación de esta demostración; el selector es oficial. Cambiar tamaño conserva la página si existe y, si no, la ajusta a la última.</p><p data-p31-window>Ventana oficial compartida: {pages.join(', ')}</p></section>
+<div className="flex flex-wrap gap-2"><Button variant="outline" disabled={page===1} onClick={()=>go(1)}>Primera página</Button><Button variant="outline" disabled={page===last} onClick={()=>go(last)}>Última página</Button><Button variant="outline" onClick={()=>go(Math.ceil(last/2))}>Página central</Button><Button variant="outline" onClick={()=>{setEmpty(!empty);setPage(1)}}>{empty?'Restaurar conjunto de muestra':'Mostrar conjunto vacío'}</Button><Button variant="outline" onClick={()=>{setEmpty(false);setSize(5);setPage(8)}}>Restablecer paginación</Button></div><div className="grid gap-2"><label htmlFor={id+'-note'}>Nota de la paginación</label><Input id={id+'-note'} type="text" value={note} onChange={e=>setNote(e.target.value)}/></div><p>Inicia en la página 8, con 5 filas y 73 registros. La tabla y los controles conservan sus columnas y opciones en móvil mediante desplazamiento horizontal. Consultar registra únicamente un ID local. Restablecer vuelve a la muestra inicial y conserva nota e ID consultado. Sin servidor, navegación real ni escrituras Tenant.</p></div>}
+
+
+// Modelo sintético compartido: src/shared/phase31-model.ts
+/** Datos sintéticos del consumidor; sin servicios ni fuentes Tenant. */
+export const PAGE_SIZES=[5,10,20];
+export const RECORDS=Array.from({length:73},(_,i)=>({id:'R-'+String(i+1).padStart(3,'0'),description:'Registro sintético '+(i+1),status:i%2?'Pendiente':'Activo'}));
+
+
+// Helper puro oficial expuesto por @fcs-ui/contracts: packages/contracts/src/pagination.ts
+/** SPDX-License-Identifier: MIT
+ * Extracto de Spartan Helm bbdfe3c28a5cf187c135bd41b27354355f739848.
+ * Funciones originales createPageArray/calculatePageNumber, acreditadas allí a ngx-pagination.
+ * Copyright (c) 2016 Michael Bromley; Spartan contributors.
+ * Solo se renombran el export y el tipo; sin imports de Angular, React o DOM.
+ * Licencias completas incluidas en licenses/NGX-PAGINATION.txt y licenses/SPARTAN.txt.
+ * Precondiciones del consumidor: página normalizada >=1, tamaño entero positivo,
+ * total entero >=0 y ventana impar >=5. No valida parámetros de red sin confianza.
+ */
+export type PaginationPage = number | '...';
+export function paginationPages(
+	currentPage: number,
+	itemsPerPage: number,
+	totalItems: number,
+	paginationRange: number,
+): PaginationPage[] {
+	// paginationRange could be a string if passed from attribute, so cast to number.
+	paginationRange = +paginationRange;
+	const pages: PaginationPage[] = [];
+
+	// Return 1 as default page number
+	// Make sense to show 1 instead of empty when there are no items
+	const totalPages = Math.max(Math.ceil(totalItems / itemsPerPage), 1);
+	const halfWay = Math.ceil(paginationRange / 2);
+
+	const isStart = currentPage <= halfWay;
+	const isEnd = totalPages - halfWay < currentPage;
+	const isMiddle = !isStart && !isEnd;
+
+	const ellipsesNeeded = paginationRange < totalPages;
+	let i = 1;
+
+	while (i <= totalPages && i <= paginationRange) {
+		let label: number | '...';
+		const pageNumber = calculatePageNumber(i, currentPage, paginationRange, totalPages);
+		const openingEllipsesNeeded = i === 2 && (isMiddle || isEnd);
+		const closingEllipsesNeeded = i === paginationRange - 1 && (isMiddle || isStart);
+		if (ellipsesNeeded && (openingEllipsesNeeded || closingEllipsesNeeded)) {
+			label = '...';
+		} else {
+			label = pageNumber;
+		}
+		pages.push(label);
+		i++;
+	}
+
+	return pages;
+}
+
+/**
+ * Given the position in the sequence of pagination links [i],
+ * figure out what page number corresponds to that position.
+ *
+ * Copied from 'ngx-pagination' package
+ */
+function calculatePageNumber(i: number, currentPage: number, paginationRange: number, totalPages: number) {
+	const halfWay = Math.ceil(paginationRange / 2);
+	if (i === paginationRange) {
+		return totalPages;
+	}
+
+	if (i === 1) {
+		return i;
+	}
+
+	if (paginationRange < totalPages) {
+		if (totalPages - halfWay < currentPage) {
+			return totalPages - paginationRange + i;
+		}
+		if (halfWay < currentPage) {
+			return currentPage - halfWay + i;
+		}
+		return i;
+	}
+
+	return i;
+}

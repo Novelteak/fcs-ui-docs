@@ -1,0 +1,95 @@
+import{Component,ChangeDetectionStrategy,input,signal,computed}from'@angular/core';
+import{FCS_PAGINATION_IMPORTS,FCS_TABLE_IMPORTS,FcsButton,FcsInput,FCS_LABEL_IMPORTS,paginationPages}from'@fcs-ui/angular';
+import{PAGE_SIZES,RECORDS}from'../shared/phase31-model';
+@Component({selector:'phase31-demo',standalone:true,imports:[FCS_PAGINATION_IMPORTS,FCS_TABLE_IMPORTS,FcsButton,FcsInput,FCS_LABEL_IMPORTS],changeDetection:ChangeDetectionStrategy.OnPush,template:`
+<div class="fcs-phase3-stack min-w-0" data-phase31><h2>Paginación numerada y tabla oficial</h2><p>Spartan Helm. Numbered Pagination conserva su cálculo, foco, selector y slots oficiales; datos sintéticos en memoria.</p>
+@if(example()!=='phase31-pagination'){<section class="grid min-w-0 gap-3" aria-label="Tabla paginada"><h3>Table · cuatro columnas completas</h3><div fcsTableContainer class="max-w-full" role="region" aria-label="Tabla desplazable con cuatro columnas" tabindex="0"><table fcsTable class="min-w-[600px]" tabindex="0" data-p31-table><caption fcsCaption>Registros sintéticos paginados; código, descripción, estado y acción.</caption><thead fcsTHead><tr fcsTr>@for(h of headers;track h){<th fcsTh scope="col">{{h}}</th>}</tr></thead><tbody fcsTBody>@for(row of visible();track row.id){<tr fcsTr><th fcsTh scope="row">{{row.id}}</th><td fcsTd>{{row.description}}</td><td fcsTd>{{row.status}}</td><td fcsTd><button fcsButton variant="outline" (click)="consulted.set(row.id)">Consultar {{row.id}}</button></td></tr>}@empty{<tr fcsTr><td fcsTd colspan="4">No hay registros en el conjunto de muestra.</td></tr>}</tbody><tfoot fcsTFoot><tr fcsTr><th fcsTh scope="row" colspan="3">Registros en esta página</th><td fcsTd>{{visible().length}}</td></tr></tfoot></table></div><p data-p31-detail>Consulta local: {{consulted()||'Ninguna'}}</p></section>}
+<section class="grid min-w-0 gap-3" aria-label="Paginación oficial"><h3>Pagination · números, elipsis y tamaño</h3><div class="max-w-full overflow-x-auto" role="region" tabindex="0" aria-label="Controles de paginación desplazables" data-p31-controls><div class="relative min-w-[600px]"><fcs-numbered-pagination [currentPage]="page()" (currentPageChange)="go($event)" [itemsPerPage]="size()" (itemsPerPageChange)="changeSize($event)" [totalItems]="rows().length" [pageSizes]="sizes" [maxSize]="5" totalItemsLabel="registros" pagesLabel="páginas" nextLabel="Siguiente" nextAriaLabel="Página siguiente" previousLabel="Anterior" previousAriaLabel="Página anterior" pageSizeAriaLabel="Filas por página"/></div></div><p role="status" data-p31-status>Página {{page()}} de {{last()}} · Registros {{start()}}–{{end()}} de {{rows().length}}</p><p>Las elipsis son decorativas. El componente Angular integra su selector oficial; el estado del consumidor normaliza página y tamaño. Cambiar tamaño conserva la página si existe y, si no, la ajusta a la última.</p><p data-p31-window>Ventana oficial compartida: {{pages().join(', ')}}</p></section>
+<div class="flex flex-wrap gap-2"><button fcsButton variant="outline" [disabled]="page()===1" (click)="go(1)">Primera página</button><button fcsButton variant="outline" [disabled]="page()===last()" (click)="go(last())">Última página</button><button fcsButton variant="outline" (click)="go(Math.ceil(last()/2))">Página central</button><button fcsButton variant="outline" (click)="toggleEmpty()">{{empty()?'Restaurar conjunto de muestra':'Mostrar conjunto vacío'}}</button><button fcsButton variant="outline" (click)="reset()">Restablecer paginación</button></div><div class="grid gap-2"><label fcsLabel for="p31-note">Nota de la paginación</label><input fcsInput id="p31-note" type="text" [value]="note()" (input)="note.set($any($event.target).value)"/></div><p>Inicia en la página 8, con 5 filas y 73 registros. La tabla y los controles conservan sus columnas y opciones en móvil mediante desplazamiento horizontal. Consultar registra únicamente un ID local. Restablecer vuelve a la muestra inicial y conserva nota e ID consultado. Sin servidor, navegación real ni escrituras Tenant.</p></div>`})
+export class Phase31Demo{readonly example=input('phase31-composition');readonly Math=Math;readonly page=signal(8);readonly size=signal(5);readonly sizes=PAGE_SIZES;readonly empty=signal(false);readonly note=signal('Borrador de paginación');readonly consulted=signal('');readonly headers=['Código','Descripción','Estado','Acción'];readonly rows=computed(()=>this.empty()?[]:RECORDS);readonly last=computed(()=>Math.max(1,Math.ceil(this.rows().length/this.size())));readonly visible=computed(()=>this.rows().slice((this.page()-1)*this.size(),this.page()*this.size()));readonly start=computed(()=>this.rows().length?(this.page()-1)*this.size()+1:0);readonly end=computed(()=>Math.min(this.page()*this.size(),this.rows().length));readonly pages=computed(()=>paginationPages(this.page(),this.size(),this.rows().length,5));go(value:number){this.page.set(Math.max(1,Math.min(value,this.last())))}changeSize(value:number){this.size.set(value);this.go(this.page())}toggleEmpty(){this.empty.set(!this.empty());this.go(1)}reset(){this.empty.set(false);this.size.set(5);this.page.set(8)}}
+
+
+// Modelo sintético compartido: src/shared/phase31-model.ts
+/** Datos sintéticos del consumidor; sin servicios ni fuentes Tenant. */
+export const PAGE_SIZES=[5,10,20];
+export const RECORDS=Array.from({length:73},(_,i)=>({id:'R-'+String(i+1).padStart(3,'0'),description:'Registro sintético '+(i+1),status:i%2?'Pendiente':'Activo'}));
+
+
+// Helper puro oficial expuesto por @fcs-ui/contracts: packages/contracts/src/pagination.ts
+/** SPDX-License-Identifier: MIT
+ * Extracto de Spartan Helm bbdfe3c28a5cf187c135bd41b27354355f739848.
+ * Funciones originales createPageArray/calculatePageNumber, acreditadas allí a ngx-pagination.
+ * Copyright (c) 2016 Michael Bromley; Spartan contributors.
+ * Solo se renombran el export y el tipo; sin imports de Angular, React o DOM.
+ * Licencias completas incluidas en licenses/NGX-PAGINATION.txt y licenses/SPARTAN.txt.
+ * Precondiciones del consumidor: página normalizada >=1, tamaño entero positivo,
+ * total entero >=0 y ventana impar >=5. No valida parámetros de red sin confianza.
+ */
+export type PaginationPage = number | '...';
+export function paginationPages(
+	currentPage: number,
+	itemsPerPage: number,
+	totalItems: number,
+	paginationRange: number,
+): PaginationPage[] {
+	// paginationRange could be a string if passed from attribute, so cast to number.
+	paginationRange = +paginationRange;
+	const pages: PaginationPage[] = [];
+
+	// Return 1 as default page number
+	// Make sense to show 1 instead of empty when there are no items
+	const totalPages = Math.max(Math.ceil(totalItems / itemsPerPage), 1);
+	const halfWay = Math.ceil(paginationRange / 2);
+
+	const isStart = currentPage <= halfWay;
+	const isEnd = totalPages - halfWay < currentPage;
+	const isMiddle = !isStart && !isEnd;
+
+	const ellipsesNeeded = paginationRange < totalPages;
+	let i = 1;
+
+	while (i <= totalPages && i <= paginationRange) {
+		let label: number | '...';
+		const pageNumber = calculatePageNumber(i, currentPage, paginationRange, totalPages);
+		const openingEllipsesNeeded = i === 2 && (isMiddle || isEnd);
+		const closingEllipsesNeeded = i === paginationRange - 1 && (isMiddle || isStart);
+		if (ellipsesNeeded && (openingEllipsesNeeded || closingEllipsesNeeded)) {
+			label = '...';
+		} else {
+			label = pageNumber;
+		}
+		pages.push(label);
+		i++;
+	}
+
+	return pages;
+}
+
+/**
+ * Given the position in the sequence of pagination links [i],
+ * figure out what page number corresponds to that position.
+ *
+ * Copied from 'ngx-pagination' package
+ */
+function calculatePageNumber(i: number, currentPage: number, paginationRange: number, totalPages: number) {
+	const halfWay = Math.ceil(paginationRange / 2);
+	if (i === paginationRange) {
+		return totalPages;
+	}
+
+	if (i === 1) {
+		return i;
+	}
+
+	if (paginationRange < totalPages) {
+		if (totalPages - halfWay < currentPage) {
+			return totalPages - paginationRange + i;
+		}
+		if (halfWay < currentPage) {
+			return currentPage - halfWay + i;
+		}
+		return i;
+	}
+
+	return i;
+}
