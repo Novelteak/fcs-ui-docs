@@ -4,4 +4,4 @@ Documentación y ejemplos sintéticos Angular/React. La biblioteca editable perm
 
 https://airport.novelteak.net/fcs-ui-docs/
 
-Versión 0.29.0-alpha.1: Select agrupado y múltiple oficiales. Formularios reactivos Angular, estado controlado React y tres exports oficiales de agrupación añadidos. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
+Versión 0.30.0-alpha.1: Avatar oficial con imagen/fallback, tamaños, Group/GroupCount y Badge. Datos sintéticos, imágenes locales y lista completa de participantes. Tailwind/CLI 4.3.3, CSS único y cero Bootstrap. Ver VALIDATION.md, validation.json y provenance.json para pruebas, diferencias entre frameworks y alcance.
