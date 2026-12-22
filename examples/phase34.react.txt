@@ -1,0 +1,116 @@
+import { useId, useRef, useState, type FormEvent } from 'react';
+import {
+  BadgeTag, Button, CardPanel, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter,
+  FieldSet, FieldLegend, FieldGroup, FormField, FieldLabel, FieldDescription, FieldError,
+  Input, InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea, NativeSelectControl, NativeSelectOption,
+} from '@fcs-ui/react';
+import {
+  INITIAL_REQUEST, REQUEST_CATEGORIES, SAMPLE_REQUEST, categoryLabel, requestTitleError, type RequestDraft,
+} from '../shared/phase34-model';
+
+export function Phase34Demo() {
+  const id = useId();
+  const titleInput = useRef<HTMLInputElement>(null);
+  const [draft, setDraft] = useState(INITIAL_REQUEST);
+  const [saved, setSaved] = useState<RequestDraft | null>(null);
+  const [attempted, setAttempted] = useState(false);
+  const error = attempted ? requestTitleError(draft.title) : '';
+
+  function edit(field: keyof RequestDraft, value: string) {
+    setDraft(current => ({ ...current, [field]: value }));
+  }
+
+  function load(value: RequestDraft) {
+    setDraft({ ...value });
+    setAttempted(false);
+  }
+
+  function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setAttempted(true);
+    if (requestTitleError(draft.title)) {
+      titleInput.current?.focus();
+      return;
+    }
+    setSaved({ ...draft, title: draft.title.trim() });
+  }
+
+  return (
+    <CardPanel className="w-full max-w-lg" data-phase34>
+      <CardHeader>
+        <CardTitle><h2>Ficha de solicitud</h2></CardTitle>
+        <CardDescription>Completa el asunto, la categoría y las notas.</CardDescription>
+        <CardAction><BadgeTag variant="secondary">{saved ? 'Copia guardada' : 'Borrador'}</BadgeTag></CardAction>
+      </CardHeader>
+      <form noValidate onSubmit={save}>
+        <CardContent>
+          <FieldSet>
+            <FieldLegend>Datos de la solicitud</FieldLegend>
+            <FieldGroup>
+              <FormField data-invalid={Boolean(error) || undefined}>
+                <FieldLabel htmlFor={id + '-title'}>Asunto</FieldLabel>
+                <Input ref={titleInput} id={id + '-title'} type="text" required value={draft.title}
+                  onChange={event => edit('title', event.target.value)} aria-invalid={Boolean(error)}
+                  aria-describedby={id + '-help' + (error ? ' ' + id + '-error' : '')} />
+                <FieldDescription id={id + '-help'}>Mínimo tres caracteres.</FieldDescription>
+                {error && <FieldError id={id + '-error'}>{error}</FieldError>}
+              </FormField>
+              <FormField>
+                <FieldLabel htmlFor={id + '-category'}>Categoría</FieldLabel>
+                <NativeSelectControl id={id + '-category'} className="w-full" value={draft.category}
+                  onChange={event => edit('category', event.target.value)}>
+                  {REQUEST_CATEGORIES.map(option => (
+                    <NativeSelectOption key={option.value} value={option.value} disabled={option.disabled}>{option.label}</NativeSelectOption>
+                  ))}
+                </NativeSelectControl>
+              </FormField>
+              <FormField>
+                <FieldLabel htmlFor={id + '-notes'}>Notas</FieldLabel>
+                <InputGroup>
+                  <InputGroupTextarea id={id + '-notes'} maxLength={160} value={draft.notes}
+                    onChange={event => edit('notes', event.target.value)} aria-describedby={id + '-notes-count'} />
+                  <InputGroupAddon align="block-end">
+                    <InputGroupText id={id + '-notes-count'}>{draft.notes.length}/160 caracteres</InputGroupText>
+                  </InputGroupAddon>
+                </InputGroup>
+              </FormField>
+            </FieldGroup>
+          </FieldSet>
+        </CardContent>
+        <CardFooter className="mt-4 flex-wrap gap-2">
+          <Button type="submit">Guardar copia</Button>
+          <Button type="button" variant="outline" onClick={() => load(SAMPLE_REQUEST)}>Cargar ejemplo</Button>
+          <Button type="button" variant="outline" disabled={!saved} onClick={() => { if (saved) load(saved); }}>Recuperar copia</Button>
+          <Button type="button" variant="outline" onClick={() => load(INITIAL_REQUEST)}>Limpiar borrador</Button>
+        </CardFooter>
+      </form>
+      <CardContent>
+        <p role="status" data-p34-status>{saved ? 'Copia guardada: ' + saved.title + ' · ' + categoryLabel(saved.category) : 'Sin copia guardada'}</p>
+        {saved && <p className="whitespace-pre-wrap wrap-break-word" data-p34-saved-notes>{saved.notes}</p>}
+      </CardContent>
+    </CardPanel>
+  );
+}
+
+// Archivo compartido: src/shared/phase34-model.ts
+export type RequestDraft = { title: string; category: string; notes: string };
+
+export const INITIAL_REQUEST: RequestDraft = { title: '', category: 'consulta', notes: '' };
+export const SAMPLE_REQUEST: RequestDraft = {
+  title: 'Revisar material',
+  category: 'revision',
+  notes: 'Confirmar la versión y anotar las observaciones.',
+};
+export const REQUEST_CATEGORIES = [
+  { value: 'consulta', label: 'Consulta', disabled: false },
+  { value: 'revision', label: 'Revisión', disabled: false },
+  { value: 'cerrada', label: 'Cerrada', disabled: true },
+];
+
+export function requestTitleError(title: string) {
+  return title.trim().length < 3 ? 'Escribe al menos tres caracteres para el asunto.' : '';
+}
+
+export function categoryLabel(category: string) {
+  return REQUEST_CATEGORIES.find(option => option.value === category)?.label ?? '';
+}

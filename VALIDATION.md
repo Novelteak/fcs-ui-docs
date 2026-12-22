@@ -1,15 +1,13 @@
-# Validación de 0.33.0-alpha.1
+# Validación de 0.34.0-alpha.1
 
 ## Ejemplo interactivo
 
-El ejemplo compone Item, Badge, Empty y Alert de Spartan Helm en Angular y de shadcn en React. Cada fila conserva su código al pasar de activa a archivada. La búsqueda usa un input de tipo search con etiqueta asociada. Ignora mayúsculas y espacios exteriores y busca dentro de la vista activa. Conserva la consulta al alternar la vista.
+La ficha usa Card, Field, Native Select e Input Group de Spartan Helm y shadcn. Conserva input text, select y textarea nativos, con etiquetas asociadas. El asunto requiere tres caracteres después de quitar los espacios exteriores. Al enviar un borrador inválido, el foco vuelve al asunto y la descripción del campo referencia el error. El select muestra una opción deshabilitada. Las notas admiten saltos de línea y tienen un límite nativo de 160 caracteres con contador.
 
-Empty distingue entre una búsqueda sin coincidencias y una lista vacía. La primera ofrece limpiar el filtro y la segunda lleva a la otra vista. Badge comunica el estado con texto. Alert muestra el último documento movido y ofrece Deshacer. La acción revierte solo ese movimiento y conserva los anteriores. Cuando desaparece el control activado, el foco vuelve al buscador.
-
-El modelo compartido solo usa datos de muestra en memoria. Al recargar se recuperan los datos iniciales.
+Guardar toma una copia independiente. Cargar ejemplo y Limpiar borrador cambian los campos editables. Recuperar copia repone los valores guardados. La copia y el borrador viven en memoria y se reinician al recargar.
 
 ## Pruebas y publicación
 
-npm run verify compila los paquetes, valida tipos y carga consumidores desde tarballs. El informe incluye 43 pruebas unitarias y compara las APIs públicas con 0.32.0-alpha.1. Las cinco pruebas nuevas por framework cubren búsqueda, vacío, archivo, restauración, deshacer, foco, semántica de la lista y ancho de la composición. validation.json publica el resultado de las suites y el alcance de axe.
+npm run verify compila los paquetes, valida tipos e instala consumidores desde tarballs. Compara las APIs con 0.33.0-alpha.1 y comprueba Tailwind 4.3.3, una hoja CSS sin Bootstrap y la ausencia de dependencias Tenant en el sitio de documentación. Las pruebas de la ficha cubren controles nativos, validación, foco, contador, copia independiente, recuperación y tamaño móvil. validation.json registra la regresión de ambos frameworks y el alcance de axe.
 
-Los ejemplos conservan los adaptadores y las recetas de los componentes oficiales. Tailwind y su compilador están fijados en 4.3.3. packages/styles/central.css es la única fuente CSS y GitHub Pages carga assets/ui.css. Cero Bootstrap. La exportación incluye documentación, código de ejemplos sintéticos y bundles. Las fuentes de Tenant, pilotos y tarballs quedan fuera de la publicación.
+El CSS fuente permanece en packages/styles/central.css. El sitio público contiene documentación, código de ejemplos sintéticos y sus bundles. Los pilotos, fuentes de Tenant y tarballs quedan fuera del sitio.

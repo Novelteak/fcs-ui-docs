@@ -1,0 +1,136 @@
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  FCS_BADGE_IMPORTS, FCS_CARD_IMPORTS, FCS_FIELD_IMPORTS, FCS_INPUT_GROUP_IMPORTS,
+  FCS_NATIVE_SELECT_IMPORTS, FcsButton, FcsInput,
+} from '@fcs-ui/angular';
+import {
+  INITIAL_REQUEST, REQUEST_CATEGORIES, SAMPLE_REQUEST, categoryLabel, requestTitleError, type RequestDraft,
+} from '../shared/phase34-model';
+
+@Component({
+  selector: 'phase34-demo',
+  imports: [
+    ...FCS_BADGE_IMPORTS, ...FCS_CARD_IMPORTS, ...FCS_FIELD_IMPORTS, ...FCS_INPUT_GROUP_IMPORTS,
+    ...FCS_NATIVE_SELECT_IMPORTS, FcsButton, FcsInput,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div fcsHelmCard class="w-full max-w-lg" data-phase34>
+      <div fcsHelmCardHeader>
+        <h2 fcsHelmCardTitle>Ficha de solicitud</h2>
+        <p fcsHelmCardDescription>Completa el asunto, la categoría y las notas.</p>
+        <div fcsHelmCardAction>
+          <span fcsHelmBadge variant="secondary">{{ saved() ? 'Copia guardada' : 'Borrador' }}</span>
+        </div>
+      </div>
+      <form novalidate (submit)="save($event, titleInput)">
+        <div fcsHelmCardContent>
+          <fieldset fcsHelmFieldSet>
+            <legend fcsHelmFieldLegend>Datos de la solicitud</legend>
+            <div fcsHelmFieldGroup>
+              <div fcsHelmField [forceInvalid]="!!error()">
+                <label fcsHelmFieldLabel for="p34-title">Asunto</label>
+                <input #titleInput fcsInput id="p34-title" type="text" required [value]="draft().title"
+                  (input)="edit('title', titleInput.value)" [aria-invalid]="!!error()"
+                  [aria-describedby]="error() ? 'p34-title-help p34-title-error' : 'p34-title-help'" />
+                <p fcsHelmFieldDescription id="p34-title-help">Mínimo tres caracteres.</p>
+                @if (error(); as message) {
+                  <fcs-helm-field-error id="p34-title-error" [forceShow]="true">{{ message }}</fcs-helm-field-error>
+                }
+              </div>
+              <div fcsHelmField>
+                <label fcsHelmFieldLabel for="p34-category">Categoría</label>
+                <fcs-helm-native-select selectId="p34-category" class="w-full" [value]="draft().category"
+                  (valueChange)="edit('category', $event ?? INITIAL_REQUEST.category)">
+                  @for (option of categories; track option.value) {
+                    <option [value]="option.value" [disabled]="option.disabled">{{ option.label }}</option>
+                  }
+                </fcs-helm-native-select>
+              </div>
+              <div fcsHelmField>
+                <label fcsHelmFieldLabel for="p34-notes">Notas</label>
+                <div fcsInputGroup>
+                  <textarea #notesInput fcsInputGroupTextarea id="p34-notes" maxlength="160"
+                    [value]="draft().notes" (input)="edit('notes', notesInput.value)"
+                    aria-describedby="p34-notes-count"></textarea>
+                  <div fcsInputGroupAddon align="block-end">
+                    <span fcsInputGroupText id="p34-notes-count">{{ draft().notes.length }}/160 caracteres</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div fcsHelmCardFooter class="mt-4 flex-wrap gap-2">
+          <button fcsButton type="submit">Guardar copia</button>
+          <button fcsButton type="button" variant="outline" (click)="load(SAMPLE_REQUEST)">Cargar ejemplo</button>
+          <button fcsButton type="button" variant="outline" [disabled]="!saved()" (click)="restore()">Recuperar copia</button>
+          <button fcsButton type="button" variant="outline" (click)="load(INITIAL_REQUEST)">Limpiar borrador</button>
+        </div>
+      </form>
+      <div fcsHelmCardContent>
+        <p role="status" data-p34-status>{{ saved() ? 'Copia guardada: ' + saved()!.title + ' · ' + categoryLabel(saved()!.category) : 'Sin copia guardada' }}</p>
+        @if (saved(); as copy) {
+          <p class="whitespace-pre-wrap wrap-break-word" data-p34-saved-notes>{{ copy.notes }}</p>
+        }
+      </div>
+    </div>
+  `,
+})
+export class Phase34Demo {
+  readonly categories = REQUEST_CATEGORIES;
+  readonly INITIAL_REQUEST = INITIAL_REQUEST;
+  readonly SAMPLE_REQUEST = SAMPLE_REQUEST;
+  readonly categoryLabel = categoryLabel;
+  readonly draft = signal(INITIAL_REQUEST);
+  readonly saved = signal<RequestDraft | null>(null);
+  readonly attempted = signal(false);
+  readonly error = computed(() => this.attempted() ? requestTitleError(this.draft().title) : '');
+
+  edit(field: keyof RequestDraft, value: string) {
+    this.draft.update(draft => ({ ...draft, [field]: value }));
+  }
+
+  load(draft: RequestDraft) {
+    this.draft.set({ ...draft });
+    this.attempted.set(false);
+  }
+
+  restore() {
+    const saved = this.saved();
+    if (saved) this.load(saved);
+  }
+
+  save(event: Event, input: HTMLInputElement) {
+    event.preventDefault();
+    this.attempted.set(true);
+    if (this.error()) {
+      input.focus();
+      return;
+    }
+    this.saved.set({ ...this.draft(), title: this.draft().title.trim() });
+  }
+}
+
+// Archivo compartido: src/shared/phase34-model.ts
+export type RequestDraft = { title: string; category: string; notes: string };
+
+export const INITIAL_REQUEST: RequestDraft = { title: '', category: 'consulta', notes: '' };
+export const SAMPLE_REQUEST: RequestDraft = {
+  title: 'Revisar material',
+  category: 'revision',
+  notes: 'Confirmar la versión y anotar las observaciones.',
+};
+export const REQUEST_CATEGORIES = [
+  { value: 'consulta', label: 'Consulta', disabled: false },
+  { value: 'revision', label: 'Revisión', disabled: false },
+  { value: 'cerrada', label: 'Cerrada', disabled: true },
+];
+
+export function requestTitleError(title: string) {
+  return title.trim().length < 3 ? 'Escribe al menos tres caracteres para el asunto.' : '';
+}
+
+export function categoryLabel(category: string) {
+  return REQUEST_CATEGORIES.find(option => option.value === category)?.label ?? '';
+}
