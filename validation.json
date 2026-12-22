@@ -1,6 +1,6 @@
 {
-  "version": "0.35.0-alpha.1",
-  "sourceCommit": "ffb4d08ad79295127adc3099f4dce9459aaa7424",
+  "version": "0.36.0-alpha.1",
+  "sourceCommit": "d16527a957889b07a498408dcdc5ab088b518335",
   "scope": "Synthetic reusable library examples; no Tenant sources, pilots or snapshots.",
   "tailwind": "4.3.3",
   "stylesheets": [
@@ -11,14 +11,14 @@
     "tenantWritesByThisWork": 0,
     "tenantDependenciesInPublishedBuild": 0,
     "workspaceChangedDuringRun": true,
-    "headChanged": false,
+    "headChanged": true,
     "hashVerified": false,
     "note": "Cambios concurrentes en el estado Git de Tenant conservados fuera de esta entrega; cero escrituras de este trabajo. No se certifica igualdad byte a byte."
   },
   "buildAndConsumers": true,
   "githubCI": {
     "conclusion": "success",
-    "headSha": "ffb4d08ad79295127adc3099f4dce9459aaa7424"
+    "headSha": "d16527a957889b07a498408dcdc5ab088b518335"
   },
   "unitTests": {
     "tests": 43,
@@ -28,39 +28,39 @@
   "browser": {
     "passed": true,
     "casesPerFramework": {
-      "angular": 428,
-      "react": 429
+      "angular": 433,
+      "react": 434
     },
-    "executions": 1714,
+    "executions": 1734,
     "runs": [
       {
         "framework": "angular",
         "width": 1280,
-        "tests": 428,
+        "tests": 433,
         "failures": 0
       },
       {
         "framework": "angular",
         "width": 390,
-        "tests": 428,
+        "tests": 433,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 1280,
-        "tests": 429,
+        "tests": 434,
         "failures": 0
       },
       {
         "framework": "react",
         "width": 390,
-        "tests": 429,
+        "tests": 434,
         "failures": 0
       }
     ],
     "accessibility": {
       "engine": "axe-core 4.11.1",
-      "scope": "Command palette in light mode. Closed, open and no-results states checked separately. Historical accessibility limitations remain documented.",
+      "scope": "Notification preference example. Initial, confirmation dialog and toast states checked separately. Historical accessibility limitations remain documented.",
       "audits": [
         {
           "framework": "angular",
@@ -70,8 +70,12 @@
           "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 113
+              "nodes": 112
             }
           ]
         },
@@ -87,35 +91,25 @@
               "nodes": 3
             },
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 113
+              "nodes": 111
             }
           ]
         },
         {
           "framework": "angular",
           "width": 1280,
-          "scenario": "empty",
-          "violations": 1,
-          "violationIds": [
-            "aria-required-children"
-          ],
+          "scenario": "toast",
+          "violations": 0,
+          "violationIds": [],
           "incomplete": [
-            {
-              "id": "aria-hidden-focus",
-              "nodes": 3
-            },
             {
               "id": "aria-valid-attr-value",
               "nodes": 1
             },
             {
               "id": "color-contrast",
-              "nodes": 113
+              "nodes": 110
             }
           ]
         },
@@ -127,8 +121,12 @@
           "violationIds": [],
           "incomplete": [
             {
+              "id": "aria-valid-attr-value",
+              "nodes": 1
+            },
+            {
               "id": "color-contrast",
-              "nodes": 20
+              "nodes": 13
             }
           ]
         },
@@ -144,110 +142,21 @@
               "nodes": 3
             },
             {
-              "id": "aria-valid-attr-value",
-              "nodes": 1
-            },
-            {
               "id": "color-contrast",
-              "nodes": 20
+              "nodes": 14
             }
           ]
         },
         {
           "framework": "angular",
           "width": 390,
-          "scenario": "empty",
-          "violations": 1,
-          "violationIds": [
-            "aria-required-children"
-          ],
+          "scenario": "toast",
+          "violations": 0,
+          "violationIds": [],
           "incomplete": [
-            {
-              "id": "aria-hidden-focus",
-              "nodes": 3
-            },
             {
               "id": "aria-valid-attr-value",
               "nodes": 1
-            },
-            {
-              "id": "color-contrast",
-              "nodes": 20
-            }
-          ]
-        },
-        {
-          "framework": "react",
-          "width": 1280,
-          "scenario": "initial",
-          "violations": 0,
-          "violationIds": [],
-          "incomplete": [
-            {
-              "id": "color-contrast",
-              "nodes": 114
-            }
-          ]
-        },
-        {
-          "framework": "react",
-          "width": 1280,
-          "scenario": "open",
-          "violations": 0,
-          "violationIds": [],
-          "incomplete": [
-            {
-              "id": "aria-hidden-focus",
-              "nodes": 3
-            },
-            {
-              "id": "color-contrast",
-              "nodes": 12
-            }
-          ]
-        },
-        {
-          "framework": "react",
-          "width": 1280,
-          "scenario": "empty",
-          "violations": 1,
-          "violationIds": [
-            "aria-required-children"
-          ],
-          "incomplete": [
-            {
-              "id": "aria-hidden-focus",
-              "nodes": 3
-            },
-            {
-              "id": "color-contrast",
-              "nodes": 12
-            }
-          ]
-        },
-        {
-          "framework": "react",
-          "width": 390,
-          "scenario": "initial",
-          "violations": 0,
-          "violationIds": [],
-          "incomplete": [
-            {
-              "id": "color-contrast",
-              "nodes": 20
-            }
-          ]
-        },
-        {
-          "framework": "react",
-          "width": 390,
-          "scenario": "open",
-          "violations": 0,
-          "violationIds": [],
-          "incomplete": [
-            {
-              "id": "aria-hidden-focus",
-              "nodes": 3
             },
             {
               "id": "color-contrast",
@@ -257,16 +166,91 @@
         },
         {
           "framework": "react",
-          "width": 390,
-          "scenario": "empty",
-          "violations": 1,
-          "violationIds": [
-            "aria-required-children"
-          ],
+          "width": 1280,
+          "scenario": "initial",
+          "violations": 0,
+          "violationIds": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 111
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 1280,
+          "scenario": "open",
+          "violations": 0,
+          "violationIds": [],
           "incomplete": [
             {
               "id": "aria-hidden-focus",
               "nodes": 3
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 7
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 1280,
+          "scenario": "toast",
+          "violations": 0,
+          "violationIds": [],
+          "incomplete": [
+            {
+              "id": "aria-hidden-focus",
+              "nodes": 1
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 112
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "scenario": "initial",
+          "violations": 0,
+          "violationIds": [],
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 13
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "scenario": "open",
+          "violations": 0,
+          "violationIds": [],
+          "incomplete": [
+            {
+              "id": "aria-hidden-focus",
+              "nodes": 3
+            },
+            {
+              "id": "color-contrast",
+              "nodes": 8
+            }
+          ]
+        },
+        {
+          "framework": "react",
+          "width": 390,
+          "scenario": "toast",
+          "violations": 0,
+          "violationIds": [],
+          "incomplete": [
+            {
+              "id": "aria-hidden-focus",
+              "nodes": 1
             },
             {
               "id": "color-contrast",
@@ -275,34 +259,34 @@
           ]
         }
       ],
-      "note": "Sin infracciones automáticas en estados cerrado y con resultados. Listbox sin opciones: aria-required-children en ambos motores."
+      "note": "Auditorías automáticas limitadas a los estados indicados."
     }
   },
   "api": [
     {
       "package": "@fcs-ui/contracts",
-      "previous": "0.34.0-alpha.1",
+      "previous": "0.35.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 34
     },
     {
       "package": "@fcs-ui/styles",
-      "previous": "0.34.0-alpha.1",
+      "previous": "0.35.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 2
     },
     {
       "package": "@fcs-ui/angular",
-      "previous": "0.34.0-alpha.1",
+      "previous": "0.35.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 644
     },
     {
       "package": "@fcs-ui/react",
-      "previous": "0.34.0-alpha.1",
+      "previous": "0.35.0-alpha.1",
       "removed": [],
       "added": [],
       "exports": 445
@@ -311,25 +295,25 @@
   "metrics": [
     {
       "file": "public/assets/ui.css",
-      "bytes": 598814,
-      "gzipBytes": 77658,
-      "phase34BaselineGzip": 77641,
+      "bytes": 598850,
+      "gzipBytes": 77669,
+      "phase35BaselineGzip": 77658,
       "maxGzip": 85000,
       "passed": true
     },
     {
       "file": "public/consumers/angular/app.js",
-      "bytes": 1832986,
-      "gzipBytes": 463413,
-      "phase34BaselineGzip": 462230,
+      "bytes": 1836206,
+      "gzipBytes": 464221,
+      "phase35BaselineGzip": 463413,
       "maxGzip": 500000,
       "passed": true
     },
     {
       "file": "public/consumers/react/app.js",
-      "bytes": 1827398,
-      "gzipBytes": 541625,
-      "phase34BaselineGzip": 540841,
+      "bytes": 1829589,
+      "gzipBytes": 542179,
+      "phase35BaselineGzip": 541625,
       "maxGzip": 600000,
       "passed": true
     }
@@ -351,93 +335,45 @@
     "angular-desktop": {
       "initial": [],
       "open": [],
-      "empty": [
-        {
-          "id": "aria-required-children",
-          "nodes": [
-            [
-              "#brn-command-list-1"
-            ]
-          ]
-        }
-      ],
-      "visible": [
-        "Ver actividad"
-      ],
+      "toast": [],
+      "paused": "En pausa",
       "css": 1,
-      "docWidth": 1280,
-      "focus": "Abrir paleta",
-      "note": "Nota de prueba",
-      "view": "Actividad",
+      "documentWidth": 1280,
+      "note": "Nota conservada",
+      "state": "Activos",
       "width": 1280
     },
     "angular-mobile": {
       "initial": [],
       "open": [],
-      "empty": [
-        {
-          "id": "aria-required-children",
-          "nodes": [
-            [
-              "#brn-command-list-1"
-            ]
-          ]
-        }
-      ],
-      "visible": [
-        "Ver actividad"
-      ],
+      "toast": [],
+      "paused": "En pausa",
       "css": 1,
-      "docWidth": 390,
-      "focus": "Abrir paleta",
-      "note": "Nota de prueba",
-      "view": "Actividad",
+      "documentWidth": 390,
+      "note": "Nota conservada",
+      "state": "Activos",
       "width": 390
     },
     "react-desktop": {
       "initial": [],
       "open": [],
-      "empty": [
-        {
-          "id": "aria-required-children",
-          "nodes": [
-            [
-              "#radix-_r_6_"
-            ]
-          ]
-        }
-      ],
-      "visible": [
-        "Ver actividad"
-      ],
+      "toast": [],
+      "paused": "En pausa",
       "css": 1,
-      "docWidth": 1280,
-      "focus": "Abrir paleta",
-      "note": "Nota de prueba",
-      "view": "Actividad",
+      "documentWidth": 1280,
+      "note": "Nota conservada",
+      "state": "Activos",
       "width": 1280
     },
     "react-mobile": {
       "initial": [],
       "open": [],
-      "empty": [
-        {
-          "id": "aria-required-children",
-          "nodes": [
-            [
-              "#radix-_r_6_"
-            ]
-          ]
-        }
-      ],
-      "visible": [
-        "Ver actividad"
-      ],
+      "toast": [],
+      "paused": "En pausa",
       "css": 1,
-      "docWidth": 390,
-      "focus": "Abrir paleta",
-      "note": "Nota de prueba",
-      "view": "Actividad",
+      "documentWidth": 390,
+      "note": "Nota conservada",
+      "state": "Activos",
       "width": 390
     }
   },

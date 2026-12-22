@@ -1,0 +1,89 @@
+import { useId, useRef, useState } from 'react';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  BadgeTag, Button, Input, Toaster, createToastManager,
+} from '@fcs-ui/react';
+import { noticeChange } from '../shared/phase36-model';
+
+export function Phase36Demo() {
+  const id = useId();
+  const [toasts] = useState(createToastManager);
+  const toastId = useRef<string | undefined>(undefined);
+  const [paused, setPaused] = useState(false);
+  const [previous, setPrevious] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState('Sin cambios confirmados');
+  const pending = noticeChange(previous);
+
+  function dismiss() {
+    if (toastId.current === undefined) return;
+    toasts.close(toastId.current);
+    toastId.current = undefined;
+  }
+
+  function confirm() {
+    dismiss();
+    setPaused(!previous);
+    setStatus(pending.confirmation);
+    setOpen(false);
+    const id = toasts.add({
+      title: pending.confirmation,
+      type: 'success',
+      actionProps: { children: 'Deshacer', onClick: () => {
+        if (toastId.current !== id) return;
+        setPaused(previous);
+        setStatus('Cambio deshecho');
+        dismiss();
+      } },
+    });
+    toastId.current = id;
+  }
+
+  return (
+    <section className="grid w-full max-w-lg gap-4" aria-label="Avisos de muestra" data-phase36>
+      <h2>Avisos de muestra</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <span>Estado</span>
+        <BadgeTag variant="secondary" data-p36-state>{paused ? 'En pausa' : 'Activos'}</BadgeTag>
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor={id + '-note'}>Nota de trabajo</label>
+        <Input id={id + '-note'} type="text" />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <AlertDialog open={open} onOpenChange={value => { if (value) setPrevious(paused); setOpen(value); }}>
+          <AlertDialogTrigger render={<Button type="button" />}>Cambiar estado</AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{pending.title}</AlertDialogTitle>
+              <AlertDialogDescription>{pending.description}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction onClick={confirm}>{pending.action}</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Button type="button" variant="outline" onClick={dismiss}>Cerrar notificación</Button>
+      </div>
+      <p role="status" data-p36-status>{status}</p>
+      <Toaster toastManager={toasts} limit={1} timeout={8000} />
+    </section>
+  );
+}
+
+// Archivo compartido: src/shared/phase36-model.ts
+export function noticeChange(currentlyPaused: boolean) {
+  return currentlyPaused ? {
+    title: '¿Reanudar los avisos?',
+    description: 'Los avisos de muestra volverán a estar activos.',
+    action: 'Reanudar avisos',
+    confirmation: 'Avisos reanudados',
+  } : {
+    title: '¿Pausar los avisos?',
+    description: 'Los avisos de muestra quedarán en pausa. Puedes deshacer el cambio después de confirmar.',
+    action: 'Pausar avisos',
+    confirmation: 'Avisos pausados',
+  };
+}

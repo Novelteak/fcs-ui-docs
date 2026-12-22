@@ -1,0 +1,96 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { FCS_ALERT_DIALOG_IMPORTS, FCS_BADGE_IMPORTS, FcsButton, FcsInput, FcsToaster, fcsToast } from '@fcs-ui/angular';
+import { noticeChange } from '../shared/phase36-model';
+
+@Component({
+  selector: 'phase36-demo',
+  imports: [...FCS_ALERT_DIALOG_IMPORTS, ...FCS_BADGE_IMPORTS, FcsButton, FcsInput, FcsToaster],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section class="grid w-full max-w-lg gap-4" aria-label="Avisos de muestra" data-phase36>
+      <h2>Avisos de muestra</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <span>Estado</span>
+        <span fcsHelmBadge variant="secondary" data-p36-state>{{ paused() ? 'En pausa' : 'Activos' }}</span>
+      </div>
+      <div class="grid gap-2">
+        <label for="p36-note">Nota de trabajo</label>
+        <input fcsInput id="p36-note" type="text" />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <fcs-alert-dialog [state]="dialog()" (stateChanged)="updateDialog($event)">
+          <button fcsButton type="button" fcsAlertDialogTrigger>Cambiar estado</button>
+          <div *fcsAlertDialogPortal fcsAlertDialogContent>
+            <div fcsAlertDialogHeader>
+              <h2 fcsAlertDialogTitle>{{ pending().title }}</h2>
+              <p fcsAlertDialogDescription>{{ pending().description }}</p>
+            </div>
+            <div fcsAlertDialogFooter>
+              <button fcsAlertDialogCancel>Cancelar</button>
+              <button fcsAlertDialogAction (click)="confirm()">{{ pending().action }}</button>
+            </div>
+          </div>
+        </fcs-alert-dialog>
+        <button fcsButton type="button" variant="outline" (click)="dismiss()">Cerrar notificación</button>
+      </div>
+      <p role="status" data-p36-status>{{ status() }}</p>
+      <fcs-toaster [closeButton]="true" [visibleToasts]="1" [duration]="8000" />
+    </section>
+  `,
+})
+export class Phase36Demo {
+  readonly paused = signal(false);
+  readonly previous = signal(false);
+  readonly pending = computed(() => noticeChange(this.previous()));
+  readonly dialog = signal<'open' | 'closed'>('closed');
+  readonly status = signal('Sin cambios confirmados');
+  private toastId: string | number | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.dismiss());
+  }
+
+  updateDialog(state: 'open' | 'closed') {
+    if (state === 'open') this.previous.set(this.paused());
+    this.dialog.set(state);
+  }
+
+  confirm() {
+    const previous = this.previous();
+    const message = this.pending().confirmation;
+    this.dismiss();
+    this.paused.set(!previous);
+    this.status.set(message);
+    this.dialog.set('closed');
+    const id = fcsToast.success(message, {
+      action: { label: 'Deshacer', onClick: () => {
+        if (this.toastId !== id) return;
+        this.paused.set(previous);
+        this.status.set('Cambio deshecho');
+        this.dismiss();
+      } },
+    });
+    this.toastId = id;
+  }
+
+  dismiss() {
+    if (this.toastId === undefined) return;
+    fcsToast.dismiss(this.toastId);
+    this.toastId = undefined;
+  }
+}
+
+// Archivo compartido: src/shared/phase36-model.ts
+export function noticeChange(currentlyPaused: boolean) {
+  return currentlyPaused ? {
+    title: '¿Reanudar los avisos?',
+    description: 'Los avisos de muestra volverán a estar activos.',
+    action: 'Reanudar avisos',
+    confirmation: 'Avisos reanudados',
+  } : {
+    title: '¿Pausar los avisos?',
+    description: 'Los avisos de muestra quedarán en pausa. Puedes deshacer el cambio después de confirmar.',
+    action: 'Pausar avisos',
+    confirmation: 'Avisos pausados',
+  };
+}
